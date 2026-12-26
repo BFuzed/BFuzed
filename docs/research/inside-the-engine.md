@@ -13,6 +13,7 @@ There are five places where an engine can lose what the weights hold. This page 
 <source media="(prefers-color-scheme: dark)" srcset="figures/five-places-dark.svg">
 <img src="figures/five-places-light.svg" width="560" alt="Weights: BFuzed16 restores every bit. Math: FP32 between the layers and in long sums. KV cache: every bit of BF16, over 20% smaller. Next token: only tokens the model chose itself. Memory: checksums while loading and running.">
 </picture>
+<br>
 <figcaption>What can be lost at each place, and what BFuzed does there.</figcaption>
 </figure>
 

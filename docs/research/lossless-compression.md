@@ -13,6 +13,7 @@ BFuzed16 keeps the original BF16 weights bit for bit in a file about 30% smaller
 <source media="(prefers-color-scheme: dark)" srcset="figures/bf16-code-dark.svg">
 <img src="figures/bf16-code-light.svg" width="560" alt="A BF16 weight has 1 sign bit, 8 exponent bits and 7 fraction bits. The exponent carries 2.58 bits of information. BFuzed16 stores 10.9 bits in place of 16.">
 </picture>
+<br>
 <figcaption>Sign and fraction are nearly random, so they stay as they are. The exponent shrinks.</figcaption>
 </figure>
 
@@ -43,6 +44,7 @@ Most weights of a matrix have a similar size, so a few exponents cover nearly al
 <source media="(prefers-color-scheme: dark)" srcset="figures/exponents-dark.svg">
 <img src="figures/exponents-light.svg" width="560" alt="The three most frequent exponents of a matrix cover 73 percent of its weights and get 2 bits. The next seven cover 27 percent and get 5 bits. The rest covers 0.4 percent and gets 13 bits.">
 </picture>
+<br>
 <figcaption>Muse Glimmer 1.5 30B, average of all matrices.</figcaption>
 </figure>
 

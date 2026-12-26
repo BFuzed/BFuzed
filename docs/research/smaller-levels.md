@@ -13,6 +13,7 @@ A smaller level stores the weights in fewer bits. This page shows how the bits a
 <source media="(prefers-color-scheme: dark)" srcset="figures/size-distance-muse-dark.svg">
 <img src="figures/size-distance-muse-light.svg" width="560" alt="Size against distance for Muse Glimmer 1.5 30B. BFuzed16, 8.73 and 8.19 lie below the line of the original computed in BF16. The GGUF files lie to the right of the BFuzed levels: the same distance at a larger size.">
 </picture>
+<br>
 <figcaption>Muse Glimmer 1.5 30B. Dashed line: the original weights in PyTorch, with every result rounded to BF16. Each step of the scale is a factor of ten.</figcaption>
 </figure>
 
@@ -25,6 +26,7 @@ The number of a smaller level is its average of bits per weight, the PLE of Qwen
 <source media="(prefers-color-scheme: dark)" srcset="figures/bits-by-level-dark.svg">
 <img src="figures/bits-by-level-light.svg" width="560" alt="Bits by level. Muse 8.73: 15 percent exact, the rest 8 bits. Muse 4.46: 63 percent in 4 bits, 36 percent in 3 bits. Qwen 8.88 and 7.89: a fifth of the experts exact.">
 </picture>
+<br>
 <figcaption>Share of the weights by bits. "Exact" matrices are stored as in BFuzed16.</figcaption>
 </figure>
 
@@ -102,6 +104,7 @@ VRAM sizes in GiB, as graphics cards count them. The token embeddings and the vi
 <source media="(prefers-color-scheme: dark)" srcset="figures/size-distance-qwen-dark.svg">
 <img src="figures/size-distance-qwen-light.svg" width="560" alt="Size against distance for Qwen 4 35B. BFuzed8.88 and 7.89 are closer than UD-Q8_K_XL. BFuzed6.59 is level with UD-Q6_K_XL.">
 </picture>
+<br>
 <figcaption>Qwen 4 35B, the same figures as in the table.</figcaption>
 </figure>
 
