@@ -1,0 +1,30 @@
+/* The Dashboard: three zones. The engine, what it does, and beside it GPU and memory. */
+@layer places {
+.place-dashboard { padding-top: var(--space-3); }
+.place-dashboard .engine { margin-top: var(--space-1); } .place-dashboard .engine:not(.is-first)::after { content: none; }      /* the wordmark in the glass belongs to the first start alone */
+.engine-stamp[data-tip] { pointer-events: auto; } .engine:not([data-form="middle"], [data-form="narrow"]) .engine-number { display: none; }      /* where there is no plate, the level stands behind the name */
+/* the sentence has the whole width and its own line, so that a longer one does not push the page down; below it the reason, and beside that the quick settings */
+.place-dashboard .say { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px var(--space-6); margin-top: 0; padding-top: var(--space-4); } .place-dashboard .say-words { display: contents; } .place-dashboard .say h1 { grid-column: 1 / -1; min-height: 28px; } .place-dashboard .say .quick { grid-column: 2; grid-row: 2; } .place-dashboard .say .reason { grid-column: 1; grid-row: 2; margin: 0; }
+.reason-keys, .place-dashboard .say .elsewhere { grid-column: 1 / -1; grid-row: auto; margin-top: var(--space-2); }
+.place-dashboard .notes { margin: var(--space-4) 0 0; }
+.more-notes { justify-self: start; margin-left: 43px; color: var(--text-2); font-size: var(--size-small); }
+
+.bench { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); gap: var(--gap); margin-top: var(--space-5); align-items: start; } .bench > :only-child { grid-column: 1 / -1; }
+.requests .panel-head { margin-bottom: 4px; }
+.requests .last { margin-top: var(--space-2); } .runs + .last { border-top: 1px solid var(--row); padding-top: var(--space-2); }
+.requests .all { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--space-5); margin-top: var(--space-3); color: var(--text-2); font-size: var(--size-small); } .requests .all > a:last-child:not(.link) { color: var(--text-3); text-decoration: none; } .requests .all > a:last-child:not(.link):hover { color: var(--text); } .more-runs { padding: 10px 0; border-top: 1px solid var(--row); color: var(--text-3); font-size: var(--size-small); }
+
+.memory { display: grid; gap: var(--space-3); padding-block: var(--space-3) var(--space-4); } .memory .gauges { margin-top: var(--space-3); } .memory .card + .card, .memory .ram { padding-top: var(--space-3); border-top: 1px solid var(--row); } .memory .device { margin-bottom: 7px; } .memory .legend { margin-top: 8px; gap: 3px 16px; }
+.holder { display: flex; justify-content: space-between; gap: 24px; } .menu-head .holder { color: var(--text); font-size: var(--size-small); margin-top: 6px; } .holder span { display: inline; margin: 0; color: var(--text-2); }
+.first-try { display: grid; gap: var(--gap); } .first-files h2 { margin-bottom: var(--space-2); } .first-files .row { justify-content: space-between; } .first-files .row b { flex: 1; font-weight: 500; } .first-files .row span:last-child { min-width: 84px; color: var(--text-2); }
+.memory-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); color: var(--text-3); font-size: var(--size-small); } .memory-foot .link { color: var(--text-2); } .memory > .panel-head { margin: 0; min-height: calc(var(--high) - 5px); align-items: center; }
+.details { display: grid; } .detail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; min-height: 30px; padding: 5px 0; border-top: 1px solid var(--row); font-size: var(--size-small); } .detail span { flex: 1; color: var(--text-2); } .detail b { font-weight: 500; }
+
+@media (max-width: 1000px) { .bench { grid-template-columns: minmax(0, 1fr); } .place-dashboard .say .quick { grid-column: 1 / -1; grid-row: auto; margin-top: var(--space-2); } }
+@media (max-width: 1000px) { :root:not([data-state="working"]) .bench .memory { order: -1; } }      /* at rest VRAM is what one looks for */
+/* the last requests in little room: first Duration goes, then Prompt; TTFT stays longer than both */
+@container (max-width: 600px) { .requests .last .is-seconds { display: none; } } @container (max-width: 520px) { .requests .last .is-prompt { display: none; } } @container (max-width: 400px) { .requests .last :is(.is-output, .is-first) { display: none; } }
+.fold { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 0; border: 0; background: none; text-align: left; } .fold .sign { width: 15px; height: 15px; color: var(--text-3); transition: transform var(--t-fast); } .fold[aria-expanded="true"] .sign { transform: rotate(180deg); } .fold h2 + p { color: var(--text-3); font-size: var(--size-small); }
+.runs + .fold { border-top: 1px solid var(--row); margin-top: var(--space-2); }
+@media (max-width: 620px) { .memory .gauges { gap: 10px 14px; } .bench { margin-top: var(--space-4); } }
+}

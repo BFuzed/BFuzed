@@ -1,0 +1,60 @@
+// What lies inside BFuzed Studio.exe: its icon, the pictures of the tray, the fonts, and what Windows shows about the file. CMake puts the version in.
+#include <windows.h>
+#include "resource.h"
+
+IDI_STUDIO ICON "icons/studio.ico"
+
+IDI_TRAY_ENDED ICON "icons/tray-ended-dark.ico"
+IDI_TRAY_ENDED_LIGHT ICON "icons/tray-ended-light.ico"
+IDI_TRAY_UNLOADED ICON "icons/tray-unloaded-dark.ico"
+IDI_TRAY_UNLOADED_LIGHT ICON "icons/tray-unloaded-light.ico"
+IDI_TRAY_LOADING ICON "icons/tray-loading-dark.ico"
+IDI_TRAY_LOADING_LIGHT ICON "icons/tray-loading-light.ico"
+IDI_TRAY_READY ICON "icons/tray-ready-dark.ico"
+IDI_TRAY_READY_LIGHT ICON "icons/tray-ready-light.ico"
+IDI_TRAY_WORKING ICON "icons/tray-working-dark.ico"
+IDI_TRAY_WORKING_LIGHT ICON "icons/tray-working-light.ico"
+IDI_TRAY_PAUSED ICON "icons/tray-paused-dark.ico"
+IDI_TRAY_PAUSED_LIGHT ICON "icons/tray-paused-light.ico"
+IDI_TRAY_FAILED ICON "icons/tray-failed-dark.ico"
+IDI_TRAY_FAILED_LIGHT ICON "icons/tray-failed-light.ico"
+
+IDI_OVERLAY_PAUSED ICON "icons/overlay-paused.ico"
+IDI_OVERLAY_FAILED ICON "icons/overlay-failed.ico"
+IDI_OVERLAY_DONE ICON "icons/overlay-done.ico"
+
+IDB_SATIN BITMAP "pictures/satin.bmp"
+IDB_MARK BITMAP "pictures/mark.bmp"
+
+IDR_FONT_TEXT_400 RCDATA "fonts/text-400.ttf"
+IDR_FONT_TEXT_500 RCDATA "fonts/text-500.ttf"
+IDR_FONT_TEXT_600 RCDATA "fonts/text-600.ttf"
+IDR_FONT_FIGURES_500 RCDATA "fonts/figures-500.ttf"
+IDR_FONT_FIGURES_600 RCDATA "fonts/figures-600.ttf"
+IDR_FONT_MONO_400 RCDATA "fonts/mono-400.ttf"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+PRODUCTVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName", "BFuzed"
+            VALUE "FileDescription", "BFuzed Studio"
+            VALUE "FileVersion", "@PROJECT_VERSION@"
+            VALUE "InternalName", "BFuzed Studio"
+            VALUE "OriginalFilename", "BFuzed Studio.exe"
+            VALUE "ProductName", "BFuzed Studio"
+            VALUE "ProductVersion", "@PROJECT_VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

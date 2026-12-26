@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "models": {
+  "q35": {
+   "reference": "The original weights in BF16.",
+   "measured": "Average of agent sessions, code, math and text, 20,837 tokens. UD-Q8_K_XL is not the file itself: the original weights were rounded to the types that its header lists for each tensor.",
+   "sizes": "Weights in VRAM, in GiB, as graphics cards count them.",
+   "rows": [
+    {"id": "bfuzed8.88", "name": "BFuzed8.88", "by": "BFuzed", "engine": "BFuzed", "ours": true, "gb": 34.9, "kld": 0.0147, "top1": 97.35},
+    {"id": "bfuzed7.89", "name": "BFuzed7.89", "by": "BFuzed", "engine": "BFuzed", "ours": true, "gb": 30.8, "kld": 0.0163, "top1": 96.99},
+    {"id": "ud-q8", "name": "UD-Q8_K_XL", "by": "Unsloth", "engine": "llama.cpp", "ours": false, "gb": 35.6, "kld": 0.0226, "top1": 96.49},
+    {"id": "bfuzed6.59", "name": "BFuzed6.59", "by": "BFuzed", "engine": "BFuzed", "ours": true, "gb": 25.3, "kld": 0.0244, "top1": 96.46},
+    {"id": "ud-q6", "name": "UD-Q6_K_XL", "by": "Unsloth", "engine": "llama.cpp", "ours": false, "gb": 27.0, "kld": 0.0251, "top1": 96.39},
+    {"id": "ud-q5", "name": "UD-Q5_K_XL", "by": "Unsloth", "engine": "llama.cpp", "ours": false, "gb": 24.9, "kld": 0.0278, "top1": 96.21},
+    {"id": "ud-q4", "name": "UD-Q4_K_XL", "by": "Unsloth", "engine": "llama.cpp", "ours": false, "gb": 22.2, "kld": 0.0352, "top1": 95.69}
+   ]
+  },
+  "muse": {
+   "reference": "The original weights in exact FP32 math.",
+   "measured": "Average of agent sessions, code, math and text, 33,482 tokens. BFuzed levels as BFuzed computes them; the other formats in exact FP32 math, which is their best case.",
+   "sizes": "Weights in VRAM, in GiB, as graphics cards count them.",
+   "rows": [
+    {"id": "bfuzed16", "name": "BFuzed16", "by": "BFuzed", "engine": "BFuzed", "ours": true, "gb": 33.6, "kld": 6.6e-06, "top1": 99.95},
+    {"id": "bfuzed8.73", "name": "BFuzed8.73", "by": "BFuzed", "engine": "BFuzed", "ours": true, "gb": 26.1, "kld": 6.56e-05, "top1": 99.8},
+    {"id": "bfuzed8.19", "name": "BFuzed8.19", "by": "BFuzed", "engine": "BFuzed", "ours": true, "gb": 24.2, "kld": 0.0001012, "top1": 99.7},
+    {"id": "q8-xl", "name": "Q8_K_XL", "by": "prithivMLmods", "engine": "llama.cpp", "ours": false, "gb": 30.0, "kld": 0.000109, "top1": 99.7},
+    {"id": "bf16", "name": "BF16 in PyTorch", "by": "Meta", "engine": "PyTorch", "ours": false, "gb": 49.4, "kld": 0.000121, "top1": 99.67},
+    {"id": "bfuzed7.87", "name": "BFuzed7.87", "by": "BFuzed", "engine": "BFuzed", "ours": true, "gb": 23.1, "kld": 0.0001697, "top1": 99.69},
+    {"id": "bfuzed7.33", "name": "BFuzed7.33", "by": "BFuzed", "engine": "BFuzed", "ours": true, "gb": 21.2, "kld": 0.0002495, "top1": 99.61},
+    {"id": "q8", "name": "Q8_0", "by": "Unsloth", "engine": "llama.cpp", "ours": false, "gb": 26.2, "kld": 0.000262, "top1": 99.57},
+    {"id": "ud-q6", "name": "UD-Q6_K_XL", "by": "Unsloth", "engine": "llama.cpp", "ours": false, "gb": 23.1, "kld": 0.000698, "top1": 99.35},
+    {"id": "bfuzed6.42", "name": "BFuzed6.42", "by": "BFuzed", "engine": "BFuzed", "ours": true, "gb": 18.1, "kld": 0.0007779, "top1": 99.25},
+    {"id": "bfuzed4.46", "name": "BFuzed4.46", "by": "BFuzed", "engine": "BFuzed", "ours": true, "gb": 11.3, "kld": 0.012166, "top1": 96.97}
+   ]
+  }
+ }
+}

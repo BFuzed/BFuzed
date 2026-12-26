@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- The page of BFuzed. Plain HTML, CSS and JavaScript modules, read from this folder at each visit: change a file, reload, see it. README.md says where everything stands. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>BFuzed</title>
+  <script src="web/base/theme.js"></script>
+  <link rel="icon" type="image/svg+xml" href="web/img/icon.svg">
+  <link rel="manifest" href="web/img/app.webmanifest">
+  <link rel="apple-touch-icon" href="web/img/app-180.png">
+  <link rel="preload" href="web/look/fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="web/look/fonts/text-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="web/look/fonts/figures-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="web/look/tokens.css">
+  <link rel="stylesheet" href="web/look/base.css">
+  <link rel="stylesheet" href="web/look/parts.css">
+  <link rel="stylesheet" href="web/look/engine.css">
+  <link rel="stylesheet" href="web/base/shell.css">
+  <link rel="modulepreload" href="web/base/html.js">
+  <link rel="modulepreload" href="web/base/store.js">
+  <link rel="modulepreload" href="web/base/stream.js">
+  <link rel="modulepreload" href="web/base/api.js">
+  <link rel="modulepreload" href="web/base/shell.js">
+  <link rel="modulepreload" href="web/base/words.js">
+  <link rel="modulepreload" href="web/base/format.js">
+  <link rel="modulepreload" href="web/parts/overlay.js">
+  <script type="module" src="web/base/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the content</a>
+  <header class="top">
+    <a class="brand" href="#dashboard" aria-label="BFuzed, Dashboard"><i class="mark" aria-hidden="true"></i><span class="wordmark" role="img" aria-label="BFuzed"></span></a>
+    <nav class="places" id="places" aria-label="Places">
+      <a href="#dashboard">Dashboard</a><a href="#models">Models</a><a href="#api">API</a><a href="#activity">Activity</a><a href="#settings">Settings</a>
+    </nav>
+    <div class="top-end" id="top-end"></div>
+    <div class="window-keys" id="window-keys"></div>
+  </header>
+  <main id="content" tabindex="-1"></main>
+  <div class="lower" id="lower"></div>
+  <div class="notices" id="notices" role="status" aria-live="polite"></div>
+  <p class="only-read" id="said" role="status" aria-live="polite"></p>
+  <noscript><p class="place">This page needs JavaScript. Without it, the server can be used through its API and the terminal: <code>bfuzed --help</code>.</p></noscript>
+</body>
+</html>

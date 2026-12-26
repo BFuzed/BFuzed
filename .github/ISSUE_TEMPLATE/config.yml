@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://bfuzed.com/docs
+    about: Installation, settings, clients, API and troubleshooting
+  - name: Security problem
+    url: https://github.com/BFuzed/BFuzed/blob/main/SECURITY.md
+    about: Please report it by email, not in public

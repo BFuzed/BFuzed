@@ -1,0 +1,1477 @@
+{"signed":
+{
+ "format": 1,
+ "serial": 4,
+ "date": "2026-12-27",
+ "moved_to": null,
+ "withdrawn_keys": [],
+ "hub": "https://huggingface.co",
+ "families": [
+  {
+   "id": "qwen4-35b",
+   "api": "qwen4-35b",
+   "arch": 0,
+   "needs": "1.1.0",
+   "title": "Qwen 4 35B",
+   "name": "Qwen4-35B-A3B",
+   "maker": "Qwen",
+   "page": "https://huggingface.co/BFuzed/Qwen4-35B-A3B-BFuzed",
+   "repository": "BFuzed/Qwen4-35B-A3B-BFuzed",
+   "revision": "d1c334b75f22cde8f032782d655421c045da47a8",
+   "folder": "Qwen4-35B-A3B-BFuzed",
+   "good_at": "Fast all-rounder: chat, code, agents and very long conversations.",
+   "memory": "Mixture of experts: stays fast with a part in RAM.",
+   "about": "Of its 35 billion weights about 3 billion work on each token, chosen anew every time. So it stays fast even when a large part of it lies in RAM. Reads text, images and video.",
+   "can": [
+    "Reasoning",
+    "Tools",
+    "Vision"
+   ],
+   "context": 1048576,
+   "license": {
+    "name": "Apache License 2.0",
+    "file": "LICENSE",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "terms": null
+   },
+   "files": [
+    {
+     "name": "Qwen4-35B-A3B-BFuzed-PLE.bfuzed",
+     "role": "ple",
+     "need": "always",
+     "title": "PLE",
+     "about": "Needed once by every level of this model.",
+     "help": "Per-Layer Embeddings, also called engram or n-gram embedding: a table the model reads for every token. It has 41 GB because it is lossless, bit for bit. All levels use the same file. It stays on the disk, so keep it on a fast SSD.",
+     "bytes": 40960921600,
+     "sha256": "45df79055458e761815ac29909feccc88efbc4c6653793d526899d0624627e11",
+     "mark": "e777baa9cd999d82c13ff4abefdf3ba2fe50be385ede6b959313bf99526536bd"
+    },
+    {
+     "name": "Qwen4-35B-A3B-DFlash2.safetensors",
+     "role": "drafter",
+     "need": "optional",
+     "title": "DFlash2 draft model",
+     "about": "Optional, for speculative decoding: faster, same output.",
+     "help": "A small model that guesses the next tokens; the large one checks them all at once. The text is the same as without it, only faster.",
+     "bytes": 790326352,
+     "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d"
+    },
+    {
+     "name": "tiktoken.model",
+     "role": "tokenizer",
+     "need": "always",
+     "title": "Tokenizer",
+     "about": "Turns text into tokens. Comes with BFuzed.",
+     "bytes": 4827458,
+     "sha256": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315"
+    },
+    {
+     "name": "LICENSE",
+     "role": "text",
+     "need": "with first",
+     "title": "License",
+     "bytes": 11544,
+     "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+    },
+    {
+     "name": "LICENSE-DFlash2",
+     "role": "text",
+     "need": "with first",
+     "title": "License of the draft model",
+     "bytes": 11539,
+     "sha256": "233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea"
+    },
+    {
+     "name": "config.json",
+     "role": "text",
+     "need": "with first",
+     "title": "Model card data",
+     "bytes": 85,
+     "sha256": "d970187f61680911721224ca415e1e3f97fee06aba1423a9f2f52364afb6df4e"
+    }
+   ],
+   "levels": [
+    {
+     "id": "BFuzed16",
+     "file": "Qwen4-35B-A3B-BFuzed16.bfuzed",
+     "bytes": 52658876704,
+     "sha256": "955a546fcd70f3fc10cb9423f41eb193a799aea63e4f1d7a4a6d1ce67a0e3785",
+     "mark": "f2560f7c9232496dde31fd716fda232a5c59f0672c23e6ca5b56ca2f7486e134",
+     "bits": 16.0,
+     "lossless": true,
+     "kld": 0,
+     "top1": 1,
+     "about": "Bit for bit the original.",
+     "weights": {
+      "dense": 3612152080,
+      "experts": 45900197888,
+      "ram": 1916268712
+     },
+     "speeds": [
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "conversation",
+       "tokens_s": 259
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "code",
+       "tokens_s": 294
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "prompt 32k",
+       "tokens_s": 11108
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 129
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 116
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 6942
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 186
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 288
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 7484
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 115
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 110
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 4280
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "4k",
+       "tokens_s": 282
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 256,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 276
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 2,
+       "ram_gb": 139,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 159
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 139,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 95
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 1,
+       "ram_gb": 58,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 94
+      }
+     ]
+    },
+    {
+     "id": "BFuzed8.88",
+     "file": "Qwen4-35B-A3B-BFuzed8.88.bfuzed",
+     "bytes": 40325271840,
+     "sha256": "4b1df402fad09c12964bad922c3e0401b3d81502eb43d15073491e062024d123",
+     "mark": "c1510d16ea4bf9c93d2a3e0d393df7b8513673aa1d581b6bc1d3243d049f4edb",
+     "bits": 8.88,
+     "lossless": false,
+     "kld": 0.0114,
+     "top1": 0.9746,
+     "about": null,
+     "weights": {
+      "dense": 3612152080,
+      "experts": 33903607808,
+      "ram": 1916268712
+     },
+     "speeds": [
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "conversation",
+       "tokens_s": 281
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "code",
+       "tokens_s": 388
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "prompt 32k",
+       "tokens_s": 12107
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 164
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 194
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 7712
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 198
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 320
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 8450
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 129
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 160
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 4428
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "4k",
+       "tokens_s": 345
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 256,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 342
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 2,
+       "ram_gb": 139,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 150
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 139,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 116
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 1,
+       "ram_gb": 58,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 130
+      }
+     ]
+    },
+    {
+     "id": "BFuzed7.89",
+     "file": "Qwen4-35B-A3B-BFuzed7.89.bfuzed",
+     "bytes": 35835187488,
+     "sha256": "6d8034475e4fc15d86b59414ebfd5aaee1c36c19e856ac714fb432726de43bb8",
+     "mark": "fe673881ccc24b75cabefa407faffc3b863682e78163ca85e935fa5256c98045",
+     "bits": 7.89,
+     "lossless": false,
+     "kld": 0.0155,
+     "top1": 0.9709,
+     "about": null,
+     "weights": {
+      "dense": 3612152080,
+      "experts": 29413523456,
+      "ram": 1916268712
+     },
+     "speeds": [
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "conversation",
+       "tokens_s": 316
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "code",
+       "tokens_s": 449
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "prompt 32k",
+       "tokens_s": 12446
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 184
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 249
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 8083
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 208
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 329
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 8717
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 144
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 190
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 4492
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "4k",
+       "tokens_s": 400
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 256,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 389
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 2,
+       "ram_gb": 139,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 185
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 139,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 159
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 1,
+       "ram_gb": 58,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 156
+      }
+     ]
+    },
+    {
+     "id": "BFuzed6.59",
+     "file": "Qwen4-35B-A3B-BFuzed6.59.bfuzed",
+     "bytes": 29944721696,
+     "sha256": "533a9d11495b675cb03476c801c388df7e133e4282e600121961532ab81fd684",
+     "mark": "aa1c7b82bc950ab6739016aa4f4795b53c5d05e4381ae90ba12a6203948c31ea",
+     "bits": 6.59,
+     "lossless": false,
+     "kld": 0.0225,
+     "top1": 0.9657,
+     "about": null,
+     "weights": {
+      "dense": 2942589056,
+      "experts": 24192614400,
+      "ram": 1916268712
+     },
+     "speeds": [
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "conversation",
+       "tokens_s": 341
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "code",
+       "tokens_s": 469
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "prompt 32k",
+       "tokens_s": 13146
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 206
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 324
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 9051
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 208
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 351
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 9546
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 140
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 210
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 4806
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "4k",
+       "tokens_s": 429
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 256,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 388
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 2,
+       "ram_gb": 139,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 170
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 139,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 149
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 1,
+       "ram_gb": 58,
+       "system": "linux",
+       "kind": "4k",
+       "tokens_s": 167
+      }
+     ]
+    }
+   ],
+   "closeness": "Against BFuzed16. KLD on WikiText, Top-1 match on 201,448 tokens of conversations.",
+   "speed_kinds": {
+    "conversation": "One request: everyday questions, replies of 600 tokens, temperature 0.6.",
+    "code": "One request: questions about programs, replies of 600 tokens, temperature 0.6.",
+    "prompt 32k": "Reading a prompt of 32,000 tokens.",
+    "4k": "One request: a prompt of 4,000 tokens, 256 tokens generated, temperature 0."
+   },
+   "main_speed": "conversation",
+   "recommended": [
+    {
+     "vram_bytes": 55000000000,
+     "level": "BFuzed16"
+    },
+    {
+     "vram_bytes": 0,
+     "level": "BFuzed6.59"
+    }
+   ]
+  },
+  {
+   "id": "muse-30b",
+   "api": "muse1.5-30b",
+   "arch": 1,
+   "needs": "1.1.0",
+   "title": "Muse Glimmer 1.5 30B",
+   "name": "Muse-Glimmer-1.5-30B",
+   "maker": "Meta",
+   "page": "https://huggingface.co/BFuzed/Muse-Glimmer-1.5-30B-BFuzed",
+   "repository": "BFuzed/Muse-Glimmer-1.5-30B-BFuzed",
+   "revision": "a7ee28f39dc0b5f19c4eb126d797151f637455a5",
+   "folder": "Muse-Glimmer-1.5-30B-BFuzed",
+   "good_at": "Code, agents and hard tasks; reads images and video.",
+   "memory": "Dense: choose a level that fits in VRAM.",
+   "about": "All of its 30 billion weights work on each token. It is fast when the level fits in VRAM, and much slower when a part of it has to come from RAM. Reads text, images and video.",
+   "can": [
+    "Reasoning",
+    "Tools",
+    "Vision"
+   ],
+   "context": 1048576,
+   "license": {
+    "name": "Apache License 2.0",
+    "file": "LICENSE",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "terms": {
+     "text": "Meta's usage policy applies.",
+     "file": "USAGE_POLICY.md"
+    }
+   },
+   "files": [
+    {
+     "name": "Muse-Glimmer-1.5-30B-DFlash2.bfuzed",
+     "role": "drafter",
+     "need": "optional",
+     "title": "DFlash2 draft model",
+     "about": "Optional, for speculative decoding: faster, same output.",
+     "help": "A small model that guesses the next tokens; the large one checks them all at once. The text is the same as without it, only faster.",
+     "bytes": 1209905572,
+     "sha256": "968ea1a9f2650374845b44c30ddba0b573ee4624d262955ace16abb773ec81a7",
+     "mark": "1f7e7aa15104b6bb6201a94fb6d501df6b1d2083238145761b8fc410ff301139"
+    },
+    {
+     "name": "tokenizer.json",
+     "role": "tokenizer",
+     "need": "always",
+     "title": "Tokenizer",
+     "about": "Turns text into tokens. Comes with BFuzed.",
+     "bytes": 28129897,
+     "sha256": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d"
+    },
+    {
+     "name": "LICENSE",
+     "role": "text",
+     "need": "with first",
+     "title": "License",
+     "bytes": 11358,
+     "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+     "name": "USAGE_POLICY.md",
+     "role": "text",
+     "need": "with first",
+     "title": "Usage policy",
+     "bytes": 5238,
+     "sha256": "d04f6dc1bba1bdef906c089b0e1b773dbdcc2189165f8ee776ba8f54081056af"
+    },
+    {
+     "name": "config.json",
+     "role": "text",
+     "need": "with first",
+     "title": "Model card data",
+     "bytes": 99,
+     "sha256": "6c4412a00f1e086cac1aaa2ef62da3c09f9ce0f6822d486bd2bbc62991d91c1c"
+    }
+   ],
+   "levels": [
+    {
+     "id": "BFuzed16",
+     "file": "Muse-Glimmer-1.5-30B-BFuzed16.bfuzed",
+     "bytes": 40621160144,
+     "sha256": "2d337c532c8addd5daa01b2ea36eaa03adc345e46a9fbb78ad7e7bc527214551",
+     "mark": "269e2d9803e737f0349fd74c54b347f311bb9b26882e280f0423caa64f82bd89",
+     "bits": 16.0,
+     "lossless": true,
+     "kld": 0,
+     "top1": 1,
+     "about": "Bit for bit the original.",
+     "weights": {
+      "dense": 36126835712,
+      "experts": 0,
+      "ram": 4492710912
+     },
+     "speeds": [
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "conversation",
+       "tokens_s": 65
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "code",
+       "tokens_s": 103
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "prompt 32k",
+       "tokens_s": 3685
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 44
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 94
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 4886
+      }
+     ]
+    },
+    {
+     "id": "BFuzed8.73",
+     "file": "Muse-Glimmer-1.5-30B-BFuzed8.73.bfuzed",
+     "bytes": 32488888016,
+     "sha256": "b634dd3aedcb53319ac538147e21a2dcd3a38e1b49b416951ed161848c88ffc8",
+     "mark": "fc574a027aca8c0b09ff0995eb10f9ec6b6e4baa282690efade888c6de7131e7",
+     "bits": 8.73,
+     "lossless": false,
+     "kld": 7e-05,
+     "top1": 0.998,
+     "about": null,
+     "weights": {
+      "dense": 27993678144,
+      "experts": 0,
+      "ram": 4492710912
+     },
+     "speeds": [
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "conversation",
+       "tokens_s": 98
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "code",
+       "tokens_s": 202
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "prompt 32k",
+       "tokens_s": 3774
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 58
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 106
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 5462
+      }
+     ]
+    },
+    {
+     "id": "BFuzed8.19",
+     "file": "Muse-Glimmer-1.5-30B-BFuzed8.19.bfuzed",
+     "bytes": 30497990352,
+     "sha256": "745675d17e78eefc6b030beb296dd44f81d0f9c91c487ad2ec2dbae3b9a332c1",
+     "mark": "18c2184c1a7b7938ce4cebab6c9b5a74dc59a9f546578fa043bb2af636b3a58f",
+     "bits": 8.19,
+     "lossless": false,
+     "kld": 0.0001,
+     "top1": 0.997,
+     "about": null,
+     "weights": {
+      "dense": 26002555008,
+      "experts": 0,
+      "ram": 4492710912
+     },
+     "speeds": [
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "conversation",
+       "tokens_s": 114
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "code",
+       "tokens_s": 208
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "prompt 32k",
+       "tokens_s": 3891
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 65
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 122
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 5726
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 2,
+       "ram_gb": 112,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 53
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 2,
+       "ram_gb": 112,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 118
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 2,
+       "ram_gb": 112,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 4525
+      }
+     ]
+    },
+    {
+     "id": "BFuzed7.87",
+     "file": "Muse-Glimmer-1.5-30B-BFuzed7.87.bfuzed",
+     "bytes": 29298251472,
+     "sha256": "bd3f6a1f145bb3a63023c35a57ff4fefee1927e124af33310ef724d9942a6707",
+     "mark": "a670142698b90166f256da3b1be1a3e6bd0c836bb2ca483816e043cc08962da6",
+     "bits": 7.87,
+     "lossless": false,
+     "kld": 0.00017,
+     "top1": 0.9969,
+     "about": null,
+     "weights": {
+      "dense": 24802773696,
+      "experts": 0,
+      "ram": 4492710912
+     },
+     "speeds": [
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "conversation",
+       "tokens_s": 119
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "code",
+       "tokens_s": 222
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "prompt 32k",
+       "tokens_s": 3981
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 65
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 125
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 5755
+      }
+     ]
+    },
+    {
+     "id": "BFuzed7.33",
+     "file": "Muse-Glimmer-1.5-30B-BFuzed7.33.bfuzed",
+     "bytes": 27298080464,
+     "sha256": "dbb72a1c9c4a383d58b2cffb0d3a6e09f91334c2cfa1a9f91196a0874511a49b",
+     "mark": "a128d432d10df991c70399b24c11a7c8733fcbc2b54b47e53e9b81e8baf01dcf",
+     "bits": 7.33,
+     "lossless": false,
+     "kld": 0.00025,
+     "top1": 0.996,
+     "about": null,
+     "weights": {
+      "dense": 22802472896,
+      "experts": 0,
+      "ram": 4492710912
+     },
+     "speeds": [
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "conversation",
+       "tokens_s": 120
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "code",
+       "tokens_s": 249
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "prompt 32k",
+       "tokens_s": 3941
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 71
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 143
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 5766
+      }
+     ]
+    },
+    {
+     "id": "BFuzed6.42",
+     "file": "Muse-Glimmer-1.5-30B-BFuzed6.42.bfuzed",
+     "bytes": 23898326736,
+     "sha256": "a6f62d24e2b43b6103c7ce3976ee929279170a7107d83268b156eb952134c543",
+     "mark": "89d009f1337b2e432b39c4d314ec48f289a5b2ceb63717e2d0f9be43ac90f3c2",
+     "bits": 6.42,
+     "lossless": false,
+     "kld": 0.00078,
+     "top1": 0.9925,
+     "about": null,
+     "weights": {
+      "dense": 19402644288,
+      "experts": 0,
+      "ram": 4492710912
+     },
+     "speeds": [
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "conversation",
+       "tokens_s": 137
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "code",
+       "tokens_s": 262
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "prompt 32k",
+       "tokens_s": 4116
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 82
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 158
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 3196
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 82
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 158
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 5612
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 59
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 104
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 1342
+      }
+     ]
+    },
+    {
+     "id": "BFuzed4.46",
+     "file": "Muse-Glimmer-1.5-30B-BFuzed4.46.bfuzed",
+     "bytes": 16598451920,
+     "sha256": "f706ab9ddfd3402b0af424513e6c01ae1cbcdb0a97d5a4d70a6fb28eefde1ec8",
+     "mark": "85e6defb9bb77a70813983713c733ed66fe3543c7bbf4013ef4f2eea01638cec",
+     "bits": 4.46,
+     "lossless": false,
+     "kld": 0.0122,
+     "top1": 0.9697,
+     "about": null,
+     "weights": {
+      "dense": 12102769472,
+      "experts": 0,
+      "ram": 4492710912
+     },
+     "speeds": [
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "conversation",
+       "tokens_s": 176
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "code",
+       "tokens_s": 364
+      },
+      {
+       "gpu": "RTX 5090",
+       "gpus": 1,
+       "ram_gb": 96,
+       "system": "windows",
+       "kind": "prompt 32k",
+       "tokens_s": 6258
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 109
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 227
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 1,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 4826
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 110
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 229
+      },
+      {
+       "gpu": "RTX 4090",
+       "gpus": 2,
+       "ram_gb": 138,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 8489
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 79
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 136
+      },
+      {
+       "gpu": "RTX 3090",
+       "gpus": 1,
+       "ram_gb": 130,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 2000
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 1,
+       "ram_gb": 112,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 98
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 1,
+       "ram_gb": 112,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 226
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 1,
+       "ram_gb": 112,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 3921
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 2,
+       "ram_gb": 112,
+       "system": "linux",
+       "kind": "conversation",
+       "tokens_s": 116
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 2,
+       "ram_gb": 112,
+       "system": "linux",
+       "kind": "code",
+       "tokens_s": 225
+      },
+      {
+       "gpu": "RTX 5080",
+       "gpus": 2,
+       "ram_gb": 112,
+       "system": "linux",
+       "kind": "prompt 32k",
+       "tokens_s": 6922
+      }
+     ]
+    }
+   ],
+   "closeness": "Against the original weights in exact FP32 math, on 33,482 tokens of agent sessions, code, math and WikiText.",
+   "speed_kinds": {
+    "conversation": "One request: everyday questions, replies of 600 tokens, temperature 0.6.",
+    "code": "One request: questions about programs, replies of 600 tokens, temperature 0.6.",
+    "prompt 32k": "Reading a prompt of 32,000 tokens."
+   },
+   "main_speed": "conversation",
+   "recommended": [
+    {
+     "vram_bytes": 45000000000,
+     "level": "BFuzed16"
+    },
+    {
+     "vram_bytes": 33000000000,
+     "level": "BFuzed8.19"
+    },
+    {
+     "vram_bytes": 25000000000,
+     "level": "BFuzed6.42"
+    },
+    {
+     "vram_bytes": 0,
+     "level": "BFuzed4.46"
+    }
+   ]
+  }
+ ]
+}
+,"key":"466920becd683614","signature":"0628f1f08b3065a5c7a8c0b7851609dca950ed8474d550dab4aab23f8923825947311fd2583531f76ba408ddfebc2c9a005c2aaa644b90ed8263ff9eb0eb100c"}

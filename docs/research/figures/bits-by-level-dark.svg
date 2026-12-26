@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 392" width="480" height="392" role="img" aria-labelledby="t d">
+<title id="t">How each level spreads its bits over the matrices</title>
+<desc id="d">Muse 8.73 keeps 15 percent of the weights lossless and gives the rest 8 bits. The smaller the level, the more matrices have 7, 6, 5, 4 or 3 bits. Qwen 8.88 and 7.89 keep a fifth of the expert matrices lossless.</desc>
+<style>@font-face{font-family:'BFuzed Text';font-weight:400;src:url(data:font/woff2;base64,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) format('woff2')}@font-face{font-family:'BFuzed Figures';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAWEAA4AAAAACYQAAAUyAAEZ2wAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbghocSgZgAGQRCAqIEIZaATYCJAMwCxoABCAFglQHIBu9B1GUUU4TxI+DnIzXlCic4uLQ9GTHsixKTdkO8ch/LxF97Ff2vE+7excihaQAUREpUjGKhCcXJ+JTp6IiVGz+ENvsAB17WAcuOvxVqIuo1H1H5P86wPxfjhvTFujEAssONE7k7tqfGvTvN9agtTxLMLCzloVjaRsw6yUUGPY2Vmn2UCCVqfXMawnmASViUvZhZgsd8HmqCw1wvQ3LTAZcWvhlXOhNVHoyYEcQrTJRZq6CfNWis5IYMXI0QIbxtwqqk/GbElsjSLRqfDqB5+uFtqF9XJ4h4b1KnQnGTXC1DqIxqJAL2PGb6HysTwnvVCK62tIbTB6coR5KowXzBJXOoP+Xo/MhOSvJNGRMGD0j9FNtYbAvIFMfgxS4Nk2eANnoYGxc6NYNN0dwwAa5bco/R6D9ki0E8r9WsQGKQoOVEIkikttoKZ6llRsYiRAlTqbcUUJWGDPju3bRqBGDOrQWrBEZ/8dNOI9aC9Q38gCA/ED/iZHFOAAaaLY93c5lokIPkqNwkkiGHFxyfDz0+mvXoLLr1/EGJpMpD5UNzx/D6o8cEciW9KRXT65dBTAmg82eOOLTsDUj3DMCQVj9ZC8o7WOG1R/bJYYRGBmH8YHdxw2sBzFeeuXAFcaVvzABlY3Ps7J/U6R3NMEx0a5CXdu3vptzY7/zgLzpYxpgEe1LTEgcVzR5RY11DlxHmr1rVwGYLx2aO6pBZurIlYAzkp5pZwcBHgLhIBDB4Tt+TSFdTMbrzK0BqKx/WoHB2rcOlW2cvp6dR4/uRubzzoLSvil5OnPnGihdPXMFRzAIh3CAAwzGAxg4HffBaX4YA6OF1V+7dJDQecMcG5IHAmefD9kBZqq6cIXRcHzlhdlnB6Vo6WgAgmUEi/jch1FtWwkZG0NTcTt7KQtM68IFYiWla81bVajN+2PkdASqa+bBxV2K2qgaFZizcyWdoLwWIjcnJGaJc+dJXB+QENvlCyJRyf6/fweLwueVFPTnqXqKppVoAV+ki2v3P/bbiEanUXLVAnR1/dVyKURg61icinL8+HAwwFFzN8GXwWSang6bV8ktV0FTBXeUFWn7WVzxdGiRtk5R6iuFtYcPRbA8UaCM2vnxUhfZGMZ2nBFqVsFS7lbu/M/dyHRDRUuF5JkZXUHrirRw2jM7RJPgUWzebiBB8TUqlrsM7FKz67KrU/9V/QNBpamILXkj8kH5x4sC+2pZ/ALp9PJsrqdPudX03iS7bFOX+jytFxGe7iWocIR/DZ+XgVcpt+z3BHP9YSsqBnI6whPCO6s6MxMyOwD/GrzwqyN+iC1uqHH+5zrSmTqNKpMy7f7gkyS6JkhVN5GwSs0lnTni6Kwmans2TsjDPcTPitmqOYP/DKn2mULcRF2YOqb+2vR0/bloZYJ5iKqsYnBpaoNy9Nx+RYNEfQVF+URDw0JBRQX5QgB60z9sAKwff5QrvEOQdQv/5kUXh3Cb/ZsgyAtY+D37Df7ep/VZEVYnws/RKxB+D/b6mfj4JwAIn2Y+X6gD1MoRbM85B0qdfvjZ57M9qbaqNPA7sJ0kkbTvjKTmXYR0HVyCiFbr3YRIuw3wFVNZ7DMqK4v9Gm2WRtu4WW+XO85JkSpPujgxYmUi6NDqIIEmZERBb2EqMF0Y2DyGpSniRYkwgNayoi1WXJouA0HJ0bJMqTKY0KQpRpzSr2YJpyFCiiSa3CVJFidclgzqaPKkiqK5oboyG1RZ8lORCNSDprKki6r03qIkiWMjRSIgL1FkSzTXTm+nzuRCsL4xlCw=) format('woff2')}.t{font:400 15px 'BFuzed Text','IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;fill:#f6eee6}.s{font:400 15px 'BFuzed Text','IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;fill:#c6b9ad}.u{font:400 15px 'BFuzed Text','IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;fill:#ffb858}.k{font:600 15px 'BFuzed Figures',Saira, 'Segoe UI', system-ui, sans-serif;fill:#241202}@media (max-width:400px){.t{font-size:16px}.s{font-size:16px}.u{font-size:16px}.k{font-size:15px}}</style>
+<text class="s" x="8.0" y="20.0">Muse Glimmer 1.5 30B, weights in VRAM</text>
+<text class="u" x="8.0" y="48.0">8.73</text>
+<path d="M52.00 54.00L61.34 32.00L122.46 32.00L113.12 54.00Z" fill="#ffa62e" fill-opacity="1"/>
+<text class="k" x="87.0" y="48.0" text-anchor="middle">exact</text>
+<path d="M114.62 54.00L123.96 32.00L471.84 32.00L462.50 54.00Z" fill="#ffa62e" fill-opacity="0.8"/>
+<text class="k" x="293.0" y="48.0" text-anchor="middle">8 bits</text>
+<text class="u" x="8.0" y="76.0">8.19</text>
+<path d="M52.00 82.00L61.34 60.00L62.31 60.00L52.97 82.00Z" fill="#ffa62e" fill-opacity="1"/>
+<path d="M54.47 82.00L63.81 60.00L398.91 60.00L389.58 82.00Z" fill="#ffa62e" fill-opacity="0.8"/>
+<text class="k" x="226.4" y="76.0" text-anchor="middle">8 bits</text>
+<path d="M391.08 82.00L400.41 60.00L471.84 60.00L462.50 82.00Z" fill="#ffa62e" fill-opacity="0.62"/>
+<text class="t" x="431.2" y="76.0" text-anchor="middle">7</text>
+<text class="u" x="8.0" y="104.0">7.87</text>
+<path d="M52.00 110.00L61.34 88.00L61.90 88.00L52.56 110.00Z" fill="#ffa62e" fill-opacity="1"/>
+<path d="M54.06 110.00L63.40 88.00L254.30 88.00L244.96 110.00Z" fill="#ffa62e" fill-opacity="0.8"/>
+<text class="k" x="153.9" y="104.0" text-anchor="middle">8 bits</text>
+<path d="M246.46 110.00L255.80 88.00L468.54 88.00L459.20 110.00Z" fill="#ffa62e" fill-opacity="0.62"/>
+<text class="t" x="357.3" y="104.0" text-anchor="middle">7 bits</text>
+<path d="M460.70 110.00L470.04 88.00L471.84 88.00L462.50 110.00Z" fill="#ffa62e" fill-opacity="0.47"/>
+<text class="u" x="8.0" y="132.0">7.33</text>
+<path d="M52.82 138.00L62.16 116.00L67.67 116.00L58.33 138.00Z" fill="#ffa62e" fill-opacity="0.8"/>
+<path d="M59.83 138.00L69.17 116.00L410.86 116.00L401.52 138.00Z" fill="#ffa62e" fill-opacity="0.62"/>
+<text class="t" x="235.1" y="132.0" text-anchor="middle">7 bits</text>
+<path d="M403.02 138.00L412.36 116.00L471.84 116.00L462.50 138.00Z" fill="#ffa62e" fill-opacity="0.47"/>
+<text class="t" x="437.2" y="132.0" text-anchor="middle">6</text>
+<text class="u" x="8.0" y="160.0">6.42</text>
+<path d="M52.00 166.00L61.34 144.00L61.90 144.00L52.56 166.00Z" fill="#ffa62e" fill-opacity="0.8"/>
+<path d="M54.06 166.00L63.40 144.00L66.43 144.00L57.09 166.00Z" fill="#ffa62e" fill-opacity="0.62"/>
+<path d="M58.59 166.00L67.93 144.00L401.39 144.00L392.05 166.00Z" fill="#ffa62e" fill-opacity="0.47"/>
+<text class="t" x="229.7" y="160.0" text-anchor="middle">6 bits</text>
+<path d="M393.55 166.00L402.89 144.00L471.84 144.00L462.50 166.00Z" fill="#ffa62e" fill-opacity="0.34"/>
+<text class="t" x="432.4" y="160.0" text-anchor="middle">5</text>
+<text class="u" x="8.0" y="188.0">4.46</text>
+<path d="M54.88 194.00L64.22 172.00L322.28 172.00L312.94 194.00Z" fill="#ffa62e" fill-opacity="0.24"/>
+<text class="t" x="188.3" y="188.0" text-anchor="middle">4 bits</text>
+<path d="M314.44 194.00L323.78 172.00L471.84 172.00L462.50 194.00Z" fill="#ffa62e" fill-opacity="0.15"/>
+<text class="t" x="392.9" y="188.0" text-anchor="middle">3 bits</text>
+<text class="s" x="8.0" y="224.0">Qwen 4 35B, experts</text>
+<text class="u" x="8.0" y="252.0">8.88</text>
+<path d="M52.00 258.00L61.34 236.00L140.59 236.00L131.25 258.00Z" fill="#ffa62e" fill-opacity="1"/>
+<text class="k" x="96.0" y="252.0" text-anchor="middle">exact</text>
+<path d="M132.75 258.00L142.09 236.00L384.49 236.00L375.16 258.00Z" fill="#ffa62e" fill-opacity="0.8"/>
+<text class="k" x="258.4" y="252.0" text-anchor="middle">8 bits</text>
+<path d="M376.66 258.00L385.99 236.00L440.53 236.00L431.19 258.00Z" fill="#ffa62e" fill-opacity="0.62"/>
+<text class="t" x="408.3" y="252.0" text-anchor="middle">7</text>
+<path d="M432.69 258.00L442.03 236.00L470.60 236.00L461.26 258.00Z" fill="#ffa62e" fill-opacity="0.47"/>
+<text class="t" x="451.4" y="252.0" text-anchor="middle">6</text>
+<text class="u" x="8.0" y="280.0">7.89</text>
+<path d="M52.00 286.00L61.34 264.00L150.48 264.00L141.14 286.00Z" fill="#ffa62e" fill-opacity="1"/>
+<text class="k" x="101.0" y="280.0" text-anchor="middle">exact</text>
+<path d="M142.64 286.00L151.98 264.00L197.45 264.00L188.11 286.00Z" fill="#ffa62e" fill-opacity="0.8"/>
+<text class="k" x="169.8" y="280.0" text-anchor="middle">8</text>
+<path d="M189.61 286.00L198.95 264.00L268.72 264.00L259.38 286.00Z" fill="#ffa62e" fill-opacity="0.62"/>
+<text class="t" x="228.9" y="280.0" text-anchor="middle">7</text>
+<path d="M260.88 286.00L270.22 264.00L368.84 264.00L359.50 286.00Z" fill="#ffa62e" fill-opacity="0.47"/>
+<text class="t" x="314.6" y="280.0" text-anchor="middle">6</text>
+<path d="M361.00 286.00L370.34 264.00L453.71 264.00L444.37 286.00Z" fill="#ffa62e" fill-opacity="0.34"/>
+<text class="t" x="407.1" y="280.0" text-anchor="middle">5</text>
+<path d="M445.87 286.00L455.21 264.00L471.43 264.00L462.09 286.00Z" fill="#ffa62e" fill-opacity="0.24"/>
+<text class="u" x="8.0" y="308.0">6.59</text>
+<path d="M52.00 314.00L61.34 292.00L82.50 292.00L73.16 314.00Z" fill="#ffa62e" fill-opacity="0.8"/>
+<path d="M74.66 314.00L84.00 292.00L164.90 292.00L155.56 314.00Z" fill="#ffa62e" fill-opacity="0.62"/>
+<text class="t" x="119.5" y="308.0" text-anchor="middle">7</text>
+<path d="M157.06 314.00L166.40 292.00L364.72 292.00L355.38 314.00Z" fill="#ffa62e" fill-opacity="0.47"/>
+<text class="t" x="260.6" y="308.0" text-anchor="middle">6 bits</text>
+<path d="M356.88 314.00L366.22 292.00L458.24 292.00L448.90 314.00Z" fill="#ffa62e" fill-opacity="0.34"/>
+<text class="t" x="407.3" y="308.0" text-anchor="middle">5</text>
+<path d="M450.40 314.00L459.74 292.00L471.43 292.00L462.09 314.00Z" fill="#ffa62e" fill-opacity="0.24"/>
+</svg>

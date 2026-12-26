@@ -1,0 +1,324 @@
+BFuzed Source-Available License
+
+Copyright (c) 2026 Ben Gamliel
+
+BFuzed is source-available software. It is NOT "open source" software as defined by the Open Source
+Initiative, and this license is not an open source license.
+
+This license has two parts:
+
+  PART ONE   - Base Terms (the license that grants the rights).
+  PART TWO   - BFuzed Additional Terms (definitions, permissions and restrictions that apply to
+               BFuzed in particular, including your ownership of Outputs).
+
+The Base Terms are adapted from the "Sustainable Use License", Version 1.0, published by n8n GmbH
+(https://github.com/n8n-io/n8n/blob/master/LICENSE.md). n8n has no connection with BFuzed and does
+not endorse it. The Base Terms are reproduced word for word, except that the license has a name of
+its own, the licensor is named, the headings are plain text, and n8n's paragraphs about its own
+repository and about third-party components are left out.
+
+
+#####################################################################################################
+PART ONE - BASE TERMS
+#####################################################################################################
+
+Acceptance
+
+By using the software, you agree to all of the terms and conditions below.
+
+Copyright License
+
+The licensor grants you a non-exclusive, royalty-free, worldwide, non-sublicensable,
+non-transferable license to use, copy, distribute, make available, and prepare derivative works of
+the software, in each case subject to the limitations below.
+
+Limitations
+
+You may use or modify the software only for your own internal business purposes or for
+non-commercial or personal use. You may distribute the software or provide it to others only if you
+do so free of charge for non-commercial purposes. You may not alter, remove, or obscure any
+licensing, copyright, or other notices of the licensor in the software. Any use of the licensor's
+trademarks is subject to applicable law.
+
+Patents
+
+The licensor grants you a license, under any patent claims the licensor can license, or becomes
+able to license, to make, have made, use, sell, offer for sale, import and have imported the
+software, in each case subject to the limitations and conditions in this license. This license does
+not cover any patent claims that you cause to be infringed by modifications or additions to the
+software. If you or your company make any written claim that the software infringes or contributes
+to infringement of any patent, your patent license for the software granted under these terms ends
+immediately. If your company makes such a claim, your patent license ends immediately for work on
+behalf of your company.
+
+Notices
+
+You must ensure that anyone who gets a copy of any part of the software from you also gets a copy
+of these terms. If you modify the software, you must include in any modified copies of the software
+a prominent notice stating that you have modified the software.
+
+No Other Rights
+
+These terms do not imply any licenses other than those expressly granted in these terms.
+
+Termination
+
+If you use the software in violation of these terms, such use is not licensed, and your license will
+automatically terminate. If the licensor provides you with a notice of your violation, and you cease
+all violation of this license no later than 30 days after you receive that notice, your license will
+be reinstated retroactively. However, if you violate these terms after such reinstatement, any
+additional violation of these terms will cause your license to terminate automatically and
+permanently.
+
+No Liability
+
+As far as the law allows, the software comes as is, without any warranty or condition, and the
+licensor will not be liable to you for any damages arising out of these terms or the use or nature
+of the software, under any kind of legal claim.
+
+Definitions
+
+The "licensor" is Ben Gamliel, an individual, and any successor to or assignee of the licensor's
+rights in the software.
+
+The "software" is the software the licensor makes available under these terms, including any portion
+of it.
+
+"You" refers to the individual or entity agreeing to these terms.
+
+"Your company" is any legal entity, sole proprietorship, or other kind of organization that you work
+for, plus all organizations that have control over, are under the control of, or are under common
+control with that organization. Control means ownership of substantially all the assets of an
+entity, or the power to direct its management and policies by vote, contract, or otherwise. Control
+can be direct or indirect.
+
+"Your license" is the license granted to you for the software under these terms.
+
+"Use" means anything you do with the software requiring your license.
+
+"Trademark" means trademarks, service marks, and similar rights.
+
+
+#####################################################################################################
+PART TWO - BFUZED ADDITIONAL TERMS
+#####################################################################################################
+
+1. Relationship to the Base Terms
+
+1.1 These Additional Terms are part of the terms of your license. They explain how the Base Terms
+    apply to BFuzed and they add permissions and restrictions. If an Additional Term conflicts with
+    a Base Term, the Additional Term controls.
+
+1.2 BFuzed is made available as source-available software. To the extent source code is made
+    available, it is made available so that it can be read and used under these terms. Nothing in
+    these terms makes BFuzed open source software.
+
+2. Definitions
+
+In these Additional Terms:
+
+2.1 "BFuzed" or the "Software" means the BFuzed inference engine made available by the licensor,
+    including its executable programs, libraries, source code (if made available), documentation,
+    configuration and data files, in each case as made available by the licensor, and any portion of
+    them. The Software does not include Third-Party Components or Models.
+
+2.2 "Outputs" means text, code, images, audio, video, data and any other material that is generated
+    by running a Model with the Software in response to your inputs. Outputs do not include the
+    Software, any portion of the Software, or any Model.
+
+2.3 "Internal Use" means installing and running the Software on computers that are owned, leased,
+    rented or otherwise controlled by you or Your company (including virtual machines dedicated to
+    you or Your company), at Your company's premises or on infrastructure under its control, for
+    use only by Your company's own employees and by individual contractors working under its
+    direction and on its behalf, for Your company's own internal work. Internal Use includes using
+    Outputs in Your company's business, and delivering Outputs to customers as finished work
+    product. Internal Use does not include any Commercial Service.
+
+2.4 "Commercial Service" means any product, service, application or other offering, whether sold,
+    licensed, supported or provided for a fee or free of charge, that:
+
+    (a) offers or makes available the Software, or access to any of its functionality, to third
+        parties (that is, persons other than you and, in the case of a company, its personnel
+        described in Section 2.3), including as an API, a hosted, cloud or managed service, a
+        "model serving" or inference service, a public or shared bot, software as a service, or any
+        other service over a network;
+
+    (b) uses the Software to power, or is built on, an artificial intelligence product or service
+        that is offered to others; or
+
+    (c) embeds, bundles or incorporates the Software (or any part of it) as a component of a
+        commercial product or service, or redistributes the Software (or any part of it) as part of
+        a commercial product or service.
+
+    A product, service or package is "commercial" for this purpose if it, or access to it, support
+    for it or anything bundled with it, is sold or licensed for a fee, or if it is offered to
+    produce revenue (for example by advertising or subscriptions), or as part of a business.
+
+    What distinguishes a Commercial Service from permitted use is whether third parties obtain the
+    functionality of the Software itself (their own inputs processed by the Software, on request,
+    whether automatically or with human involvement), as opposed to receiving the finished work of
+    a person who used the Software as a tool. Delivering Outputs is not, by itself, a Commercial
+    Service.
+
+    Passing on the unmodified package as Section 4.3 allows is not, by itself, a Commercial Service.
+
+2.5 "Models" means machine-learning models, weights and checkpoints, in any format, including model
+    files that are converted to, or stored in, a format used by the Software and including any
+    tokenizer or configuration that belongs to a model, except the tokenizer files that are
+    distributed with the Software (Section 2.6). The Software does not include any Model.
+
+2.6 "Third-Party Components" means any code, data, library or other material in or distributed with
+    the Software that is not owned by the licensor, including the components listed in the file
+    THIRD_PARTY_LICENSES.md that accompanies the Software (for example, third-party data and image
+    decoding code, the NVIDIA cuBLAS libraries, the Microsoft Visual C++ runtime libraries, and the
+    tokenizer files of the supported models, licensed under the Apache License 2.0).
+
+2.7 "Commercial License" means a separate written license agreement signed or confirmed in writing by
+    the licensor.
+
+3. Your Outputs
+
+3.1 As between you and the licensor, and to the extent permitted by applicable law, you own your
+    Outputs. The licensor claims no copyright, license, royalty, revenue share or other right in
+    your Outputs, and does not restrict how you use them. You may use, copy, modify, publish,
+    distribute, license and sell your Outputs, including for commercial purposes, and you do not
+    need to give the licensor credit.
+
+3.2 The restrictions in these terms apply to the Software and not to Outputs. Outputs are not
+    derivative works of the Software.
+
+3.3 Using the Software as a tool to create Outputs is a permitted use under these terms, whether or
+    not you, or someone for whom you work, later publishes, sells or otherwise uses the Outputs
+    commercially. This permission does not include any Commercial Service.
+
+3.4 Your ownership of, and right to use, Outputs is not affected by the end of your license or by the
+    end of these terms.
+
+3.5 The licensor gives no warranty that Outputs are accurate, original, lawful, non-infringing or
+    protected by copyright, and the rights of third parties in Outputs are not affected by this
+    Section. Outputs may also be affected by the license of the Model that produced them, which is
+    separate from these terms (see Section 7).
+
+4. What is permitted free of charge
+
+Subject to the Base Terms, Section 5 and Section 7, you may use the Software, free of charge and
+without asking the licensor, for any of the following:
+
+4.1 Personal use, research, education and creating content. You may use the Software for your
+    personal use, for research (academic or other), for education and study (including by
+    educational institutions, teachers and their enrolled students, on equipment controlled by the
+    institution), and to create content of any kind, including as a creator, writer, artist,
+    developer, researcher or freelancer, for yourself or for clients, whether or not you are paid
+    for that work, in each case by running the Software on computers that you or your organization
+    control. Section 3 applies to the Outputs.
+
+4.2 Internal Use by a company. A company or other organization may use the Software for Internal Use
+    without paying and without a Commercial License. Internal Use does not require that the
+    organization be non-profit or small.
+
+4.3 Redistribution of the unmodified package. You may redistribute the Software, in the unmodified
+    form and package in which the licensor made it available, to others, but only if all of the
+    following apply: (a) you do so free of charge and not as a condition of, or together with, the
+    sale or supply of anything else for a fee; (b) it is not part of a Commercial Service; (c) you
+    include a copy of these terms and of THIRD_PARTY_LICENSES.md and keep every licensing,
+    copyright and other notice in the package intact, as the Base Terms require; and (d) Third-Party
+    Components are distributed only in the unmodified package, only together with the Software and
+    never on their own. Modified versions may be distributed only as the Base Terms allow (free of
+    charge, for non-commercial purposes, with a prominent notice stating that they were modified)
+    and remain subject to these terms.
+
+5. What requires the licensor's prior written permission
+
+5.1 Without a Commercial License, you may not:
+
+    (a) provide or operate a Commercial Service, whether you charge for it or not;
+
+    (b) use the Software to power an artificial intelligence product or service that you or anyone
+        else offers to others;
+
+    (c) embed, bundle or incorporate the Software (or any part of it) in a commercial product or
+        service, or redistribute, resell, sublicense, rent, lease or lend the Software (or any
+        part of it) as a commercial product or service, as part of one, or for a fee;
+
+    (d) use the Software to build or operate a Commercial Service through an affiliate, a customer,
+        a contractor or any other person, or do indirectly what this Section prohibits you from
+        doing directly.
+
+5.2 Section 5.1 applies to modified versions of the Software and to products or services that
+    incorporate the Software or any part of it.
+
+5.3 The licensor may refuse permission, or grant it on terms of its own choosing, including a fee.
+    Silence, or a past or other license, does not give permission.
+
+5.4 If a use falls under both Section 4 and Section 5.1, Section 5.1 controls. If you are not sure
+    whether a use is permitted, ask the licensor first: contact@bfuzed.com (Section 6).
+
+6. Commercial licenses
+
+For a Commercial License, contact the licensor at contact@bfuzed.com and describe the intended use.
+A Commercial License is granted only in writing. No Commercial License arises from the licensor's
+conduct, from discussions or from a failure to enforce these terms.
+
+7. Third-Party Components and Models
+
+7.1 Third-Party Components are licensed under their own terms, as stated in THIRD_PARTY_LICENSES.md
+    and in the components themselves. They are not licensed to you under these terms, and these
+    terms do not change those terms. You may use them only as part of the Software and in the way
+    their own terms permit.
+
+7.2 You may not reverse engineer, decompile or disassemble any Third-Party Component that is
+    distributed in binary form, or remove or alter any notice in it, except to the extent that
+    applicable law or the Third-Party Component's own terms expressly permit despite this limitation.
+
+7.3 Models are not covered by these terms. The Software does not include any Model. Each Model is
+    licensed separately by its authors, under its own license, and you are solely responsible for
+    complying with the license of every Model that you obtain, convert or run.
+
+8. Trademarks
+
+These terms give you no right to use the name "BFuzed" or the licensor's logos or other
+Trademarks, except to truthfully say that you use or distribute the Software, and without implying
+that the licensor sponsors or endorses you or your product.
+
+9. No warranty, limitation of liability
+
+9.1 The "No Liability" clause of the Base Terms also applies, to the same extent, to the Outputs, to
+    Third-Party Components, to Models, and to any file, data or service connected with the Software.
+
+9.2 To the maximum extent permitted by applicable law, the Software is provided "as is" and "as
+    available" with all faults. The licensor makes no warranty or condition of any kind, express or
+    implied, including any warranty of merchantability, fitness for a particular purpose, accuracy,
+    availability, security, title or non-infringement, and no warranty about Outputs. You are
+    responsible for how you use the Software and the Outputs and for checking them before relying
+    on them.
+
+9.3 To the maximum extent permitted by applicable law, the licensor is not liable to you or to anyone
+    else for any direct, indirect, incidental, special, consequential or other damages or loss
+    (including loss of data, profit, revenue or goodwill, or business interruption) arising out of
+    these terms, the Software, Outputs, Third-Party Components or Models, or their use or inability
+    to use them, whatever the legal theory and even if the licensor was told that such damages were
+    possible.
+
+10. Governing law and jurisdiction
+
+These terms, and any dispute arising out of or connected with them or with the Software, are
+governed by the laws of the place where the licensor resides, without regard to its conflict of
+laws rules. The competent courts of that place have exclusive jurisdiction over any such dispute,
+and you and the licensor submit to that jurisdiction. Nothing in this Section takes away rights that
+applicable mandatory law gives you and that cannot be waived by agreement.
+
+11. General
+
+11.1 Severability. If a court of competent jurisdiction holds any provision of these terms (or part
+     of a provision) invalid or unenforceable, that provision is enforced to the maximum extent the
+     law permits, or, if that is not possible, it is severed, and the rest of these terms remains in
+     full force.
+
+11.2 Later versions. The licensor may release later versions of the Software under different terms.
+     These terms continue to apply to each version that you received under them.
+
+11.3 No waiver. A delay in enforcing a provision, or enforcing it in one case but not another, is
+     not a waiver of it.
+
+11.4 Language. This license is written in English, and the English text controls over any
+     translation or summary.

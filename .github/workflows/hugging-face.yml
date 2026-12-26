@@ -1,0 +1,69 @@
+# Writes models/<name>.md as the README of https://huggingface.co/BFuzed/<name> when it changes here.
+# There is no stored key: Hugging Face trusts this workflow for these repositories (https://huggingface.co/docs/hub/trusted-publishers).
+name: Model pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["models/*.md"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: model-pages
+
+jobs:
+  publish:
+    if: github.repository == 'BFuzed/BFuzed' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Update the pages that differ
+        shell: python3 {0}
+        run: |
+          import base64, json, os, pathlib, urllib.error, urllib.parse, urllib.request
+
+          HUB = os.environ.get("HF_ENDPOINT", "https://huggingface.co")
+
+          def ask(url, data=None, headers={}):
+              with urllib.request.urlopen(urllib.request.Request(url, data, headers), timeout=60) as answer:
+                  return answer.read()
+
+          def token_for(repository):
+              """GitHub confirms which workflow this is; Hugging Face answers with a token for one repository and one hour."""
+              proof = json.loads(ask(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=" + urllib.parse.quote(HUB, safe=""),
+                                     headers={"Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]}))["value"]
+              token = json.loads(ask(HUB + "/oauth/token", json.dumps({
+                  "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+                  "subject_token_type": "urn:ietf:params:oauth:token-type:id_token",
+                  "subject_token": proof,
+                  "resource": repository,
+              }).encode(), {"Content-Type": "application/json"}))["access_token"]
+              print("::add-mask::" + token)
+              return token
+
+          failed = False
+          for page in sorted(pathlib.Path("models").glob("*.md")):
+              repository, text = "BFuzed/" + page.stem, page.read_bytes()
+              try:
+                  if ask(f"{HUB}/{repository}/raw/main/README.md") == text:
+                      print(repository + ": no change")
+                      continue
+                  commit = [
+                      {"key": "header", "value": {"summary": "Update the model page", "description": ""}},
+                      {"key": "file", "value": {"path": "README.md", "encoding": "base64", "content": base64.b64encode(text).decode()}},
+                  ]
+                  ask(f"{HUB}/api/models/{repository}/commit/main", "\n".join(map(json.dumps, commit)).encode(),
+                      {"Authorization": "Bearer " + token_for(repository), "Content-Type": "application/x-ndjson"})
+                  print(repository + ": updated")
+              except urllib.error.HTTPError as error:
+                  print(f"::error::{repository}: {error.code} {error.read().decode(errors='replace')[:300]}")
+                  failed = True
+          raise SystemExit(failed)

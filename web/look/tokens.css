@@ -1,0 +1,163 @@
+/* Tokens: every colour, size, distance and duration of the interface is named here and only here.
+
+   Three materials, each with one meaning:
+     steel   what the hand touches    keys, switches, the caps of the engine
+     glass   what the eye looks into  the engine, the bars of memory; dark in both themes, because light is only seen in the dark
+     light   what runs                tokens, downloads, the weights of the model, and the one next step (never decoration)
+   So the amount of amber on the screen is the amount of work being done.
+
+   light-dark(for the light theme, for the dark one): both themes stand side by side and cannot drift apart. The system decides;
+   data-theme="light" or "dark" on <html> decides instead. */
+
+@layer tokens, base, parts, engine, places;
+
+@font-face { font-family: "BFuzed Text"; src: url("fonts/text-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "BFuzed Text"; src: url("fonts/text-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "BFuzed Text"; src: url("fonts/text-600.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "BFuzed Figures"; src: url("fonts/figures-500.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: "BFuzed Figures"; src: url("fonts/figures-600.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "BFuzed Mono"; src: url("fonts/mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+@layer tokens {
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  /* ---- ground: real black, with a breath of warmth where the engine lies; warm paper by day */
+  --ground: light-dark(#faecda, #000000);
+  --ground-picture: radial-gradient(1000px 440px at 50% 170px, light-dark(rgb(255 255 255 / .8), rgb(255 138 34 / .085)), transparent 74%) 0 0 / 100% 500px no-repeat, linear-gradient(180deg, light-dark(#fdf6ec, #0b0807), light-dark(#faecda, #000000)) 0 0 / 100% 520px no-repeat;      /* a gradient ends where nothing changes any more: below it lies plain colour, which costs nothing to paint again */
+
+  /* ---- steel, weak: header, panels, sheets */
+  --head: linear-gradient(180deg, light-dark(#fffbf5, #2a2320), light-dark(#faeede, #1a1513) 55%, light-dark(#f7e8d6, #120e0c));
+  --head-line: light-dark(#e0c8ae, #3d322d);
+  --panel: linear-gradient(180deg, light-dark(#fffdf9, #1f1917), light-dark(#fff9f1, #15100f)) 0 0 / 100% 72px no-repeat, light-dark(#fff9f1, #15100f);
+  --panel-flat: light-dark(#fff9f1, #15100f);          /* the same in one colour, for what lies on a panel and must cover it */
+  --panel-edge: light-dark(#e8d2ba, #342a26);
+  --panel-lit: light-dark(#ffffff, rgb(255 236 220 / .10));      /* the lit upper edge */
+  --sheet: linear-gradient(180deg, light-dark(#fffdf9, #332a27), light-dark(#fff8ef, #211a18) 64px, light-dark(#fef5ea, #1a1513));
+  --sheet-edge: light-dark(#d9bea2, #574a44);
+  --row: light-dark(#f0dfcb, #2b2320);                 /* a hairline between rows */
+  --line: light-dark(#d5b999, #4d413b);                /* a stronger one: between subjects, round a socket */
+  --over: light-dark(rgb(150 90 40 / .07), rgb(255 226 200 / .055));      /* a row under the pointer */
+  --veil: light-dark(rgb(74 44 20 / .38), rgb(0 0 0 / .66));
+
+  /* ---- steel, strong: keys */
+  --key: linear-gradient(180deg, light-dark(#ffffff, #6a5f5a), light-dark(#f7ece1, #4d4440) 48%, light-dark(#ead9c8, #3a322f));
+  --key-over: linear-gradient(180deg, light-dark(#ffffff, #7a6e68), light-dark(#fbf2e8, #5a504b) 48%, light-dark(#f0e2d3, #453c38));
+  --key-down: linear-gradient(180deg, light-dark(#e2cfbc, #2c2522), light-dark(#eddfd0, #3a322e));
+  --key-edge: light-dark(#b9997d, #0c0807);
+  --key-lit: light-dark(#ffffff, rgb(255 243 232 / .34));
+  --key-text: light-dark(#2a190d, #fdf6ef);
+  --main: linear-gradient(180deg, #ffd99c, #ffb347 48%, #f0942a);          /* the one next step; the same in both themes */
+  --main-over: linear-gradient(180deg, #ffe3b4, #ffc163 48%, #f7a23c);
+  --main-edge: light-dark(#a8611a, #7a430a);
+  --main-lit: rgb(255 255 255 / .7);
+  --main-text: #241202;
+  --handle: linear-gradient(180deg, light-dark(#ffffff, #f3e8e0), light-dark(#e3d2c1, #a5968c) 60%, light-dark(#c9b29c, #7d6f67));       /* of a slider, a switch */
+
+  /* ---- wells: what is written into */
+  --well: light-dark(#fffefb, #080504);
+  --well-edge: light-dark(#cfb296, #453a35);
+  --well-over: light-dark(#b08d6c, #6e5f57);
+  --well-shade: light-dark(rgb(90 50 20 / .16), rgb(0 0 0 / .9));
+
+  /* ---- glass: dark in both themes */
+  --glass: #0a0604;
+  --glass-tube: linear-gradient(180deg, #a59d99 0, #5b5350 3%, #2a2320 14%, #0b0705 26%, #080504 72%, #231c19 90%, #8f8783 97%, #4c4441);
+  --cap: linear-gradient(180deg, light-dark(#ffffff, #efe4dd) 0, light-dark(#e4d7ca, #83766f) 9%, light-dark(#f7eee6, #a09288) 33%, light-dark(#bda998, #5d504a) 54%, light-dark(#98846f, #3d302b) 82%, light-dark(#c9b6a4, #6b5b52));
+  --glass-text: #f8eee1;
+  --glass-text-2: #dccab4;
+  --glass-text-3: #b09a82;
+
+  /* ---- light */
+  --amber: #ffa62e;
+  --amber-deep: #a8570f;
+  --amber-white: #fff4d8;
+  --light: linear-gradient(90deg, #8a4a10, #ffa62e 82%, #ffe9b8);          /* light that runs in from the left */
+  --light-rest: light-dark(#c9a077, #8a6238);          /* the same when it is held */
+  --ink-amber: light-dark(#934600, #ffb858);           /* amber as words and marks on ground and panels */
+  --hot: light-dark(#934600, #ffdc9c);                 /* a speed of this moment, outside the glass */
+
+  /* ---- text */
+  --text: light-dark(#2a190d, #f6eee6);
+  --text-2: light-dark(#5b4535, #c6b9ad);              /* second to read */
+  --text-3: light-dark(#735a47, #a19287);              /* labels, units */
+
+  /* ---- trouble. A yellow sign for what can do harm, a red one for what is broken; nothing else has a colour of its own */
+  --bad: light-dark(#b3260f, #ff8a74);
+  --bad-ground: light-dark(#fde6df, #33130c);
+  --bad-edge: light-dark(#e0a192, #7c3425);
+  --warn: light-dark(#8a5a00, #ffd75e);
+  --warn-ground: light-dark(#fdf0c8, #2b2108);
+  --warn-edge: light-dark(#d9bd6a, #6d5719);
+  --blue: light-dark(#1a62c9, #7fb4ff);                /* only for the link behind a promise: what it means in full */
+  --good: light-dark(#2f6b2a, #a9d59a);                /* only for "free", "complete", where a word alone would be read twice */
+  --found: light-dark(#ffe0a6, #6b4413);               /* behind words that were searched for, a row that was led to */
+  --focus: light-dark(#9a4a00, #ffcf87);
+
+  /* ---- what lies in memory. Always in this order, always with its name */
+  --m-weights: #ffa62e;
+  --m-kv: #ffe3b3;
+  --m-buffers: #94867b;
+  --m-cache: #c09a63;
+  --m-others: #4f4540;
+
+  /* ---- charts: five clients or models and one for the rest. Computed, not chosen by eye: every pair stays apart for people who do not see red and
+     green. In this order, never by rank: a colour belongs to its client. They exist only inside charts */
+  --c-1: light-dark(#c4650a, #ee9524);
+  --c-2: light-dark(#1b93ab, #29b0cb);
+  --c-3: light-dark(#8d325c, #d25579);
+  --c-4: light-dark(#4a620b, #5f7a26);
+  --c-5: light-dark(#886acf, #8163c8);
+  --c-rest: light-dark(#9c8b7c, #7f726a);
+  --c-line: var(--c-1);                                /* a speed over time */
+  --c-band: color-mix(in oklab, var(--c-1) 20%, transparent);      /* its middle half */
+  --c-grid: light-dark(#ecd9c4, #2b2320);
+  --c-axis: light-dark(#cbb196, #54473f);
+
+  /* ---- type. Words in one face, figures and headings in the other: its square curves are those of our wordmark */
+  --words: "BFuzed Text", system-ui, "Segoe UI", "Noto Sans", sans-serif;
+  --figures: "BFuzed Figures", "BFuzed Text", system-ui, sans-serif;
+  --mono: "BFuzed Mono", ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace;
+  --size-note: .8125rem;       /* 13: units, captions. Nothing is smaller */
+  --size-small: .875rem;       /* 14: second lines, tables */
+  --size-body: .9375rem;       /* 15 */
+  --size-part: 1.125rem;       /* 18: the name of a part */
+  --size-say: 1.25rem;         /* 20: the sentence */
+  --size-place: 1.75rem;       /* 28: the name of a place */
+  --size-figure: 1.4375rem;    /* 23: a figure that matters */
+  --size-large: 2.25rem;       /* 36: a figure of Statistics */
+
+  /* ---- distances: steps of 4 */
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;  --space-5: 20px;  --space-6: 28px;  --space-7: 40px;  --space-8: 60px;
+  --gutter: 28px;           /* page edge */
+  --gap: 20px;              /* between panels */
+  --page: 1600px;           /* widest content; wider on a very large window, below */
+  --high: 36px;             /* a key, a field */
+  --radius-key: 8px;  --radius-panel: 14px;  --radius-sheet: 18px;
+  --lean: -23deg;           /* the slant of the wordmark's letters: marks, parts of a bar, caps */
+
+  /* ---- depth */
+  --d-key: inset 0 1px 0 var(--key-lit), 0 1px 2px light-dark(rgb(110 60 20 / .20), rgb(0 0 0 / .5));
+  --d-well: inset 0 1px 3px var(--well-shade);
+  --d-panel: inset 0 1px 0 var(--panel-lit), 0 1px 2px light-dark(rgb(120 70 30 / .07), transparent);
+  --d-menu: inset 0 1px 0 var(--panel-lit), 0 12px 34px light-dark(rgb(96 52 18 / .28), rgb(0 0 0 / .8)), 0 2px 6px light-dark(rgb(96 52 18 / .16), rgb(0 0 0 / .6));
+  --d-sheet: inset 0 1px 0 var(--panel-lit), 0 28px 80px light-dark(rgb(96 52 18 / .38), #000000);
+
+  /* ---- motion: nothing moves without an event behind it, and whatever moves ends by itself */
+  --t-fast: .12s;            /* the hand: over, down, switch */
+  --t-calm: .22s;             /* something comes or goes: menu, sheet, notice */
+  --t-slow: .5s;              /* light changes: a state, the spark */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-in: cubic-bezier(.5, 0, .9, .4);
+}
+
+@media (min-width: 2200px) { :root { --page: 1880px; } }
+@media (max-width: 1180px) { :root { --gutter: 20px; --gap: 16px; } }
+@media (max-width: 620px)  { :root { --gutter: 14px; --gap: 12px; --size-place: 1.5rem; --size-say: 1.125rem; --space-7: 32px; --space-8: 44px; } }
+@media (pointer: coarse)   { :root { --high: 44px; } }
+@media (prefers-reduced-motion: reduce) { :root { --t-fast: 0s; --t-calm: 0s; --t-slow: 0s; } }
+:root[data-still] { --t-fast: 0s; --t-calm: 0s; --t-slow: 0s; }
+@media (prefers-contrast: more) { :root { --text-2: var(--text); --text-3: light-dark(#4a3627, #d6cabf); --row: light-dark(#b9997d, #6e5f57); --panel-edge: light-dark(#8a6a4e, #8d7d74); } }
+}

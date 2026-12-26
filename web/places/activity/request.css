@@ -1,0 +1,19 @@
+/* The rows of requests and an opened one: Activity and the Dashboard. */
+@layer places {
+:root { --c-prefill: light-dark(#5b4535, #fff1d6); }
+/* a line that opens: its ground reaches a little beyond the words, so the ring of the focus never lies on them */
+.table.has-edges { width: calc(100% + 20px); margin-inline: -10px; } .table.has-edges :is(th, td):first-child { padding-left: 10px; } .table.has-edges :is(th, td):last-child { padding-right: 10px; }
+.requests-table small { display: block; margin-top: 1px; color: var(--text-3); font-size: var(--size-note); line-height: 1.25; } .requests-table td { white-space: nowrap; } .requests-table .is-client { max-width: 260px; } .requests-table .is-client :is(b, small) { overflow: hidden; text-overflow: ellipsis; }
+.requests-table abbr { text-decoration: none; } @media not (pointer: coarse) { .requests-table small .link { padding-block: 4px; margin-block: -4px; } } .requests-table small .link { color: var(--text-2); } .run-who small { display: block; overflow: hidden; text-overflow: ellipsis; color: var(--text-3); font-weight: 400; line-height: 1.25; } @container (max-width: 760px) { .run-who small { display: inline; margin-left: 9px; } }
+.request-open { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: var(--space-4) var(--space-6); padding: 10px var(--space-3) 0; white-space: normal; animation: fade var(--t-calm) linear; } .request-open h3 { margin-bottom: 6px; color: var(--text); font-weight: 600; } .request-open p { line-height: 1.6; } .request-open .keys { margin-top: 8px; gap: 8px 16px; } .is-quiet { color: var(--text-3); }
+/* a request that runs, in a panel of middle width: tokens and time stay; only a narrow one leaves them out */
+.run-line { display: block; padding: 10px 0; } @container (min-width: 560px) and (max-width: 760px) { .run { grid-template-columns: minmax(0, 1fr) 96px 60px 104px auto; grid-template-areas: "who tokens time speed keys" "state tokens time speed keys" "line line line line line"; } .run-tokens, .run-time { display: block; } .run-tokens { grid-area: tokens; } .run-time { grid-area: time; } } @container (max-width: 760px) { .run > .run-line { grid-area: line; padding: 10px 0 0; } }
+/* where its time went: waiting, prefill, generation, as long as they took */
+.request-life { display: flex; gap: 2px; height: 6px; max-width: 340px; margin: 2px 0 10px; } .request-life i { min-width: 2px; border-radius: 1px; transform: skewX(var(--lean)); background: var(--c-1); } .request-life .is-waited { background: var(--line); } .request-life .is-prefill { background: var(--c-prefill); }
+@media (max-width: 1000px) { .request-open { grid-template-columns: 1fr 1fr; } .request-open > :first-child { grid-column: 1 / -1; } }
+/* the long table of Activity gives up columns one after the other; the short one of the Dashboard has few enough */
+@container (max-width: 960px) { .requests-table:not(:has(.is-dim)) .is-model { display: none; } }
+@container (max-width: 800px) { .requests-table:not(:has(.is-dim)) :is(.is-first, .is-seconds) { display: none; } }
+@media (max-width: 620px) { .wide-only { display: none !important; } .request-open { grid-template-columns: 1fr; } }
+@container (max-width: 680px) { .requests-table td.has-unit::after { content: " tokens/s"; color: var(--text-3); font-size: var(--size-note); } .table.is-stacked.has-edges tr { padding-inline: 10px; } .table.is-stacked .table-more { display: block; padding: 0 0 14px; } .table.is-stacked .table-more > td { display: block; } }
+}

@@ -1,0 +1,136 @@
+/* What every place stands on: elements, type, focus, the shell (header, places, engine chip, the bar of the phone). */
+
+@layer base {
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--ground); --bar: light-dark(#cfae8d, #5a4c45); --bar-over: light-dark(#b08a64, #7d6b61); scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+/* scroll bars: a slim one without arrows, that lies in the ground */
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: var(--bar) transparent; } }
+@media (pointer: fine) { ::-webkit-scrollbar { width: 14px; height: 14px; } ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; } ::-webkit-scrollbar-button { display: none; } ::-webkit-scrollbar-thumb { min-height: 48px; border: 4px solid transparent; border-radius: 7px; background: var(--bar) content-box; } ::-webkit-scrollbar-thumb:hover { background-color: var(--bar-over); } }
+/* lists beside a page scroll by a finer one */
+@supports selector(::-webkit-scrollbar) { :is(.settings-list, .models-side, .docs-list, .docs-page) { scrollbar-width: auto !important; } @media (pointer: fine) { :is(.settings-list, .models-side, .docs-list, .docs-page)::-webkit-scrollbar { width: 8px; } :is(.settings-list, .models-side, .docs-list, .docs-page)::-webkit-scrollbar-thumb { border-width: 2px; } } }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; color: var(--text); font: 400 var(--size-body)/1.45 var(--words); font-variant-numeric: tabular-nums; overflow-wrap: break-word; background: var(--ground-picture); background-color: var(--ground); }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, pre, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; } hr { border: 0; }
+h1, h2, h3 { font-family: var(--figures); font-weight: 600; text-wrap: balance; }
+h1 { font-size: var(--size-place); line-height: 1.2; letter-spacing: -.003em; }
+h2 { font-size: var(--size-part); line-height: 1.3; }
+h3 { font: 500 var(--size-small)/1.4 var(--words); color: var(--text-3); }
+b, strong { font-weight: 600; } small { font-size: var(--size-note); }
+code, pre, kbd { font-family: var(--mono); font-size: .92em; }
+kbd { display: inline-block; padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; color: var(--text-2); font-size: var(--size-note); line-height: 1.4; white-space: nowrap; }
+a { color: inherit; } img, svg, canvas { display: block; } button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+table { border-collapse: collapse; width: 100%; } th { font-weight: 400; text-align: left; }
+[hidden] { display: none !important; }
+::selection { background: light-dark(#ffd394, #8a5a1c); color: light-dark(#2a190d, #fff6ea); }
+
+/* the focus: a clear ring with a gap, the same everywhere, never taken away */
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-key); }
+.only-read { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }      /* for screen readers */
+.skip { position: fixed; left: var(--gutter); top: -80px; z-index: 90; padding: 10px 16px; border-radius: var(--radius-key); background: var(--main); color: var(--main-text); } .skip:focus-visible { top: 8px; }
+
+/* a sign takes the colour and the size of the words beside it */
+.sign { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.quiet-words { color: var(--text-3); font-size: var(--size-note); }
+
+/* ---------------------------------------------------------------- the header */
+.top { position: sticky; top: 0; z-index: 40; display: flex; align-items: center; gap: var(--space-5); height: 56px; padding: 0 max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); background: var(--head); box-shadow: inset 0 -1px 0 var(--head-line); }
+.brand { display: flex; align-items: center; gap: var(--space-3); height: 100%; flex: none; }
+/* the mark: the logo itself, as high as the bar lets it. Two pictures over each other, so that nothing moves and nothing has to be fetched when a model comes: lit while one is loaded or on its way */
+.mark { position: relative; display: block; flex: none; width: 68px; height: 23px; } .mark::before, .mark::after { content: ""; position: absolute; inset: 0; background: url("mark-off.webp") center / contain no-repeat; } .mark::after { background-image: url("mark.webp"); opacity: 0; transition: opacity var(--t-slow) var(--ease); }
+:root:is([data-state="loading"], [data-state="ready"], [data-state="working"]) .mark::after { opacity: 1; }
+.wordmark { display: block; width: 139px; height: 20px; background: var(--wordmark) center / contain no-repeat; }
+.places { display: flex; height: 100%; gap: 2px; }
+.places a { position: relative; display: flex; align-items: center; gap: 8px; padding: 0 13px; color: var(--text-2); font: 500 .96875rem/1 var(--figures); text-decoration: none; transition: color var(--t-fast); }
+.places a .sign { display: none; }
+.places a:hover { color: var(--text); }
+.places a[aria-current] { color: var(--text); }
+.places a::after { content: ""; position: absolute; left: 9px; right: 9px; bottom: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--amber) 24%, var(--ink-amber) 50%, var(--amber) 76%, transparent); opacity: 0; transform: scaleX(.4); transition: opacity var(--t-calm), transform var(--t-calm) var(--ease); }
+.places a[aria-current]::after { opacity: 1; transform: none; }
+.places a:focus-visible { outline-offset: -4px; }
+.top-end { --gap-end: var(--space-4); flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; gap: var(--gap-end); height: 100%; min-width: 0; container: top-end / inline-size; } .host { display: none; }
+.coming { position: relative; display: flex; flex: none; align-items: center; gap: 10px; height: 36px; padding: 0 6px; color: var(--text-2); font-size: var(--size-small); text-decoration: none; white-space: nowrap; } .coming b { font-weight: 500; color: var(--text); } .coming .thread { width: 96px; } .coming:hover { color: var(--text); }
+.find-key { display: flex; flex: none; white-space: nowrap; align-items: center; gap: 9px; height: 34px; padding: 0 11px; border: 1px solid var(--line); border-radius: var(--radius-key); background: transparent; color: var(--text-3); font-size: var(--size-note); transition: color var(--t-fast), border-color var(--t-fast); } .find-key .sign { width: 16px; height: 16px; } .find-key kbd { padding: 0; border: 0; color: inherit; font: inherit; } .find-key:hover { color: var(--text); border-color: var(--well-over); }
+/* dark or light: the quiet key beside the search, 8 px from it whatever the gap of the bar is */
+.theme-key { display: grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: var(--radius-key); background: none; color: var(--text-2); transition: color var(--t-fast), background var(--t-fast); } .theme-key .sign { width: 18px; height: 18px; } .theme-key:hover { color: var(--text); background: var(--over); } .theme-key + .find-key { margin-left: calc(8px - var(--gap-end)); }
+
+/* the engine, small: model, state, speed. Opens the remote control. The mark is in it only where the brand has given way */
+.chip { display: flex; flex: 0 1 auto; align-items: center; gap: 10px; height: 40px; min-width: 0; padding: 0 14px; border: 1px solid var(--key-edge); border-radius: 10px; background: var(--key); color: var(--key-text); font-size: var(--size-small); white-space: nowrap; box-shadow: var(--d-key); }
+.chip:hover { background: var(--key-over); } .chip:active, .chip[aria-expanded="true"] { background: var(--key-down); }
+.chip > :not(.chip-model) { flex: none; } .chip > .mark { display: none; width: 59px; height: 20px; } .chip-state { opacity: .84; } .chip-model { overflow: hidden; text-overflow: ellipsis; line-height: 1.5; } .chip > :empty:not(.mark) { display: none; }
+.chip-speed { font: 600 1.0625rem/1 var(--figures); color: var(--hot); } .chip small { margin-left: -5px; opacity: .8; }
+
+/* what gives way when the room gets narrow, one thing after the other and each as a whole: the words Ctrl K; the words of the downloads; the state word, as long as there is a speed; "tokens/s"; the name of the model, and
+   "tokens/s" is back; the search (Ctrl K does the same); the theme key; the downloads. Beside downloads everything gives way earlier, for they need room of their own */
+@container top-end (max-width: 834px) { .coming span, .coming ~ .find-key kbd { display: none; } .coming .thread { width: 52px; } .coming ~ .find-key { padding: 0 8px; } }
+@container top-end (max-width: 683px) { .find-key kbd { display: none; } .find-key { padding: 0 8px; } }
+@container top-end (max-width: 625px) { .coming ~ .chip:has(.chip-speed:not(:empty)) .chip-state { display: none; } }
+@container top-end (max-width: 560px) { .coming ~ .chip small { display: none; } }
+@container top-end (max-width: 505px) { .chip:has(.chip-speed:not(:empty)) .chip-state { display: none; } }
+@container top-end (max-width: 470px) { .coming ~ .chip .chip-model { display: none; } .coming ~ .chip small { display: inline; } }
+@container top-end (max-width: 455px) { .chip small { display: none; } }
+@container top-end (max-width: 358px) { .chip.is-prefill .chip-model { display: none; } .chip.is-prefill small { display: inline; } }
+@container top-end (max-width: 337px) { .chip-model { display: none; } .chip small { display: inline; } }
+@container top-end (max-width: 312px) { .coming .thread { display: none !important; } .coming ~ .chip small { display: none; } }
+@container top-end (max-width: 274px) { .coming ~ .find-key, .coming ~ .chip .chip-state { display: none; } }
+@container top-end (max-width: 255px) { .chip small, .chip.is-prefill small { display: none; } }
+@container top-end (max-width: 228px) { .find-key { display: none; } }
+@container top-end (max-width: 216px) { .coming ~ .theme-key { display: none; } }
+@container top-end (max-width: 170px) { .theme-key { display: none; } }
+@container top-end (max-width: 134px) { .coming { display: none; } }
+/* with the mark in it the chip is 69 px longer */
+@media (max-width: 760px) { .chip-model { display: none; } @container top-end (max-width: 372px) { .coming ~ .chip small { display: none; } } @container top-end (max-width: 325px) { .chip small, .coming .thread { display: none !important; } } @container top-end (max-width: 182px) { .theme-key { display: none; } } @container top-end (max-width: 174px) { .coming { display: none; } } }
+@media (max-width: 760px) and (min-width: 621px) { @container top-end (max-width: 142px) { .chip > :is(.chip-speed, .chip-state) { display: none; } } }
+
+/* the keys of the window, only in Studio: four, each 46 px wide, at the very right */
+.window-keys { display: none; } :root[data-studio] .window-keys { display: flex; flex: none; height: 100%; } :root[data-studio] .top { padding-right: 0; padding-left: 20px; -webkit-app-region: drag; app-region: drag; } :root[data-studio] .top :is(a, button, input) { -webkit-app-region: no-drag; app-region: no-drag; }
+.window-key { display: grid; place-items: center; width: 46px; height: 100%; border: 0; background: none; color: var(--text-2); } .window-key .sign { width: 16px; height: 16px; stroke-width: 1.3; } .window-key:is(:hover, .is-over) { background: var(--over); color: var(--text); } .window-key:is(:active, .is-down) { background: light-dark(rgb(150 90 40 / .16), rgb(255 226 200 / .12)); } .window-key.shut:is(:hover, .is-over) { background: #c42b1c; color: #fff; } .window-key:focus-visible { outline-offset: -4px; }
+
+/* these four take 184 px from the header, so everything gives way earlier there: the name beside the mark, the room beside the places */
+@media (max-width: 1200px) { :root[data-studio] .brand .wordmark { display: none; } }
+@media (max-width: 1000px) and (min-width: 621px) { :root[data-studio] .places a { padding: 0 4px; font-size: .875rem; } :root[data-studio] .top { gap: var(--space-2); } }
+
+/* in Studio the page scrolls below the header, not under it: its scroll bar would lie under the keys of the window */
+:root[data-studio] body { display: flex; flex-direction: column; height: 100dvh; min-height: 0; overflow: hidden; } :root[data-studio] body > main { flex: 1; min-height: 0; overflow: auto; scrollbar-gutter: stable; } :root[data-studio] .top { flex: none; }
+:root.is-behind :is(.window-key, .places a) { color: var(--text-3); }
+
+/* ---------------------------------------------------------------- a place */
+.place { max-width: calc(var(--page)); margin: 0 auto; padding: var(--space-5) var(--gutter) var(--space-8); }
+.place-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin: 0 0 var(--space-4); padding: 0 var(--space-5); min-height: var(--high); } .place-head > p { color: var(--text-2); font-size: var(--size-small); } .place-head > .keys { margin-left: auto; }
+
+@media (max-width: 1280px) { .top { gap: var(--space-3); } .places a { padding: 0 10px; } .top-end { --gap-end: 10px; } }
+@media (max-width: 1040px) { .brand .wordmark { display: none; } }      /* the mark alone says whose page it is */
+@media (max-width: 1000px) { .place-head { padding: 0 var(--space-3); } }
+@media (max-width: 860px)  { .places a { padding: 0 8px; } .top { gap: var(--space-2); } }
+/* no room for the brand: the chip carries the mark; on the Dashboard the engine itself is the mark */
+@media (max-width: 760px)  { .brand { display: none; } .chip { padding-left: 10px; } .chip > .mark { display: block; } }
+
+/* ---------------------------------------------------------------- the phone: the places lie under the thumb */
+@media (max-width: 620px) {
+  /* on top: left the engine (symbol, speed or word), right the name of the computer; downloads are a line of light along the lower edge. On the Dashboard the wordmark, because the engine lies below it */
+  .top { height: 50px; padding: 0 var(--gutter); } html { scroll-padding-top: 62px; }
+  .find-key { display: none; } .top-end { justify-content: space-between; } .top:not(:has(.chip)) .brand { display: flex; gap: 10px; } .brand .mark { width: 59px; height: 20px; } .brand .wordmark { display: block; width: 104px; height: 15px; } :root[data-studio] .brand .wordmark, :root[data-studio] .theme-key { display: none; }
+  .chip { order: -1; height: 38px; margin-left: -4px; } .chip-state { display: inline !important; }
+  :root:not([data-studio]) .top-end > .theme-key { display: grid; order: 9; width: 44px; height: 44px; margin-right: -13px; } .theme-key:only-child { margin-left: auto; }
+  :root:not([data-studio]) .host { display: block; flex: 0 1 auto; min-width: 0; margin-left: auto; color: var(--text-2); font-size: var(--size-small); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .coming { position: static; padding: 0; } .coming > :not(.thread) { display: none; } .coming .thread { display: block !important; position: absolute !important; left: 0; right: 0; bottom: 0; width: auto !important; height: 2px; border-radius: 0; background: transparent; } .coming .thread::after { width: 9px; height: 9px; margin: -4.5px 0 0 -5px; }
+  /* beside the keys of a window (Studio) there is less room than on a phone: the figure goes while there is still something of the bar left to take the window by */
+  @container top-end (max-width: 246px) { .chip.is-prefill .chip-speed { display: none; } } @container top-end (max-width: 214px) { .chip-speed { display: none; } }
+  .places { position: fixed; z-index: 41; left: 0; right: 0; bottom: 0; height: calc(58px + env(safe-area-inset-bottom)); padding: 0 4px env(safe-area-inset-bottom); gap: 0; justify-content: space-around; background: var(--head); box-shadow: inset 0 1px 0 var(--head-line); }
+  .places a { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 5px; min-width: 0; padding: 0 2px; font-size: .75rem; letter-spacing: 0; } .places a .sign { display: block; width: 21px; height: 21px; } .places a::after { left: 18%; right: 18%; top: 0; bottom: auto; height: 2px; }
+  .place { padding-top: var(--space-3); padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .place-head { padding: 0 2px; }
+}
+/* a very low window, as with 400 % zoom: nothing stays in the way of what one reads */
+@media (max-height: 420px) { :root:not([data-studio]) .top { position: relative; } html { scroll-padding-top: 12px; } }
+@media (max-height: 420px) and (max-width: 620px) { .top { flex-wrap: wrap; height: auto; padding-top: 6px; } .top-end { flex: 1 0 60%; height: 44px; } .places { position: static; order: 9; flex: 1 0 100%; height: 52px; margin: 0 calc(-1 * var(--gutter)); padding: 0 4px; box-shadow: none; } .place { padding-bottom: var(--space-6); } }
+
+:root { --wordmark: url("wordmark.webp"); } :root[data-theme="light"] { --wordmark: url("wordmark-light.webp"); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --wordmark: url("wordmark-light.webp"); } }
+
+/* the system's own colours are forced: keep what is a picture, let the rest go */
+@media (forced-colors: active) { .engine-drawing, .tube, .level, .symbol, .thread, .fit-bar, .legend i, .switch, .slider, :is(.tick, .choice) > input { forced-color-adjust: none; } .places a[aria-current]::after { background: Highlight; } }
+@media print { .top, .notices { position: static; } }
+}

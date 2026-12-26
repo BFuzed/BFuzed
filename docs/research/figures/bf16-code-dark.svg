@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 336" width="480" height="336" role="img" aria-labelledby="t d">
+<title id="t">A BF16 weight and what BFuzed16 stores of it</title>
+<desc id="d">Of the 16 bits of a BF16 weight, sign and fraction are nearly random. The 8 bits of the exponent carry 2.6 bits of information. BFuzed16 keeps sign and fraction and writes the exponent as a short code: 10.9 bits.</desc>
+<style>@font-face{font-family:'BFuzed Figures';font-weight:600;src:url(data:font/woff2;base64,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) format('woff2')}@font-face{font-family:'BFuzed Text';font-weight:400;src:url(data:font/woff2;base64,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) format('woff2')}.h{font:600 18px 'BFuzed Figures',Saira, 'Segoe UI', system-ui, sans-serif;fill:#f6eee6}.f{font:600 18px 'BFuzed Figures',Saira, 'Segoe UI', system-ui, sans-serif;fill:#ffb858}.g{font:600 18px 'BFuzed Figures',Saira, 'Segoe UI', system-ui, sans-serif;fill:#c6b9ad}.u{font:400 15px 'BFuzed Text','IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;fill:#ffb858}.n{font:400 13.5px 'BFuzed Text','IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;fill:#a19287}@media (max-width:400px){.h{font-size:19px}.f{font-size:19px}.g{font-size:19px}.u{font-size:16px}.n{font-size:15.5px}}</style>
+<text class="h" x="14.0" y="20.0">BF16</text>
+<text class="g" x="472.0" y="20.0" text-anchor="end">16 bits</text>
+<path d="M14.00 58.00L25.04 32.00L48.44 32.00L37.40 58.00Z" fill="#94867b"/>
+<path d="M41.70 58.00L52.74 32.00L76.14 32.00L65.10 58.00Z" fill="#ffa62e"/>
+<path d="M69.40 58.00L80.44 32.00L103.84 32.00L92.80 58.00Z" fill="#ffa62e"/>
+<path d="M97.10 58.00L108.14 32.00L131.54 32.00L120.50 58.00Z" fill="#ffa62e"/>
+<path d="M124.80 58.00L135.84 32.00L159.24 32.00L148.20 58.00Z" fill="#ffa62e"/>
+<path d="M152.50 58.00L163.54 32.00L186.94 32.00L175.90 58.00Z" fill="#ffa62e"/>
+<path d="M180.20 58.00L191.24 32.00L214.64 32.00L203.60 58.00Z" fill="#ffa62e"/>
+<path d="M207.90 58.00L218.94 32.00L242.34 32.00L231.30 58.00Z" fill="#ffa62e"/>
+<path d="M235.60 58.00L246.64 32.00L270.04 32.00L259.00 58.00Z" fill="#ffa62e"/>
+<path d="M263.30 58.00L274.34 32.00L297.74 32.00L286.70 58.00Z" fill="#94867b"/>
+<path d="M291.00 58.00L302.04 32.00L325.44 32.00L314.40 58.00Z" fill="#94867b"/>
+<path d="M318.70 58.00L329.74 32.00L353.14 32.00L342.10 58.00Z" fill="#94867b"/>
+<path d="M346.40 58.00L357.44 32.00L380.84 32.00L369.80 58.00Z" fill="#94867b"/>
+<path d="M374.10 58.00L385.14 32.00L408.54 32.00L397.50 58.00Z" fill="#94867b"/>
+<path d="M401.80 58.00L412.84 32.00L436.24 32.00L425.20 58.00Z" fill="#94867b"/>
+<path d="M429.50 58.00L440.54 32.00L463.94 32.00L452.90 58.00Z" fill="#94867b"/>
+<text class="n" x="14.0" y="77.0">sign</text>
+<text class="u" x="141.4" y="77.0" text-anchor="middle">exponent</text>
+<text class="n" x="363.0" y="77.0" text-anchor="middle">fraction</text>
+<text class="h" x="14.0" y="120.0">Information in it</text>
+<text class="g" x="472.0" y="120.0" text-anchor="end">10.55 bits</text>
+<path d="M14.00 158.00L25.04 132.00L48.44 132.00L37.40 158.00Z" fill="#94867b"/>
+<path d="M41.70 158.00L52.74 132.00L76.14 132.00L65.10 158.00Z" fill="#ffa62e"/>
+<path d="M69.40 158.00L80.44 132.00L103.84 132.00L92.80 158.00Z" fill="#ffa62e"/>
+<path d="M97.10 158.00L108.14 132.00L131.54 132.00L120.50 158.00Z" fill="none" stroke="#54473f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M97.10 158.00L108.14 132.00L121.71 132.00L110.67 158.00Z" fill="#ffa62e"/>
+<path d="M124.80 158.00L135.84 132.00L159.24 132.00L148.20 158.00Z" fill="none" stroke="#54473f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M152.50 158.00L163.54 132.00L186.94 132.00L175.90 158.00Z" fill="none" stroke="#54473f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M180.20 158.00L191.24 132.00L214.64 132.00L203.60 158.00Z" fill="none" stroke="#54473f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M207.90 158.00L218.94 132.00L242.34 132.00L231.30 158.00Z" fill="none" stroke="#54473f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M235.60 158.00L246.64 132.00L270.04 132.00L259.00 158.00Z" fill="none" stroke="#54473f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M263.30 158.00L274.34 132.00L297.74 132.00L286.70 158.00Z" fill="#94867b"/>
+<path d="M291.00 158.00L302.04 132.00L325.44 132.00L314.40 158.00Z" fill="#94867b"/>
+<path d="M318.70 158.00L329.74 132.00L353.14 132.00L342.10 158.00Z" fill="#94867b"/>
+<path d="M346.40 158.00L357.44 132.00L380.84 132.00L369.80 158.00Z" fill="#94867b"/>
+<path d="M374.10 158.00L385.14 132.00L408.54 132.00L397.50 158.00Z" fill="#94867b"/>
+<path d="M401.80 158.00L412.84 132.00L436.24 132.00L425.20 158.00Z" fill="#94867b"/>
+<path d="M429.50 158.00L440.54 132.00L463.94 132.00L452.90 158.00Z" fill="none" stroke="#54473f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M429.50 158.00L440.54 132.00L463.23 132.00L452.20 158.00Z" fill="#94867b"/>
+<text class="n" x="14.0" y="177.0">1.0</text>
+<text class="u" x="141.4" y="177.0" text-anchor="middle">2.58 of 8</text>
+<text class="n" x="363.0" y="177.0" text-anchor="middle">6.97 of 7</text>
+<path d="M14.0 200.0L472.0 200.0" stroke="#2b2320" stroke-width="1.5" fill="none"/>
+<text class="f" x="14.0" y="234.0">BFuzed16</text>
+<text class="f" x="472.0" y="234.0" text-anchor="end">10.9 bits</text>
+<path d="M14.00 272.00L25.04 246.00L48.44 246.00L37.40 272.00Z" fill="#94867b"/>
+<path d="M41.70 272.00L52.74 246.00L76.14 246.00L65.10 272.00Z" fill="#94867b"/>
+<path d="M69.40 272.00L80.44 246.00L103.84 246.00L92.80 272.00Z" fill="#94867b"/>
+<path d="M97.10 272.00L108.14 246.00L131.54 246.00L120.50 272.00Z" fill="#94867b"/>
+<path d="M124.80 272.00L135.84 246.00L159.24 246.00L148.20 272.00Z" fill="#94867b"/>
+<path d="M152.50 272.00L163.54 246.00L186.94 246.00L175.90 272.00Z" fill="#94867b"/>
+<path d="M180.20 272.00L191.24 246.00L214.64 246.00L203.60 272.00Z" fill="#94867b"/>
+<path d="M207.90 272.00L218.94 246.00L242.34 246.00L231.30 272.00Z" fill="#94867b"/>
+<path d="M235.60 272.00L246.64 246.00L270.04 246.00L259.00 272.00Z" fill="#ffa62e"/>
+<path d="M263.30 272.00L274.34 246.00L297.74 246.00L286.70 272.00Z" fill="#ffa62e"/>
+<path d="M291.00 272.00L302.04 246.00L325.44 246.00L314.40 272.00Z" fill="none" stroke="#54473f" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M291.00 272.00L302.04 246.00L323.10 246.00L312.06 272.00Z" fill="#ffa62e"/>
+<text class="n" x="124.8" y="291.0" text-anchor="middle">sign and fraction, unchanged</text>
+<text class="u" x="241.1" y="291.0">code</text>
+<text class="n" x="14.0" y="324.0">Averages for the matrices of Muse Glimmer 1.5 30B</text>
+</svg>

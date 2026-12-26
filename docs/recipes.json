@@ -1,0 +1,199 @@
+{
+ "order": [
+  "other",
+  "claude-code",
+  "codex",
+  "open-webui",
+  "continue",
+  "cline",
+  "opencode",
+  "python",
+  "curl"
+ ],
+ "clients": {
+  "other": {
+   "name": "Custom",
+   "steps": [
+    {
+     "say": "Any other program: look in its settings for \"OpenAI compatible\", \"custom provider\" or \"base URL\":"
+    },
+    {
+     "fields": [
+      [
+       "Base URL (OpenAI)",
+       "{base}"
+      ],
+      [
+       "Base URL (Anthropic)",
+       "{root}"
+      ],
+      [
+       "API key",
+       "{key}"
+      ],
+      [
+       "Model name",
+       "{model}"
+      ]
+     ]
+    }
+   ],
+   "line": "A name BFuzed does not know, such as gpt-4o, gets the loaded model."
+  },
+  "claude-code": {
+   "name": "Claude Code",
+   "context": 131072,
+   "steps": [
+    {
+     "say": "In a terminal, in the folder of your project:"
+    },
+    {
+     "block": {
+      "powershell": "$env:ANTHROPIC_BASE_URL = \"{root}\"\n$env:ANTHROPIC_AUTH_TOKEN = \"{key}\"\n$env:ANTHROPIC_MODEL = \"{model}\"\n$env:CLAUDE_CODE_MAX_CONTEXT_TOKENS = \"{context}\"\nclaude",
+      "cmd": "set ANTHROPIC_BASE_URL={root}\nset ANTHROPIC_AUTH_TOKEN={key}\nset ANTHROPIC_MODEL={model}\nset CLAUDE_CODE_MAX_CONTEXT_TOKENS={context}\nclaude",
+      "sh": "export ANTHROPIC_BASE_URL=\"{root}\"\nexport ANTHROPIC_AUTH_TOKEN=\"{key}\"\nexport ANTHROPIC_MODEL=\"{model}\"\nexport CLAUDE_CODE_MAX_CONTEXT_TOKENS={context}\nclaude"
+     }
+    }
+   ],
+   "line": "It holds for this terminal only; your account stays as it is."
+  },
+  "codex": {
+   "name": "Codex",
+   "context": 131072,
+   "steps": [
+    {
+     "say": "Make this file. Your usual settings stay as they are:"
+    },
+    {
+     "file": "~/.codex/bfuzed.config.toml",
+     "language": "toml",
+     "block": "model = \"{model}\"\nmodel_provider = \"bfuzed\"\nmodel_context_window = {context}\n\n[model_providers.bfuzed]\nname = \"BFuzed\"\nbase_url = \"{base}\"\nexperimental_bearer_token = \"{key}\""
+    },
+    {
+     "say": "Start it with this profile:"
+    },
+    {
+     "language": "sh",
+     "block": "codex --profile bfuzed"
+    }
+   ],
+   "line": "On Windows the folder is `%USERPROFILE%\\.codex`. Codex says that it does not know the model; that does no harm."
+  },
+  "open-webui": {
+   "name": "Open WebUI",
+   "steps": [
+    {
+     "say": "As an administrator, open **Settings**, **Connections** (in some versions below **Admin Panel**) and press **+** beside the OpenAI connections."
+    },
+    {
+     "fields": [
+      [
+       "URL",
+       "{base}"
+      ],
+      [
+       "API Key",
+       "{key}"
+      ],
+      [
+       "Headers",
+       "{\"X-Title\": \"Open WebUI\"}"
+      ]
+     ]
+    },
+    {
+     "say": "Press **Save**. The models show up in the list by themselves. The header tells BFuzed the name of the program; without it the requests are listed as Python."
+    }
+   ],
+   "line": "Open WebUI in Docker on Windows: use `http://host.docker.internal:{port}/v1`."
+  },
+  "continue": {
+   "name": "Continue",
+   "context": 65536,
+   "steps": [
+    {
+     "say": "Add the model to the configuration file:"
+    },
+    {
+     "file": "~/.continue/config.yaml",
+     "language": "yaml",
+     "block": "name: My Config\nversion: 1.0.0\nschema: v1\nmodels:\n  - name: BFuzed\n    provider: openai\n    model: {model}\n    apiBase: {base}\n    apiKey: {key}\n    capabilities:\n      - tool_use\n    requestOptions:\n      headers:\n        X-Title: Continue\n    defaultCompletionOptions:\n      contextLength: {context}"
+    }
+   ],
+   "line": "If the file is there already, add only the entry below `models:`. On Windows the folder is `%USERPROFILE%\\.continue`."
+  },
+  "cline": {
+   "name": "Cline",
+   "context": 65536,
+   "steps": [
+    {
+     "say": "Open the settings of Cline and choose the API provider **OpenAI Compatible**."
+    },
+    {
+     "fields": [
+      [
+       "Base URL",
+       "{base}"
+      ],
+      [
+       "API Key",
+       "{key}"
+      ],
+      [
+       "Model ID",
+       "{model}"
+      ],
+      [
+       "Context Window Size",
+       "{context}"
+      ]
+     ]
+    }
+   ]
+  },
+  "opencode": {
+   "name": "OpenCode",
+   "context": 131072,
+   "steps": [
+    {
+     "say": "Add this to the configuration file:"
+    },
+    {
+     "file": "~/.config/opencode/opencode.json",
+     "language": "json",
+     "block": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"providers\": {\n    \"bfuzed\": {\n      \"name\": \"BFuzed\",\n      \"package\": \"@opencode/ai/providers/openai-compatible\",\n      \"settings\": { \"baseURL\": \"{base}\", \"apiKey\": \"{key}\" },\n      \"models\": {\n        \"{model}\": { \"limit\": { \"context\": {context}, \"output\": 8192 } }\n      }\n    }\n  }\n}"
+    },
+    {
+     "say": "Start `opencode`, type `/models` and choose the model below BFuzed."
+    }
+   ],
+   "line": "If the file is there already, add only the entry below `providers`."
+  },
+  "python": {
+   "name": "Python",
+   "steps": [
+    {
+     "say": "With the package of OpenAI (`pip install openai`):"
+    },
+    {
+     "language": "python",
+     "block": "from openai import OpenAI\n\nclient = OpenAI(base_url=\"{base}\", api_key=\"{key}\")\n\nstream = client.chat.completions.create(\n    model=\"{model}\",\n    messages=[{\"role\": \"user\", \"content\": \"Name three primes.\"}],\n    stream=True,\n)\nfor chunk in stream:\n    if chunk.choices and chunk.choices[0].delta.content:\n        print(chunk.choices[0].delta.content, end=\"\", flush=True)"
+    }
+   ],
+   "line": "The model reasons before it answers, so the first words may take some seconds. `reasoning_effort=\"low\"` makes it quicker."
+  },
+  "curl": {
+   "name": "curl",
+   "steps": [
+    {
+     "block": {
+      "powershell": "$body = @{ model = \"{model}\"; messages = @(@{ role = \"user\"; content = \"Name three primes.\" }) } | ConvertTo-Json -Depth 5\n(Invoke-RestMethod {base}/chat/completions -Method Post -ContentType application/json -Headers @{ Authorization = \"Bearer {key}\" } -Body $body).choices[0].message.content",
+      "cmd": "curl {base}/chat/completions -H \"Content-Type: application/json\" -H \"Authorization: Bearer {key}\" -d \"{\\\"model\\\":\\\"{model}\\\",\\\"messages\\\":[{\\\"role\\\":\\\"user\\\",\\\"content\\\":\\\"Name three primes.\\\"}]}\"",
+      "sh": "curl {base}/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer {key}\" \\\n  -d '{\"model\":\"{model}\",\"messages\":[{\"role\":\"user\",\"content\":\"Name three primes.\"}]}'"
+     }
+    }
+   ],
+   "line": "Add `\"stream\": true` to get the reply while it is written."
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "format": 1,
+ "units": {
+  "file_gb": "GB, 10^9 bytes",
+  "vram_gb": "GiB, 2^30 bytes, as graphics cards count",
+  "ram_gb": "GiB, 2^30 bytes",
+  "kld": "KL divergence, lower is closer",
+  "top1": "percent",
+  "card_gb": "VRAM of the smallest card, or pair of cards, that held the whole level when it was measured"
+ },
+ "models": {
+  "q35": {
+   "title": "Qwen 4 35B",
+   "maker": "Qwen",
+   "family": "qwen4-35b",
+   "repository": "BFuzed/Qwen4-35B-A3B-BFuzed",
+   "context": 1048576,
+   "ple_gb": 41.0,
+   "drafter_gb": 0.8,
+   "measured": "Against BFuzed16. KLD on WikiText, Top-1 match on 201,448 tokens of conversations.",
+   "levels": [
+    {"id": "16", "name": "BFuzed16", "lossless": true, "file": "Qwen4-35B-A3B-BFuzed16.bfuzed", "file_gb": 52.7, "vram_gb": 46.1, "ram_gb": 1.8, "kld": 0, "top1": 100},
+    {"id": "8.88", "name": "BFuzed8.88", "lossless": false, "file": "Qwen4-35B-A3B-BFuzed8.88.bfuzed", "file_gb": 40.3, "vram_gb": 34.9, "ram_gb": 1.8, "kld": 0.0114, "top1": 97.46, "card_gb": 48},
+    {"id": "7.89", "name": "BFuzed7.89", "lossless": false, "file": "Qwen4-35B-A3B-BFuzed7.89.bfuzed", "file_gb": 35.8, "vram_gb": 30.8, "ram_gb": 1.8, "kld": 0.0155, "top1": 97.09, "card_gb": 48},
+    {"id": "6.59", "name": "BFuzed6.59", "lossless": false, "file": "Qwen4-35B-A3B-BFuzed6.59.bfuzed", "file_gb": 29.9, "vram_gb": 25.3, "ram_gb": 1.8, "kld": 0.0225, "top1": 96.57, "card_gb": 32}
+   ]
+  },
+  "muse": {
+   "title": "Muse Glimmer 1.5 30B",
+   "maker": "Meta",
+   "family": "muse-30b",
+   "repository": "BFuzed/Muse-Glimmer-1.5-30B-BFuzed",
+   "context": 1048576,
+   "drafter_gb": 1.2,
+   "measured": "Against the original weights in exact FP32 math, on 33,482 tokens of agent sessions, code, math and WikiText.",
+   "levels": [
+    {"id": "16", "name": "BFuzed16", "lossless": true, "file": "Muse-Glimmer-1.5-30B-BFuzed16.bfuzed", "file_gb": 40.6, "vram_gb": 33.6, "ram_gb": 4.2, "kld": 0, "top1": 100, "card_gb": 48},
+    {"id": "8.73", "name": "BFuzed8.73", "lossless": false, "file": "Muse-Glimmer-1.5-30B-BFuzed8.73.bfuzed", "file_gb": 32.5, "vram_gb": 26.1, "ram_gb": 4.2, "kld": 7e-05, "top1": 99.8, "card_gb": 32},
+    {"id": "8.19", "name": "BFuzed8.19", "lossless": false, "file": "Muse-Glimmer-1.5-30B-BFuzed8.19.bfuzed", "file_gb": 30.5, "vram_gb": 24.2, "ram_gb": 4.2, "kld": 0.0001, "top1": 99.7, "card_gb": 32},
+    {"id": "7.87", "name": "BFuzed7.87", "lossless": false, "file": "Muse-Glimmer-1.5-30B-BFuzed7.87.bfuzed", "file_gb": 29.3, "vram_gb": 23.1, "ram_gb": 4.2, "kld": 0.00017, "top1": 99.69, "card_gb": 32},
+    {"id": "7.33", "name": "BFuzed7.33", "lossless": false, "file": "Muse-Glimmer-1.5-30B-BFuzed7.33.bfuzed", "file_gb": 27.3, "vram_gb": 21.2, "ram_gb": 4.2, "kld": 0.00025, "top1": 99.6, "card_gb": 32},
+    {"id": "6.42", "name": "BFuzed6.42", "lossless": false, "file": "Muse-Glimmer-1.5-30B-BFuzed6.42.bfuzed", "file_gb": 23.9, "vram_gb": 18.1, "ram_gb": 4.2, "kld": 0.00078, "top1": 99.25, "card_gb": 24},
+    {"id": "4.46", "name": "BFuzed4.46", "lossless": false, "file": "Muse-Glimmer-1.5-30B-BFuzed4.46.bfuzed", "file_gb": 16.6, "vram_gb": 11.3, "ram_gb": 4.2, "kld": 0.0122, "top1": 96.97, "card_gb": 16}
+   ]
+  }
+ }
+}

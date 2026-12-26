@@ -1,0 +1,54 @@
+/* What only the frame needs: the ride of the engine, the gate, the lost server. Everything common stands in look/. */
+
+@layer places {
+#content:focus-visible { outline: none; }
+
+/* the engine goes with the person: on the Dashboard it is large, everywhere else it is the chip in the header, and the browser carries the one into the other */
+.engine-drawing, .chip { view-transition-name: engine; }
+.top { view-transition-name: top; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: .26s; animation-timing-function: var(--ease); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+
+.place-lost, .place-gate { display: grid; justify-items: center; align-content: center; gap: var(--space-4); min-height: calc(100dvh - 120px); text-align: center; }
+:is(.place-lost, .place-gate) h1 { font-size: var(--size-place); } :is(.place-lost, .place-gate) > p { color: var(--text-2); max-width: 52ch; }
+.lost-symbol, .gate-symbol { margin-bottom: var(--space-3); } .lost-symbol svg, .gate-symbol svg { max-width: 80vw; height: auto; }
+.lost-symbol.tries { animation: tries .5s var(--ease) 1; } @keyframes tries { 40% { transform: scaleX(.965); } }
+.place-gate form { display: grid; grid-template-columns: 1fr auto; gap: var(--space-3); width: min(440px, 100%); text-align: left; } .place-gate .tick, .place-gate .is-wrong { grid-column: 1 / -1; } .place-gate .is-wrong { color: var(--bad); }
+.is-shut .places { visibility: hidden; }
+/* without a connection nothing can be done: the keys stay where they are and rest */
+:root[data-state="lost"] #content > :not(.is-alone) :is(.key, .switch, .pick, .field, .slider, .segments, .choice, .tick, .run .link) { pointer-events: none; opacity: .5; }
+
+/* on a phone the number of new errors sits at the corner of its sign */
+@media (max-width: 620px) { .places a .count { position: absolute; top: 6px; left: calc(50% + 7px); min-width: 16px; height: 16px; padding: 0 4px; font-size: .75rem; } }
+
+/* what stands at the lower edge of every place until it is settled */
+.lower { position: sticky; bottom: 0; z-index: 30; max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+}
+
+/* ---------------------------------------------------------------- parts of the frame */
+@layer places {
+/* changing the model: left what there is, right how it will be loaded */
+.chooser-cols { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr); gap: var(--space-5) var(--space-7); padding-bottom: 20px; }
+.chooser legend { padding: 0 0 4px; font: 600 1.0625rem/1.3 var(--figures); } .chooser fieldset + fieldset { margin-top: var(--space-4); }
+.chooser .choice { align-items: center; gap: 14px; padding: 9px 0; } .chooser .choice + .choice { border-top: 1px solid var(--row); } .chooser .choice > input { margin: 0; } .chooser .choice-text { color: var(--text-2); font-size: var(--size-small); } .chooser .choice-text b { color: var(--text); }
+.chooser-half { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid var(--row); color: var(--text-2); font-size: var(--size-small); } .chooser-half > :nth-child(3) { color: var(--bad); }
+.chooser-all { margin-top: var(--space-4); font-size: var(--size-small); color: var(--text-3); } .chooser-all .link { color: var(--text-2); }
+.chooser-how { display: grid; align-content: start; gap: 2px; } .chooser-how h3 { color: var(--text); font: 600 1.0625rem/1.3 var(--figures); margin-bottom: 4px; } .chooser-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 6px 0; border-top: 1px solid var(--row); } .chooser-row small { display: block; color: var(--text-3); }
+.chooser-how > .link { justify-self: start; margin: 8px 0 0; font-size: var(--size-small); color: var(--text-2); } .chooser-how .keys { margin: 18px 0 8px; gap: 12px; }
+@media (max-width: 760px) { .chooser-cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* free up VRAM: words, and the key beside them */
+.way-sheet .setting { grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-5); padding: 15px 0; } .way-sheet .setting:first-child { border-top: 1px solid var(--row); } .way-sheet .setting-input { width: auto; } .way-sheet .sheet-body { padding-bottom: 22px; }
+
+.typed { display: inline-grid; gap: 4px; max-width: 100%; } .typed.is-wide { display: grid; width: 100%; } .typed-why { color: var(--bad); }
+.pick-key { justify-content: space-between; max-width: 100%; } .pick-key > span { overflow: hidden; text-overflow: ellipsis; line-height: 1.4; } .pick-key .sign { width: 13px; height: 13px; margin: 0 -5px 0 2px; }
+.palette-none { padding: 18px 14px; color: var(--text-2); }
+.menu-foot { margin: 6px 0 0; padding: 9px 11px 7px; border-top: 1px solid var(--row); color: var(--text-2); font-size: var(--size-note); text-wrap: pretty; }
+/* pressed, and the answer is not there yet: a line at the foot of the key, without movement */
+.key[aria-busy="true"] { pointer-events: none; } .key[aria-busy="true"]::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--light); } .key.main[aria-busy="true"]::before { background: #7a3a06; }
+/* on a phone a sheet comes from below, with its keys: what is said meanwhile stands at the top */
+@media (max-width: 620px) { .sheet > .notices { top: calc(12px + env(safe-area-inset-top)); bottom: auto; } }
+.menu.wide { max-width: min(600px, calc(100vw - 20px)); } .menu-figure { flex: none; min-width: 52px; color: var(--text-2); text-align: right; font-variant-numeric: tabular-nums; }
+}
+@layer places { .token { display: grid; gap: var(--space-3); padding: 2px 0 6px; } .token .is-wrong { color: var(--bad); } .way-keys { display: inline-flex; gap: 4px; } }

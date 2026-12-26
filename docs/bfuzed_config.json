@@ -1,0 +1,13 @@
+{
+  // An example for:  bfuzed serve --config bfuzed_config.json
+  // Every option of the command line, without the dashes. The command line wins over this file, the file over the interface.
+  // Relative paths begin at the folder of this file. An API key is not read from it: name a file with "api-key-file".
+  "port": 8816,
+  "unload-after": "1h",
+
+  // For one model, all of its levels
+  "models": {
+    "qwen4-35b": { "ctx-size": 131072 },
+    "muse1.5-30b": { "ctx-size": 65536 }
+  }
+}

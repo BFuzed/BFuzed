@@ -1,0 +1,2089 @@
+{
+ "groups": [
+  {
+   "title": "Begin",
+   "files": [
+    "start.md",
+    "models.md",
+    "loading.md",
+    "connect.md"
+   ]
+  },
+  {
+   "title": "Use",
+   "files": [
+    "network.md",
+    "settings.md",
+    "presets.md",
+    "activity.md",
+    "studio.md"
+   ]
+  },
+  {
+   "title": "Models",
+   "files": [
+    "qwen-4-35b.md",
+    "muse-glimmer.md",
+    "lora.md"
+   ]
+  },
+  {
+   "title": "Terminal and API",
+   "files": [
+    "terminal.md",
+    "api.md",
+    "linux.md"
+   ]
+  },
+  {
+   "title": "Help",
+   "files": [
+    "troubleshooting.md",
+    "updates.md",
+    "privacy.md",
+    "reports.md",
+    "licenses.md"
+   ]
+  }
+ ],
+ "files": {
+  "start.md": {
+   "title": "Getting started",
+   "say": "From the download to the first reply.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "what-you-need",
+     "text": "What you need"
+    },
+    {
+     "level": 2,
+     "id": "choose-an-edition",
+     "text": "Choose an edition"
+    },
+    {
+     "level": 2,
+     "id": "start-it",
+     "text": "Start it"
+    },
+    {
+     "level": 2,
+     "id": "get-a-model",
+     "text": "Get a model"
+    },
+    {
+     "level": 2,
+     "id": "ask-it-something",
+     "text": "Ask it something"
+    },
+    {
+     "level": 2,
+     "id": "what-happens-from-now-on",
+     "text": "What happens from now on"
+    },
+    {
+     "level": 2,
+     "id": "the-folder",
+     "text": "The folder"
+    }
+   ]
+  },
+  "models.md": {
+   "title": "Models and files",
+   "say": "Which level fits your computer, which files a model needs, and where they are kept.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "levels",
+     "text": "Levels"
+    },
+    {
+     "level": 2,
+     "id": "what-fits",
+     "text": "What fits"
+    },
+    {
+     "level": 2,
+     "id": "files-of-a-model",
+     "text": "Files of a model"
+    },
+    {
+     "level": 3,
+     "id": "ple",
+     "text": "PLE"
+    },
+    {
+     "level": 3,
+     "id": "draft-model",
+     "text": "Draft model"
+    },
+    {
+     "level": 3,
+     "id": "tokenizer",
+     "text": "Tokenizer"
+    },
+    {
+     "level": 2,
+     "id": "download",
+     "text": "Download"
+    },
+    {
+     "level": 3,
+     "id": "download-by-hand",
+     "text": "Download by hand"
+    },
+    {
+     "level": 2,
+     "id": "files-you-have-already",
+     "text": "Files you have already"
+    },
+    {
+     "level": 2,
+     "id": "folders",
+     "text": "Folders"
+    },
+    {
+     "level": 2,
+     "id": "names-in-the-api",
+     "text": "Names in the API"
+    },
+    {
+     "level": 2,
+     "id": "verify",
+     "text": "Verify"
+    },
+    {
+     "level": 2,
+     "id": "delete",
+     "text": "Delete"
+    }
+   ]
+  },
+  "loading.md": {
+   "title": "Loading, unloading, pause",
+   "say": "When a model loads, when it frees the VRAM, and what programs see in the meantime.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "in-three-sentences",
+     "text": "In three sentences"
+    },
+    {
+     "level": 2,
+     "id": "unload-and-pause",
+     "text": "Unload and pause"
+    },
+    {
+     "level": 2,
+     "id": "load",
+     "text": "Load"
+    },
+    {
+     "level": 2,
+     "id": "requests-that-load-a-model",
+     "text": "Requests that load a model"
+    },
+    {
+     "level": 2,
+     "id": "how-long-a-model-stays",
+     "text": "How long a model stays"
+    },
+    {
+     "level": 3,
+     "id": "keep-loaded",
+     "text": "Keep loaded"
+    },
+    {
+     "level": 2,
+     "id": "settings",
+     "text": "Settings"
+    },
+    {
+     "level": 3,
+     "id": "when-bfuzed-starts",
+     "text": "When BFuzed starts"
+    },
+    {
+     "level": 3,
+     "id": "load-on-request",
+     "text": "Load on request"
+    },
+    {
+     "level": 3,
+     "id": "requests-may-change-the-model",
+     "text": "Requests may change the model"
+    },
+    {
+     "level": 3,
+     "id": "unload-when-idle",
+     "text": "Unload when idle"
+    },
+    {
+     "level": 3,
+     "id": "longest-wait-for-a-model",
+     "text": "Longest wait for a model"
+    },
+    {
+     "level": 2,
+     "id": "what-programs-get",
+     "text": "What programs get"
+    },
+    {
+     "level": 2,
+     "id": "free-up-vram",
+     "text": "Free up VRAM"
+    },
+    {
+     "level": 2,
+     "id": "from-the-terminal",
+     "text": "From the terminal"
+    }
+   ]
+  },
+  "connect.md": {
+   "title": "Connect a client",
+   "say": "How to use the model from Claude Code, Codex, Open WebUI and other programs.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "the-three-fields",
+     "text": "The three fields"
+    },
+    {
+     "level": 2,
+     "id": "programs",
+     "text": "Programs"
+    },
+    {
+     "level": 3,
+     "id": "custom",
+     "text": "Custom"
+    },
+    {
+     "level": 3,
+     "id": "claude-code",
+     "text": "Claude Code"
+    },
+    {
+     "level": 3,
+     "id": "codex",
+     "text": "Codex"
+    },
+    {
+     "level": 3,
+     "id": "open-webui",
+     "text": "Open WebUI"
+    },
+    {
+     "level": 3,
+     "id": "continue",
+     "text": "Continue"
+    },
+    {
+     "level": 3,
+     "id": "cline",
+     "text": "Cline"
+    },
+    {
+     "level": 3,
+     "id": "opencode",
+     "text": "OpenCode"
+    },
+    {
+     "level": 3,
+     "id": "python",
+     "text": "Python"
+    },
+    {
+     "level": 3,
+     "id": "curl",
+     "text": "curl"
+    },
+    {
+     "level": 2,
+     "id": "from-another-device",
+     "text": "From another device"
+    },
+    {
+     "level": 2,
+     "id": "has-it-arrived",
+     "text": "Has it arrived?"
+    }
+   ]
+  },
+  "network.md": {
+   "title": "Network and keys",
+   "say": "Who can reach BFuzed, who may manage it, and which port it uses.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "two-rights-two-secrets",
+     "text": "Two rights, two secrets"
+    },
+    {
+     "level": 2,
+     "id": "let-other-devices-in",
+     "text": "Let other devices in"
+    },
+    {
+     "level": 3,
+     "id": "firewall",
+     "text": "Firewall"
+    },
+    {
+     "level": 2,
+     "id": "the-api-key",
+     "text": "The API key"
+    },
+    {
+     "level": 2,
+     "id": "manage-from-other-devices",
+     "text": "Manage from other devices"
+    },
+    {
+     "level": 3,
+     "id": "on-your-phone",
+     "text": "On your phone"
+    },
+    {
+     "level": 2,
+     "id": "the-port",
+     "text": "The port"
+    },
+    {
+     "level": 3,
+     "id": "when-the-port-is-taken",
+     "text": "When the port is taken"
+    },
+    {
+     "level": 2,
+     "id": "another-name-for-this-computer",
+     "text": "Another name for this computer"
+    },
+    {
+     "level": 2,
+     "id": "websites",
+     "text": "Websites"
+    },
+    {
+     "level": 2,
+     "id": "tunnels-and-proxies",
+     "text": "Tunnels and proxies"
+    },
+    {
+     "level": 2,
+     "id": "images-and-files-by-address",
+     "text": "Images and files by address"
+    }
+   ]
+  },
+  "settings.md": {
+   "title": "Settings",
+   "say": "Every setting, what it does, and its name in the terminal.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "how-settings-work",
+     "text": "How settings work"
+    },
+    {
+     "level": 3,
+     "id": "why-does-my-setting-do-nothing",
+     "text": "Why does my setting do nothing?"
+    },
+    {
+     "level": 2,
+     "id": "generation",
+     "text": "Generation"
+    },
+    {
+     "level": 3,
+     "id": "reasoning-effort",
+     "text": "Reasoning effort"
+    },
+    {
+     "level": 3,
+     "id": "temperature",
+     "text": "Temperature"
+    },
+    {
+     "level": 3,
+     "id": "max-tokens",
+     "text": "Max tokens"
+    },
+    {
+     "level": 3,
+     "id": "system-prompt",
+     "text": "System prompt"
+    },
+    {
+     "level": 3,
+     "id": "top-p",
+     "text": "Top-p"
+    },
+    {
+     "level": 3,
+     "id": "top-k",
+     "text": "Top-k"
+    },
+    {
+     "level": 3,
+     "id": "min-p",
+     "text": "Min-p"
+    },
+    {
+     "level": 3,
+     "id": "seed",
+     "text": "Seed"
+    },
+    {
+     "level": 3,
+     "id": "reasoning-budget",
+     "text": "Reasoning budget"
+    },
+    {
+     "level": 3,
+     "id": "answer-reserve",
+     "text": "Answer reserve"
+    },
+    {
+     "level": 3,
+     "id": "presence-penalty",
+     "text": "Presence penalty"
+    },
+    {
+     "level": 3,
+     "id": "frequency-penalty",
+     "text": "Frequency penalty"
+    },
+    {
+     "level": 3,
+     "id": "repetition-penalty",
+     "text": "Repetition penalty"
+    },
+    {
+     "level": 3,
+     "id": "penalty-range",
+     "text": "Penalty range"
+    },
+    {
+     "level": 3,
+     "id": "recommended-values-from",
+     "text": "Recommended values from"
+    },
+    {
+     "level": 2,
+     "id": "more-samplers",
+     "text": "More samplers"
+    },
+    {
+     "level": 3,
+     "id": "typical-p",
+     "text": "Typical-p"
+    },
+    {
+     "level": 3,
+     "id": "tfs",
+     "text": "TFS"
+    },
+    {
+     "level": 3,
+     "id": "top-a",
+     "text": "Top-a"
+    },
+    {
+     "level": 3,
+     "id": "xtc-probability",
+     "text": "XTC probability"
+    },
+    {
+     "level": 3,
+     "id": "xtc-threshold",
+     "text": "XTC threshold"
+    },
+    {
+     "level": 3,
+     "id": "dynamic-temperature-min",
+     "text": "Dynamic temperature, min"
+    },
+    {
+     "level": 3,
+     "id": "dynamic-temperature-max",
+     "text": "Dynamic temperature, max"
+    },
+    {
+     "level": 3,
+     "id": "dynamic-temperature-exponent",
+     "text": "Dynamic temperature, exponent"
+    },
+    {
+     "level": 3,
+     "id": "smoothing-factor",
+     "text": "Smoothing factor"
+    },
+    {
+     "level": 3,
+     "id": "smoothing-curve",
+     "text": "Smoothing curve"
+    },
+    {
+     "level": 3,
+     "id": "logit-bias",
+     "text": "Logit bias"
+    },
+    {
+     "level": 2,
+     "id": "context-and-kv-cache",
+     "text": "Context and KV cache"
+    },
+    {
+     "level": 3,
+     "id": "context-length",
+     "text": "Context length"
+    },
+    {
+     "level": 3,
+     "id": "parallel-requests",
+     "text": "Parallel requests"
+    },
+    {
+     "level": 3,
+     "id": "kv-cache-type",
+     "text": "KV cache type"
+    },
+    {
+     "level": 2,
+     "id": "speed",
+     "text": "Speed"
+    },
+    {
+     "level": 3,
+     "id": "speculative-decoding",
+     "text": "Speculative decoding"
+    },
+    {
+     "level": 3,
+     "id": "prompt-lookup",
+     "text": "Prompt lookup"
+    },
+    {
+     "level": 3,
+     "id": "8-bit-prefill",
+     "text": "8-bit prefill"
+    },
+    {
+     "level": 3,
+     "id": "8-bit-generation",
+     "text": "8-bit generation"
+    },
+    {
+     "level": 3,
+     "id": "max-draft-tokens",
+     "text": "Max draft tokens"
+    },
+    {
+     "level": 3,
+     "id": "draft-vocabulary",
+     "text": "Draft vocabulary"
+    },
+    {
+     "level": 3,
+     "id": "prefill-batch-size",
+     "text": "Prefill batch size"
+    },
+    {
+     "level": 3,
+     "id": "thread-priority",
+     "text": "Thread priority"
+    },
+    {
+     "level": 2,
+     "id": "vision-and-documents",
+     "text": "Vision and documents"
+    },
+    {
+     "level": 3,
+     "id": "vision",
+     "text": "Vision"
+    },
+    {
+     "level": 3,
+     "id": "documents",
+     "text": "Documents"
+    },
+    {
+     "level": 3,
+     "id": "video",
+     "text": "Video"
+    },
+    {
+     "level": 3,
+     "id": "max-video-tokens",
+     "text": "Max video tokens"
+    },
+    {
+     "level": 2,
+     "id": "lora",
+     "text": "LoRA"
+    },
+    {
+     "level": 3,
+     "id": "lora-adapters",
+     "text": "LoRA adapters"
+    },
+    {
+     "level": 3,
+     "id": "lora-cache-folder",
+     "text": "LoRA cache folder"
+    },
+    {
+     "level": 2,
+     "id": "gpu-and-memory",
+     "text": "GPU and memory"
+    },
+    {
+     "level": 3,
+     "id": "gpus",
+     "text": "GPUs"
+    },
+    {
+     "level": 3,
+     "id": "vram-limit",
+     "text": "VRAM limit"
+    },
+    {
+     "level": 3,
+     "id": "vram-limit-second-gpu",
+     "text": "VRAM limit, second GPU"
+    },
+    {
+     "level": 3,
+     "id": "dynamic-vram",
+     "text": "Dynamic VRAM"
+    },
+    {
+     "level": 3,
+     "id": "ram-reserve",
+     "text": "RAM reserve"
+    },
+    {
+     "level": 3,
+     "id": "ram-limit",
+     "text": "RAM limit"
+    },
+    {
+     "level": 3,
+     "id": "dynamic-ram",
+     "text": "Dynamic RAM"
+    },
+    {
+     "level": 3,
+     "id": "ple-cache",
+     "text": "PLE cache"
+    },
+    {
+     "level": 3,
+     "id": "ple-read-mode",
+     "text": "PLE read mode"
+    },
+    {
+     "level": 2,
+     "id": "prompt-cache",
+     "text": "Prompt cache"
+    },
+    {
+     "level": 3,
+     "id": "prompt-cache-in-ram",
+     "text": "Prompt cache in RAM"
+    },
+    {
+     "level": 3,
+     "id": "prompt-cache-on-disk",
+     "text": "Prompt cache on disk"
+    },
+    {
+     "level": 3,
+     "id": "prompt-cache-folder",
+     "text": "Prompt cache folder"
+    },
+    {
+     "level": 3,
+     "id": "shortest-conversation-kept-in-ram",
+     "text": "Shortest conversation kept in RAM"
+    },
+    {
+     "level": 3,
+     "id": "shortest-conversation-kept-on-disk",
+     "text": "Shortest conversation kept on disk"
+    },
+    {
+     "level": 2,
+     "id": "loading-and-unloading",
+     "text": "Loading and unloading"
+    },
+    {
+     "level": 2,
+     "id": "folders-and-downloads",
+     "text": "Folders and downloads"
+    },
+    {
+     "level": 3,
+     "id": "models-folder",
+     "text": "Models folder"
+    },
+    {
+     "level": 3,
+     "id": "speed-limit",
+     "text": "Speed limit"
+    },
+    {
+     "level": 3,
+     "id": "log-folder",
+     "text": "Log folder"
+    },
+    {
+     "level": 2,
+     "id": "api-and-network",
+     "text": "API and network"
+    },
+    {
+     "level": 3,
+     "id": "port",
+     "text": "Port"
+    },
+    {
+     "level": 3,
+     "id": "network-access",
+     "text": "Network access"
+    },
+    {
+     "level": 3,
+     "id": "api-key",
+     "text": "API key"
+    },
+    {
+     "level": 3,
+     "id": "programs-on-this-computer-need-the-key-too",
+     "text": "Programs on this computer need the key, too"
+    },
+    {
+     "level": 3,
+     "id": "manage-from-other-devices",
+     "text": "Manage from other devices"
+    },
+    {
+     "level": 3,
+     "id": "allow-other-websites",
+     "text": "Allow other websites"
+    },
+    {
+     "level": 3,
+     "id": "unknown-model-names",
+     "text": "Unknown model names"
+    },
+    {
+     "level": 3,
+     "id": "sampling-sent-by-clients",
+     "text": "Sampling sent by clients"
+    },
+    {
+     "level": 3,
+     "id": "queue-size",
+     "text": "Queue size"
+    },
+    {
+     "level": 3,
+     "id": "max-request-size",
+     "text": "Max request size"
+    },
+    {
+     "level": 3,
+     "id": "images-by-address",
+     "text": "Images by address"
+    },
+    {
+     "level": 3,
+     "id": "images-from-folders",
+     "text": "Images from folders"
+    },
+    {
+     "level": 3,
+     "id": "behind-a-proxy",
+     "text": "Behind a proxy"
+    },
+    {
+     "level": 3,
+     "id": "metrics",
+     "text": "Metrics"
+    },
+    {
+     "level": 3,
+     "id": "embedding-pooling",
+     "text": "Embedding pooling"
+    },
+    {
+     "level": 2,
+     "id": "power",
+     "text": "Power"
+    },
+    {
+     "level": 3,
+     "id": "keep-the-computer-awake-while-requests-run",
+     "text": "Keep the computer awake while requests run"
+    },
+    {
+     "level": 3,
+     "id": "keep-the-computer-awake-during-downloads",
+     "text": "Keep the computer awake during downloads"
+    },
+    {
+     "level": 3,
+     "id": "on-battery-too",
+     "text": "On battery, too"
+    },
+    {
+     "level": 2,
+     "id": "checks-and-log",
+     "text": "Checks and log"
+    },
+    {
+     "level": 3,
+     "id": "verify-weights-when-loading",
+     "text": "Verify weights when loading"
+    },
+    {
+     "level": 3,
+     "id": "verify-weights-in-memory",
+     "text": "Verify weights in memory"
+    },
+    {
+     "level": 3,
+     "id": "keep-the-log",
+     "text": "Keep the log"
+    },
+    {
+     "level": 3,
+     "id": "details-in-the-terminal",
+     "text": "Details in the terminal"
+    },
+    {
+     "level": 3,
+     "id": "keep-statistics",
+     "text": "Keep statistics"
+    },
+    {
+     "level": 3,
+     "id": "look-for-updates",
+     "text": "Look for updates"
+    },
+    {
+     "level": 3,
+     "id": "help-improve-bfuzed",
+     "text": "Help improve BFuzed"
+    },
+    {
+     "level": 2,
+     "id": "hardware-and-benchmark",
+     "text": "Hardware and benchmark"
+    },
+    {
+     "level": 2,
+     "id": "appearance-and-keyboard",
+     "text": "Appearance and keyboard"
+    },
+    {
+     "level": 2,
+     "id": "command-line",
+     "text": "Command line"
+    }
+   ]
+  },
+  "presets.md": {
+   "title": "Presets and backup",
+   "say": "A preset keeps a set of settings under a name.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "presets",
+     "text": "Presets"
+    },
+    {
+     "level": 3,
+     "id": "two-programs-two-presets",
+     "text": "Two programs, two presets"
+    },
+    {
+     "level": 2,
+     "id": "backup",
+     "text": "Backup"
+    },
+    {
+     "level": 2,
+     "id": "restore",
+     "text": "Restore"
+    },
+    {
+     "level": 3,
+     "id": "restore-points",
+     "text": "Restore points"
+    },
+    {
+     "level": 2,
+     "id": "a-new-computer",
+     "text": "A new computer"
+    },
+    {
+     "level": 2,
+     "id": "reset-everything",
+     "text": "Reset everything"
+    }
+   ]
+  },
+  "activity.md": {
+   "title": "Activity: statistics, requests, logs",
+   "say": "What BFuzed has done: statistics, the last requests and the log.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "statistics",
+     "text": "Statistics"
+    },
+    {
+     "level": 2,
+     "id": "requests",
+     "text": "Requests"
+    },
+    {
+     "level": 2,
+     "id": "log",
+     "text": "Log"
+    },
+    {
+     "level": 2,
+     "id": "errors",
+     "text": "Errors"
+    }
+   ]
+  },
+  "studio.md": {
+   "title": "BFuzed Studio",
+   "say": "What the Windows app adds: its own window, a tray icon, a mini window, a global shortcut and a pause for games.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "the-window",
+     "text": "The window"
+    },
+    {
+     "level": 2,
+     "id": "the-tray-icon",
+     "text": "The tray icon"
+    },
+    {
+     "level": 2,
+     "id": "mini-window",
+     "text": "Mini window"
+    },
+    {
+     "level": 2,
+     "id": "games",
+     "text": "Games"
+    },
+    {
+     "level": 2,
+     "id": "the-shortcut",
+     "text": "The shortcut"
+    },
+    {
+     "level": 2,
+     "id": "start-with-windows",
+     "text": "Start with Windows"
+    },
+    {
+     "level": 2,
+     "id": "notifications",
+     "text": "Notifications"
+    },
+    {
+     "level": 2,
+     "id": "from-a-script",
+     "text": "From a script"
+    },
+    {
+     "level": 2,
+     "id": "when-the-server-does-not-run",
+     "text": "When the server does not run"
+    }
+   ]
+  },
+  "qwen-4-35b.md": {
+   "title": "Qwen 4 35B",
+   "say": "For chat, code, agents and very long conversations, from 10 GB of VRAM.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "levels",
+     "text": "Levels"
+    },
+    {
+     "level": 2,
+     "id": "speed",
+     "text": "Speed"
+    },
+    {
+     "level": 2,
+     "id": "memory",
+     "text": "Memory"
+    },
+    {
+     "level": 2,
+     "id": "reasoning",
+     "text": "Reasoning"
+    },
+    {
+     "level": 2,
+     "id": "long-conversations",
+     "text": "Long conversations"
+    },
+    {
+     "level": 2,
+     "id": "images-and-video",
+     "text": "Images and video"
+    },
+    {
+     "level": 2,
+     "id": "only-this-model",
+     "text": "Only this model"
+    }
+   ]
+  },
+  "muse-glimmer.md": {
+   "title": "Muse Glimmer 1.5 30B",
+   "say": "For code and agents, fast when the level fits in VRAM.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "levels",
+     "text": "Levels"
+    },
+    {
+     "level": 2,
+     "id": "speed",
+     "text": "Speed"
+    },
+    {
+     "level": 2,
+     "id": "memory",
+     "text": "Memory"
+    },
+    {
+     "level": 2,
+     "id": "long-conversations",
+     "text": "Long conversations"
+    },
+    {
+     "level": 2,
+     "id": "reasoning",
+     "text": "Reasoning"
+    },
+    {
+     "level": 2,
+     "id": "8-bit-prefill-and-generation",
+     "text": "8-bit prefill and generation"
+    },
+    {
+     "level": 2,
+     "id": "images-and-video",
+     "text": "Images and video"
+    },
+    {
+     "level": 2,
+     "id": "replies",
+     "text": "Replies"
+    }
+   ]
+  },
+  "lora.md": {
+   "title": "LoRA adapters",
+   "say": "A LoRA adapter is a small trained change to a model, for a style, a subject or a task.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "use-one",
+     "text": "Use one"
+    },
+    {
+     "level": 2,
+     "id": "which-level",
+     "text": "Which level"
+    },
+    {
+     "level": 2,
+     "id": "formats",
+     "text": "Formats"
+    },
+    {
+     "level": 2,
+     "id": "what-can-be-adapted",
+     "text": "What can be adapted"
+    },
+    {
+     "level": 2,
+     "id": "how-it-is-merged",
+     "text": "How it is merged"
+    }
+   ]
+  },
+  "terminal.md": {
+   "title": "Terminal and configuration file",
+   "say": "Commands, options and the configuration file, for servers and scripts.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "the-server",
+     "text": "The server"
+    },
+    {
+     "level": 3,
+     "id": "what-it-says",
+     "text": "What it says"
+    },
+    {
+     "level": 2,
+     "id": "commands-for-a-server-that-runs",
+     "text": "Commands for a server that runs"
+    },
+    {
+     "level": 2,
+     "id": "chat-and-single-replies",
+     "text": "Chat and single replies"
+    },
+    {
+     "level": 2,
+     "id": "options",
+     "text": "Options"
+    },
+    {
+     "level": 3,
+     "id": "names-from-other-programs-that-work-here-too",
+     "text": "Names from other programs that work here, too"
+    },
+    {
+     "level": 2,
+     "id": "options-of-the-terminal-alone",
+     "text": "Options of the terminal alone"
+    },
+    {
+     "level": 3,
+     "id": "model",
+     "text": "Model"
+    },
+    {
+     "level": 3,
+     "id": "model-name",
+     "text": "Model name"
+    },
+    {
+     "level": 3,
+     "id": "tokenizer",
+     "text": "Tokenizer"
+    },
+    {
+     "level": 3,
+     "id": "ple",
+     "text": "PLE"
+    },
+    {
+     "level": 3,
+     "id": "dflash2-draft-model",
+     "text": "DFlash2 draft model"
+    },
+    {
+     "level": 3,
+     "id": "server",
+     "text": "Server"
+    },
+    {
+     "level": 3,
+     "id": "open-the-interface",
+     "text": "Open the interface"
+    },
+    {
+     "level": 3,
+     "id": "interface",
+     "text": "Interface"
+    },
+    {
+     "level": 3,
+     "id": "folder-of-the-user",
+     "text": "Folder of the user"
+    },
+    {
+     "level": 3,
+     "id": "options-from-a-file",
+     "text": "Options from a file"
+    },
+    {
+     "level": 3,
+     "id": "api-key-file",
+     "text": "API key file"
+    },
+    {
+     "level": 3,
+     "id": "admin-token",
+     "text": "Admin token"
+    },
+    {
+     "level": 3,
+     "id": "admin-token-from-a-file",
+     "text": "Admin token from a file"
+    },
+    {
+     "level": 3,
+     "id": "chat-in-the-terminal",
+     "text": "Chat in the terminal"
+    },
+    {
+     "level": 3,
+     "id": "prompt",
+     "text": "Prompt"
+    },
+    {
+     "level": 3,
+     "id": "prompt-file",
+     "text": "Prompt file"
+    },
+    {
+     "level": 3,
+     "id": "system-prompt-from-a-file",
+     "text": "System prompt from a file"
+    },
+    {
+     "level": 3,
+     "id": "raw-prompt",
+     "text": "Raw prompt"
+    },
+    {
+     "level": 3,
+     "id": "sampling-preset",
+     "text": "Sampling preset"
+    },
+    {
+     "level": 3,
+     "id": "reasoning-on-or-off",
+     "text": "Reasoning on or off"
+    },
+    {
+     "level": 3,
+     "id": "token-ids-only",
+     "text": "Token ids only"
+    },
+    {
+     "level": 3,
+     "id": "log-of-this-run",
+     "text": "Log of this run"
+    },
+    {
+     "level": 3,
+     "id": "log-level",
+     "text": "Log level"
+    },
+    {
+     "level": 3,
+     "id": "help",
+     "text": "Help"
+    },
+    {
+     "level": 3,
+     "id": "options-as-json",
+     "text": "Options as JSON"
+    },
+    {
+     "level": 3,
+     "id": "version",
+     "text": "Version"
+    },
+    {
+     "level": 2,
+     "id": "configuration-file",
+     "text": "Configuration file"
+    },
+    {
+     "level": 2,
+     "id": "where-things-lie",
+     "text": "Where things lie"
+    },
+    {
+     "level": 2,
+     "id": "environment-variables",
+     "text": "Environment variables"
+    },
+    {
+     "level": 2,
+     "id": "exit-codes",
+     "text": "Exit codes"
+    }
+   ]
+  },
+  "api.md": {
+   "title": "API reference",
+   "say": "The endpoints compatible with OpenAI and Anthropic, and the calls that manage the server.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "basics",
+     "text": "Basics"
+    },
+    {
+     "level": 3,
+     "id": "the-model-name",
+     "text": "The model name"
+    },
+    {
+     "level": 3,
+     "id": "what-a-request-cannot-change",
+     "text": "What a request cannot change"
+    },
+    {
+     "level": 3,
+     "id": "several-requests-at-once",
+     "text": "Several requests at once"
+    },
+    {
+     "level": 3,
+     "id": "the-same-reply-again",
+     "text": "The same reply again"
+    },
+    {
+     "level": 2,
+     "id": "endpoints",
+     "text": "Endpoints"
+    },
+    {
+     "level": 2,
+     "id": "chat-completions",
+     "text": "Chat completions"
+    },
+    {
+     "level": 3,
+     "id": "streams",
+     "text": "Streams"
+    },
+    {
+     "level": 2,
+     "id": "responses",
+     "text": "Responses"
+    },
+    {
+     "level": 2,
+     "id": "messages",
+     "text": "Messages"
+    },
+    {
+     "level": 2,
+     "id": "completions",
+     "text": "Completions"
+    },
+    {
+     "level": 2,
+     "id": "embeddings",
+     "text": "Embeddings"
+    },
+    {
+     "level": 2,
+     "id": "reasoning",
+     "text": "Reasoning"
+    },
+    {
+     "level": 3,
+     "id": "answer-now",
+     "text": "Answer now"
+    },
+    {
+     "level": 2,
+     "id": "tools",
+     "text": "Tools"
+    },
+    {
+     "level": 2,
+     "id": "structured-output",
+     "text": "Structured output"
+    },
+    {
+     "level": 2,
+     "id": "images-video-documents",
+     "text": "Images, video, documents"
+    },
+    {
+     "level": 2,
+     "id": "sampling",
+     "text": "Sampling"
+    },
+    {
+     "level": 2,
+     "id": "log-probabilities",
+     "text": "Log probabilities"
+    },
+    {
+     "level": 2,
+     "id": "models",
+     "text": "Models"
+    },
+    {
+     "level": 2,
+     "id": "tokens",
+     "text": "Tokens"
+    },
+    {
+     "level": 2,
+     "id": "state-and-metrics",
+     "text": "State and metrics"
+    },
+    {
+     "level": 2,
+     "id": "manage-the-server",
+     "text": "Manage the server"
+    },
+    {
+     "level": 3,
+     "id": "follow-what-happens",
+     "text": "Follow what happens"
+    },
+    {
+     "level": 2,
+     "id": "errors",
+     "text": "Errors"
+    },
+    {
+     "level": 2,
+     "id": "limits",
+     "text": "Limits"
+    }
+   ]
+  },
+  "linux.md": {
+   "title": "Linux and servers",
+   "say": "Install BFuzed on Linux, use it from another computer, and run it as a service.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "install",
+     "text": "Install"
+    },
+    {
+     "level": 2,
+     "id": "use-it-from-your-own-computer",
+     "text": "Use it from your own computer"
+    },
+    {
+     "level": 2,
+     "id": "get-a-model-without-a-browser",
+     "text": "Get a model without a browser"
+    },
+    {
+     "level": 2,
+     "id": "reports-without-a-screen",
+     "text": "Reports without a screen"
+    },
+    {
+     "level": 2,
+     "id": "run-it-as-a-service",
+     "text": "Run it as a service"
+    },
+    {
+     "level": 2,
+     "id": "good-to-know",
+     "text": "Good to know"
+    }
+   ]
+  },
+  "troubleshooting.md": {
+   "title": "Troubleshooting",
+   "say": "Common problems, sorted by what you see.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "starting",
+     "text": "Starting"
+    },
+    {
+     "level": 3,
+     "id": "windows-protected-your-pc",
+     "text": "Windows protected your PC"
+    },
+    {
+     "level": 3,
+     "id": "windows-blocks-it-without-run-anyway",
+     "text": "Windows blocks it without \"Run anyway\""
+    },
+    {
+     "level": 3,
+     "id": "nothing-happens-or-the-window-closes-at-once",
+     "text": "Nothing happens, or the window closes at once"
+    },
+    {
+     "level": 3,
+     "id": "no-nvidia-gpu-or-the-driver-is-too-old",
+     "text": "No NVIDIA GPU, or the driver is too old"
+    },
+    {
+     "level": 3,
+     "id": "the-port-is-taken",
+     "text": "The port is taken"
+    },
+    {
+     "level": 3,
+     "id": "bfuzed-is-running-already",
+     "text": "BFuzed is running already"
+    },
+    {
+     "level": 3,
+     "id": "the-page-does-not-open-or-says-no-connection",
+     "text": "The page does not open, or says \"No connection\""
+    },
+    {
+     "level": 3,
+     "id": "the-interface-does-not-start-after-you-have-changed-it",
+     "text": "The interface does not start after you have changed it"
+    },
+    {
+     "level": 2,
+     "id": "downloads",
+     "text": "Downloads"
+    },
+    {
+     "level": 3,
+     "id": "the-download-does-not-begin-or-stands-still",
+     "text": "The download does not begin, or stands still"
+    },
+    {
+     "level": 3,
+     "id": "it-takes-very-long",
+     "text": "It takes very long"
+    },
+    {
+     "level": 2,
+     "id": "models-and-files",
+     "text": "Models and files"
+    },
+    {
+     "level": 3,
+     "id": "my-model-file-does-not-show-up",
+     "text": "My model file does not show up"
+    },
+    {
+     "level": 3,
+     "id": "the-ple-is-missing",
+     "text": "The PLE is missing"
+    },
+    {
+     "level": 3,
+     "id": "a-file-is-damaged",
+     "text": "A file is damaged"
+    },
+    {
+     "level": 2,
+     "id": "the-model-does-not-load",
+     "text": "The model does not load"
+    },
+    {
+     "level": 3,
+     "id": "vram-is-missing",
+     "text": "VRAM is missing"
+    },
+    {
+     "level": 3,
+     "id": "ram-is-missing",
+     "text": "RAM is missing"
+    },
+    {
+     "level": 3,
+     "id": "it-worked-yesterday",
+     "text": "It worked yesterday"
+    },
+    {
+     "level": 2,
+     "id": "speed",
+     "text": "Speed"
+    },
+    {
+     "level": 3,
+     "id": "it-is-slow",
+     "text": "It is slow"
+    },
+    {
+     "level": 3,
+     "id": "the-first-reply-takes-long",
+     "text": "The first reply takes long"
+    },
+    {
+     "level": 2,
+     "id": "clients",
+     "text": "Clients"
+    },
+    {
+     "level": 3,
+     "id": "the-program-does-not-find-the-server",
+     "text": "The program does not find the server"
+    },
+    {
+     "level": 3,
+     "id": "401-or-wrong-api-key",
+     "text": "401, or \"wrong API key\""
+    },
+    {
+     "level": 3,
+     "id": "the-context-is-full",
+     "text": "The context is full"
+    },
+    {
+     "level": 3,
+     "id": "the-answer-is-empty-or-ends-in-the-middle",
+     "text": "The answer is empty, or ends in the middle"
+    },
+    {
+     "level": 3,
+     "id": "503",
+     "text": "503"
+    },
+    {
+     "level": 3,
+     "id": "images-are-refused",
+     "text": "Images are refused"
+    },
+    {
+     "level": 3,
+     "id": "my-setting-does-nothing",
+     "text": "My setting does nothing"
+    },
+    {
+     "level": 3,
+     "id": "the-replies-look-strange",
+     "text": "The replies look strange"
+    },
+    {
+     "level": 2,
+     "id": "other-devices",
+     "text": "Other devices"
+    },
+    {
+     "level": 3,
+     "id": "they-cannot-reach-bfuzed",
+     "text": "They cannot reach BFuzed"
+    },
+    {
+     "level": 3,
+     "id": "403-does-not-know-itself-by-the-name",
+     "text": "403, \"does not know itself by the name\""
+    },
+    {
+     "level": 3,
+     "id": "they-see-everything-but-cannot-change-anything",
+     "text": "They see everything, but cannot change anything"
+    },
+    {
+     "level": 2,
+     "id": "while-it-runs",
+     "text": "While it runs"
+    },
+    {
+     "level": 3,
+     "id": "the-model-is-gone",
+     "text": "The model is gone"
+    },
+    {
+     "level": 3,
+     "id": "vram-is-still-taken-after-unloading",
+     "text": "VRAM is still taken after unloading"
+    },
+    {
+     "level": 3,
+     "id": "the-engine-stopped-unexpectedly",
+     "text": "The engine stopped unexpectedly"
+    },
+    {
+     "level": 3,
+     "id": "damaged-weights-were-repaired",
+     "text": "Damaged weights were repaired"
+    },
+    {
+     "level": 3,
+     "id": "conversations-have-to-be-read-from-the-start-again",
+     "text": "Conversations have to be read from the start again"
+    },
+    {
+     "level": 2,
+     "id": "what-the-terminal-says",
+     "text": "What the terminal says"
+    },
+    {
+     "level": 2,
+     "id": "report-a-problem",
+     "text": "Report a problem"
+    }
+   ]
+  },
+  "updates.md": {
+   "title": "Updates, moving, removing",
+   "say": "How to update, go back to the version before, move the folder, or remove BFuzed.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "update",
+     "text": "Update"
+    },
+    {
+     "level": 3,
+     "id": "go-back",
+     "text": "Go back"
+    },
+    {
+     "level": 3,
+     "id": "by-hand",
+     "text": "By hand"
+    },
+    {
+     "level": 3,
+     "id": "without-internet",
+     "text": "Without internet"
+    },
+    {
+     "level": 3,
+     "id": "from-one-edition-to-the-other",
+     "text": "From one edition to the other"
+    },
+    {
+     "level": 2,
+     "id": "check-a-download",
+     "text": "Check a download"
+    },
+    {
+     "level": 2,
+     "id": "move-it",
+     "text": "Move it"
+    },
+    {
+     "level": 2,
+     "id": "two-copies-on-one-computer",
+     "text": "Two copies on one computer"
+    },
+    {
+     "level": 2,
+     "id": "remove-it",
+     "text": "Remove it"
+    }
+   ]
+  },
+  "privacy.md": {
+   "title": "What leaves this computer",
+   "say": "Which connections BFuzed makes, what it keeps on your disk, and what you can send us.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "connections",
+     "text": "Connections"
+    },
+    {
+     "level": 2,
+     "id": "reports",
+     "text": "Reports"
+    },
+    {
+     "level": 2,
+     "id": "what-programs-send",
+     "text": "What programs send"
+    },
+    {
+     "level": 2,
+     "id": "what-is-kept-on-your-disk",
+     "text": "What is kept on your disk"
+    }
+   ]
+  },
+  "reports.md": {
+   "title": "Help improve BFuzed",
+   "say": "What you can send us, what it looks like, and how to stop.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "choose",
+     "text": "Choose"
+    },
+    {
+     "level": 2,
+     "id": "send-one-error",
+     "text": "Send one error"
+    },
+    {
+     "level": 2,
+     "id": "see-it-delete-it",
+     "text": "See it, delete it"
+    },
+    {
+     "level": 2,
+     "id": "what-a-report-looks-like",
+     "text": "What a report looks like"
+    },
+    {
+     "level": 3,
+     "id": "an-error",
+     "text": "An error"
+    },
+    {
+     "level": 3,
+     "id": "the-summary-of-a-day",
+     "text": "The summary of a day"
+    },
+    {
+     "level": 3,
+     "id": "the-clean-log-of-a-day",
+     "text": "The clean log of a day"
+    },
+    {
+     "level": 2,
+     "id": "the-first-lines",
+     "text": "The first lines"
+    },
+    {
+     "level": 2,
+     "id": "the-clean-log",
+     "text": "The clean log"
+    },
+    {
+     "level": 2,
+     "id": "every-sentence-it-can-hold",
+     "text": "Every sentence it can hold"
+    },
+    {
+     "level": 3,
+     "id": "errors",
+     "text": "Errors"
+    },
+    {
+     "level": 3,
+     "id": "warnings",
+     "text": "Warnings"
+    },
+    {
+     "level": 3,
+     "id": "what-it-says",
+     "text": "What it says"
+    },
+    {
+     "level": 3,
+     "id": "details",
+     "text": "Details"
+    }
+   ]
+  },
+  "licenses.md": {
+   "title": "Licenses",
+   "say": "What you may do with BFuzed, with the models, and with what they write.",
+   "headings": [
+    {
+     "level": 2,
+     "id": "bfuzed",
+     "text": "BFuzed"
+    },
+    {
+     "level": 2,
+     "id": "what-the-model-writes",
+     "text": "What the model writes"
+    },
+    {
+     "level": 2,
+     "id": "models",
+     "text": "Models"
+    },
+    {
+     "level": 2,
+     "id": "parts-by-others",
+     "text": "Parts by others"
+    }
+   ]
+  }
+ },
+ "help": {
+  "load-at-start": "loading.md#when-bfuzed-starts",
+  "load-on-request": "loading.md#load-on-request",
+  "requests-change-model": "loading.md#requests-may-change-the-model",
+  "unload-after": "loading.md#unload-when-idle",
+  "longest-wait": "loading.md#longest-wait-for-a-model",
+  "reasoning-effort": "settings.md#reasoning-effort",
+  "temp": "settings.md#temperature",
+  "max-tokens": "settings.md#max-tokens",
+  "system": "settings.md#system-prompt",
+  "top-p": "settings.md#top-p",
+  "top-k": "settings.md#top-k",
+  "min-p": "settings.md#min-p",
+  "seed": "settings.md#seed",
+  "reasoning-budget-tokens": "settings.md#reasoning-budget",
+  "answer-room": "settings.md#answer-reserve",
+  "presence-penalty": "settings.md#presence-penalty",
+  "frequency-penalty": "settings.md#frequency-penalty",
+  "repetition-penalty": "settings.md#repetition-penalty",
+  "penalty-last-n": "settings.md#penalty-range",
+  "generation-config": "settings.md#recommended-values-from",
+  "typical": "settings.md#typical-p",
+  "tfs": "settings.md#tfs",
+  "top-a": "settings.md#top-a",
+  "xtc-probability": "settings.md#xtc-probability",
+  "xtc-threshold": "settings.md#xtc-threshold",
+  "dynatemp-min": "settings.md#dynamic-temperature-min",
+  "dynatemp-max": "settings.md#dynamic-temperature-max",
+  "dynatemp-exponent": "settings.md#dynamic-temperature-exponent",
+  "smoothing-factor": "settings.md#smoothing-factor",
+  "smoothing-curve": "settings.md#smoothing-curve",
+  "logit-bias": "settings.md#logit-bias",
+  "max-seq": "settings.md#context-length",
+  "parallel": "settings.md#parallel-requests",
+  "kv": "settings.md#kv-cache-type",
+  "spec": "settings.md#speculative-decoding",
+  "suffix-draft": "settings.md#prompt-lookup",
+  "fast-prefill": "settings.md#8-bit-prefill",
+  "fast-decode": "settings.md#8-bit-generation",
+  "draft-max": "settings.md#max-draft-tokens",
+  "draft-vocab-size": "settings.md#draft-vocabulary",
+  "prefill": "settings.md#prefill-batch-size",
+  "host-priority": "settings.md#thread-priority",
+  "vision": "settings.md#vision",
+  "pdfium-dir": "settings.md#documents",
+  "ffmpeg-dir": "settings.md#video",
+  "video-max-tokens": "settings.md#max-video-tokens",
+  "lora": "settings.md#lora-adapters",
+  "lora-cache-dir": "settings.md#lora-cache-folder",
+  "gpu": "settings.md#gpus",
+  "vram": "settings.md#vram-limit",
+  "peer-vram": "settings.md#vram-limit-second-gpu",
+  "dynamic-vram": "settings.md#dynamic-vram",
+  "ram-reserve": "settings.md#ram-reserve",
+  "ram": "settings.md#ram-limit",
+  "dynamic-ram": "settings.md#dynamic-ram",
+  "ple-cache-mb": "settings.md#ple-cache",
+  "ple-io": "settings.md#ple-read-mode",
+  "prompt-cache-ram": "settings.md#prompt-cache-in-ram",
+  "prompt-cache-disk": "settings.md#prompt-cache-on-disk",
+  "prompt-cache-dir": "settings.md#prompt-cache-folder",
+  "prompt-cache-ram-min-tokens": "settings.md#shortest-conversation-kept-in-ram",
+  "prompt-cache-min-tokens": "settings.md#shortest-conversation-kept-on-disk",
+  "models-dir": "settings.md#models-folder",
+  "downloads-speed": "settings.md#speed-limit",
+  "logs-dir": "settings.md#log-folder",
+  "port": "settings.md#port",
+  "host": "settings.md#network-access",
+  "api-key": "settings.md#api-key",
+  "api-key-local": "settings.md#programs-on-this-computer-need-the-key-too",
+  "manage": "settings.md#manage-from-other-devices",
+  "cors-origin": "settings.md#allow-other-websites",
+  "unknown-models": "settings.md#unknown-model-names",
+  "client-sampling": "settings.md#sampling-sent-by-clients",
+  "queue-max": "settings.md#queue-size",
+  "max-payload-mib": "settings.md#max-request-size",
+  "image-url-host": "settings.md#images-by-address",
+  "image-dir": "settings.md#images-from-folders",
+  "image-remote-only": "settings.md#behind-a-proxy",
+  "metrics": "settings.md#metrics",
+  "embd-pooling": "settings.md#embedding-pooling",
+  "awake-replies": "settings.md#keep-the-computer-awake-while-requests-run",
+  "awake-downloads": "settings.md#keep-the-computer-awake-during-downloads",
+  "awake-battery": "settings.md#on-battery-too",
+  "no-checksums": "settings.md#verify-weights-when-loading",
+  "scrub": "settings.md#verify-weights-in-memory",
+  "keep-log": "settings.md#keep-the-log",
+  "verbose": "settings.md#details-in-the-terminal",
+  "statistics": "settings.md#keep-statistics",
+  "look-for-updates": "settings.md#look-for-updates",
+  "reports": "settings.md#help-improve-bfuzed",
+  "model": "terminal.md#model",
+  "alias": "terminal.md#model-name",
+  "tokenizer": "terminal.md#tokenizer",
+  "ple": "terminal.md#ple",
+  "dflash-path": "terminal.md#dflash2-draft-model",
+  "serve": "terminal.md#server",
+  "open": "terminal.md#open-the-interface",
+  "web": "terminal.md#interface",
+  "home": "terminal.md#folder-of-the-user",
+  "config": "terminal.md#options-from-a-file",
+  "api-key-file": "terminal.md#api-key-file",
+  "admin-token": "network.md#manage-from-other-devices",
+  "admin-token-file": "terminal.md#admin-token-from-a-file",
+  "chat": "terminal.md#chat-in-the-terminal",
+  "prompt": "terminal.md#prompt",
+  "prompt-file": "terminal.md#prompt-file",
+  "system-file": "terminal.md#system-prompt-from-a-file",
+  "raw": "terminal.md#raw-prompt",
+  "sampling": "terminal.md#sampling-preset",
+  "enable-thinking": "terminal.md#reasoning-on-or-off",
+  "tokenize-only": "terminal.md#token-ids-only",
+  "log-file": "terminal.md#log-of-this-run",
+  "log-level": "terminal.md#log-level",
+  "help": "terminal.md#help",
+  "version": "terminal.md#version",
+  "clients": "connect.md",
+  "endpoints": "api.md#endpoints",
+  "quantization": "models.md#levels",
+  "fit": "models.md#what-fits",
+  "ple-file": "models.md#ple",
+  "draft-model": "models.md#draft-model",
+  "tokenizer-file": "models.md#tokenizer",
+  "files": "models.md#files-you-have-already",
+  "folders": "models.md#folders",
+  "download": "models.md#download",
+  "delete": "models.md#delete",
+  "names": "models.md#names-in-the-api",
+  "unload": "loading.md#unload-and-pause",
+  "pause": "loading.md#unload-and-pause",
+  "idle": "loading.md#unload-when-idle",
+  "keep-loaded": "loading.md#keep-loaded",
+  "loading": "loading.md",
+  "free-vram": "loading.md#free-up-vram",
+  "network": "network.md#let-other-devices-in",
+  "phone": "network.md#on-your-phone",
+  "websites": "network.md#websites",
+  "tunnels": "network.md#tunnels-and-proxies",
+  "port-taken": "network.md#when-the-port-is-taken",
+  "firewall": "network.md#firewall",
+  "prompt-cache": "settings.md#prompt-cache",
+  "kv-cache": "settings.md#kv-cache-type",
+  "presets": "presets.md#presets",
+  "backup": "presets.md#backup",
+  "restore": "presets.md#restore",
+  "statistics-page": "activity.md#statistics",
+  "requests": "activity.md#requests",
+  "errors": "activity.md#errors",
+  "updates": "updates.md",
+  "go-back": "updates.md#go-back",
+  "checksum": "updates.md#check-a-download",
+  "privacy": "privacy.md",
+  "remove": "updates.md#remove-it",
+  "benchmark": "settings.md#hardware-and-benchmark",
+  "lora-page": "lora.md",
+  "games": "studio.md#games",
+  "shortcut": "studio.md#the-shortcut",
+  "mini-window": "studio.md#mini-window",
+  "autostart": "studio.md#start-with-windows",
+  "tray": "studio.md#the-tray-icon",
+  "problems": "troubleshooting.md",
+  "report": "troubleshooting.md#report-a-problem",
+  "licenses": "licenses.md",
+  "command-line": "terminal.md#options",
+  "configuration-file": "terminal.md#configuration-file",
+  "qwen4-35b": "qwen-4-35b.md",
+  "muse-30b": "muse-glimmer.md",
+  "getting-started": "start.md",
+  "on-game": "studio.md#games",
+  "game-reload": "studio.md#games",
+  "game-downloads": "studio.md#games",
+  "programs": "studio.md#games",
+  "shortcut-sound": "studio.md#the-shortcut",
+  "autostart-show": "studio.md#start-with-windows",
+  "autostart-load": "studio.md#start-with-windows",
+  "on-close": "studio.md#the-window",
+  "tray-click": "studio.md#the-tray-icon",
+  "mini": "studio.md#mini-window",
+  "notify": "studio.md#notifications",
+  "downloads-at-once": "models.md#download",
+  "log-page": "activity.md#log",
+  "other-name": "network.md#another-name-for-this-computer"
+ }
+}

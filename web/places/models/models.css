@@ -1,0 +1,181 @@
+/* Models. The list lies on the ground, the chosen model beside it; its parts lie on panels. The sheets have a file of their own (sheets.css), because other places open them, too. */
+@layer places {
+.place-models { --side: 272px; }
+.models-page { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); gap: var(--space-5) var(--space-6); align-items: start; }
+.models-page.is-one { grid-template-columns: minmax(0, 1fr); }
+.models-managed { display: grid; gap: var(--space-3); justify-items: start; padding: 0 var(--space-5); }
+
+/* ---- the list: stays in sight while a long model is read */
+.models-side { position: sticky; top: calc(56px + var(--space-5)); display: grid; gap: var(--space-4); align-content: start; max-height: calc(100dvh - 56px - 2 * var(--space-5)); margin: -4px; padding: 4px; overflow: auto; scrollbar-width: thin; }
+:root[data-studio] .models-side { top: var(--space-5); }      /* there the place scrolls below the header, not the window */
+:root[data-studio] .models-tray { scroll-margin-top: var(--space-5); }
+.models-tools { display: flex; justify-content: space-between; gap: var(--space-2); }
+.models-side .shelf-group > h2 { margin: 2px 0 6px 13px; font: 500 var(--size-note)/1.4 var(--words); color: var(--text-3); }
+.models-side .shelf-item b { overflow-wrap: anywhere; }
+.models-side .shelf-item small { font-size: var(--size-note); }
+.models-side .shelf-item > .sign { display: none; align-self: center; width: 15px; height: 15px; color: var(--text-3); }
+.models-side .shelf-item[aria-current] small.is-bad { color: light-dark(#a5220d, #ffd0c5); }
+.models-side .shelf-item[aria-current] .level.is-available .level-body { fill: transparent; stroke: light-dark(#b9997d, #a1938a); }
+.models-none { margin-left: 13px; color: var(--text-2); font-size: var(--size-small); }
+.models-sum { display: grid; gap: 3px; margin: 0 13px; padding-top: var(--space-4); border-top: 1px solid var(--row); color: var(--text-3); font-size: var(--size-note); }
+.models-sum b { font-weight: 500; color: var(--text-2); }
+.models-sum .link { color: var(--text-2); }
+
+/* links that stand alone are as high as a finger needs */
+:is(.models-sum, .models-foot, .models-tray-more, .models-tray-awake) .link, .models-api-names > .link { display: inline-block; padding: 4px 0; margin: -4px 0; }
+@media (pointer: coarse) { :is(.models-sum, .models-foot, .models-tray-more) .link, .models-api-names > .link { padding: 11px 0; margin: -5px 0; } }
+
+/* ---- one model */
+.models-one { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); }
+.models-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3) var(--space-6); padding: 0 var(--space-5); }
+.models-head > .keys { padding-top: 2px; }
+.models-name { flex: 1 1 380px; min-width: 0; }
+.models-name h1 { overflow-wrap: anywhere; }
+.models-name > p { margin-top: 4px; text-wrap: pretty; }
+.models-about { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); color: var(--text-2); font-size: var(--size-small); }
+.models-about small { color: var(--text-3); font-size: inherit; }
+.models-needs { padding: 0 var(--space-5); color: var(--text-2); }
+
+/* what keeps the model from loading, with the way out */
+.models-lack { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: 14px var(--space-5); border: 1px solid var(--bad-edge); border-radius: var(--radius-panel); background: var(--bad-ground); }
+.models-lack > .sign { flex: none; width: 1.4em; height: 1.4em; color: var(--bad); }
+.models-lack > p { flex: 1 1 320px; min-width: 0; }
+.models-lack b { font-weight: 600; }
+.models-lack span { color: var(--text-2); overflow-wrap: anywhere; }
+.models-lack.is-coming { border-color: var(--panel-edge); background: var(--panel); }
+.models-lack.is-coming > .sign { color: var(--ink-amber); }
+
+/* ---- levels. A mark at the same place of every bar: your VRAM. The eye draws the line by itself, and the words below stay clean */
+.models-help { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.models-help .help-key { width: 16px; height: 16px; font-size: .75rem; }
+.models-table { table-layout: fixed; }
+.models-table th { padding-bottom: 10px; }
+.models-table td { height: 58px; }
+.models-table :is(td, th):not(:last-child) { padding-right: 14px; }
+.models-table .models-fuse { width: 100px; }
+.models-table .models-size { width: 64px; white-space: nowrap; }
+.models-table .models-match { width: 100px; }
+.models-table .models-speed { width: 78px; }
+.models-table .models-state { width: 138px; }
+.models-table .models-keys { width: 126px; }
+.models-table td.models-fuse .level { width: 86px; height: auto; }
+.models-table .models-speed b { font-weight: 500; }
+.models-table .models-speed small { display: none; }
+.models-state > span { display: block; line-height: 1.3; text-wrap: balance; }
+.models-state > small { display: block; color: var(--text-3); line-height: 1.3; white-space: nowrap; }
+.models-state .is-strong { font-weight: 600; }
+.models-state > small.is-new { color: var(--ink-amber); }
+.models-table td.is-bad { font-weight: 500; }
+.models-keys .keys { flex-wrap: nowrap; justify-content: flex-end; gap: 4px; }
+.models-keys .key { flex: none; }
+.models-nodots { width: calc(var(--high) - 5px); }
+.models-level.is-dim td { color: var(--text-2); }
+.models-table .is-told td { height: 53px; padding-top: 5px; padding-bottom: 0; }      /* what stands in it lies as far below the line as in every other row */
+.models-table .models-why td { height: auto; padding: 0 0 12px; border-top: 0; color: var(--text-2); font-size: var(--size-note); }
+.models-why .is-bad { margin-right: 6px; color: var(--bad); }
+.models-why td > span:not(:last-child) { margin-right: 14px; } .models-nick code { color: var(--text); overflow-wrap: anywhere; }
+.models-table tbody tr:last-child td { padding-bottom: 0; } .models-table tbody .models-level:last-child td { height: 52px; }
+.models-fit-head { position: relative; display: flex; align-items: flex-end; min-height: 1.4em; }
+.models-fit-head .fit-mark { position: absolute; left: clamp(80px, var(--line) * 100%, 100% - 30px); bottom: 0; transform: translateX(-50%); font-size: var(--size-note); }
+.models-table .fit { min-width: 0; }
+.models-table .fit::after { top: -5px; bottom: auto; height: 19px; border-radius: 1px; }
+.models-table .fit-bar { margin-bottom: 6px; }
+@container (min-width: 1000px) {
+  .models-table td.models-fuse .level { width: 104px; }
+  .models-table .models-fuse { width: 126px; } .models-table .models-size { width: 88px; } .models-table .models-match { width: 128px; } .models-table .models-speed { width: 98px; } .models-table .models-state { width: 190px; } .models-table .models-keys { width: 156px; }
+  .models-table :is(td, th):not(:last-child) { padding-right: var(--space-5); }
+}
+
+/* ---- files */
+.models-files .rows { display: grid; grid-template-columns: minmax(170px, 1.1fr) auto minmax(0, 1.3fr) auto; column-gap: var(--space-5); }
+.models-file { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; }
+.models-file > .keys { justify-content: flex-end; flex-wrap: nowrap; }
+.models-file-name { min-width: 0; }
+.models-file-name b { font-weight: 500; margin-right: 6px; }
+.models-file-name .help-key { display: inline-grid; vertical-align: 1px; }
+:is(.models-file-name, .models-file-where) small { display: block; color: var(--text-3); text-wrap: pretty; }
+.models-file-where { overflow-wrap: anywhere; }
+.models-file-where.is-bad .models-file-place { color: var(--bad); font-weight: 500; }
+.models-file-where .models-file-note { color: var(--text-2); }
+.models-file-note .link { margin-right: 8px; }
+
+/* ---- names in the API */
+.models-api { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: var(--space-4) var(--space-7); }
+.models-api-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1px var(--space-3); min-height: 54px; padding: 8px 0; }
+.models-api-name + .models-api-name { border-top: 1px solid var(--row); }
+.models-api-name code { font-size: var(--size-small); overflow-wrap: anywhere; }
+.models-api-name small { grid-row: 2; color: var(--text-3); line-height: 1.3; }
+.models-api-name .key { grid-row: 1 / span 2; grid-column: 2; }
+.models-api-names > .link { margin-top: 2px; }
+.models-api-may > p { margin-top: 2px; }
+.models-api-levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 172px)); gap: var(--space-3) var(--space-6); margin-top: var(--space-4); }
+.models-api-levels label { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); cursor: pointer; }
+.models-foot { display: flex; flex-wrap: wrap; gap: 6px var(--space-6); padding: 0 var(--space-5); color: var(--text-3); font-size: var(--size-small); }
+
+/* ---- the tray of the downloads */
+.models-tray { margin-bottom: var(--space-6); scroll-margin-top: 76px; }
+.models-tray .panel-head { margin-bottom: 2px; }
+.models-tray-awake { margin-right: var(--space-3); }
+.models-tray-awake .link { text-decoration-color: transparent; }
+.models-tray-awake .link:hover { text-decoration-color: currentColor; }
+.models-tray-limit .sign { width: 13px; height: 13px; margin: 0 -4px 0 -2px; }
+.models-rows { display: grid; grid-template-columns: auto minmax(120px, 190px) minmax(120px, 1fr) minmax(130px, auto) minmax(168px, auto); column-gap: var(--space-5); }
+.models-rows > .download { grid-column: 1 / -1; grid-template-columns: subgrid; }
+.models-tray .download > b small { display: block; color: var(--text-3); font-weight: 400; }
+.models-tray .download .is-bad { color: var(--bad); }
+.models-tray .download-body p { overflow-wrap: anywhere; } .models-tray .download-body p:empty { display: none; }
+.models-tray .download-body > p:first-child { margin: 0; }
+.models-tray .is-done .download-body p { margin: 0; color: var(--text); }
+.models-part { display: grid; place-items: center; width: 104px; color: var(--text-3); }
+.models-part .sign { width: 22px; height: 22px; }
+.models-tray-more { padding-top: var(--space-3); border-top: 1px solid var(--row); font-size: var(--size-small); color: var(--text-2); }
+
+@media (max-width: 1180px) { .place-models { --side: 248px; } .models-page { column-gap: var(--space-5); } }
+@media (max-width: 900px)  { .place-models { --side: 204px; } .models-head, .models-needs, .models-foot, .models-managed { padding: 0 var(--space-3); } .models-tools .key:not(.round) { padding: 0 11px; } }
+
+/* ---- a narrow panel: each level becomes a few lines, and the bars still stand below each other so they can be compared */
+@container (max-width: 760px) {      /* (:last-child only makes the rule for all cells as strong as those of the wide table) */
+  .models-table { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; column-gap: var(--space-4); }
+  .models-table :is(thead, tbody, tr) { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+  .models-table tr:is(.models-level, .models-why, tr):is(tr, :last-child) :is(td, th):is(td, th) { width: auto; min-width: 0; height: auto; padding: 0; border: 0; text-align: left; }
+  .models-table thead { padding-bottom: 8px; } .models-table th { display: none; } .models-table th.models-fit { display: block; grid-column: 2 / 5; }
+  .models-table .models-level { grid-template-areas: "fuse fit fit fit keys" "fuse size match speed speed" "fuse state state state state"; align-items: center; row-gap: 3px; padding: 13px 0; border-top: 1px solid var(--row); }
+  .models-level .models-fuse { grid-area: fuse; align-self: start; margin-top: 2px; } .models-level .models-fit { grid-area: fit; } .models-level .models-size { grid-area: size; } .models-level .models-match { grid-area: match; } .models-level .models-speed { grid-area: speed; } .models-level .models-state { grid-area: state; } .models-level .models-keys { grid-area: keys; }
+  .models-level .models-match:not(.is-lossless)::after { content: " top-1"; color: var(--text-3); } .models-table .models-speed small { display: inline; color: var(--text-3); }
+  .models-level :is(.models-size, .models-match, .models-speed) { color: var(--text-2); font-size: var(--size-note); } .models-level .models-state { font-size: var(--size-note); }
+  .models-state > :is(span, small) { display: inline; } .models-state > small { margin-left: 8px; font-size: inherit; }
+  .models-table .models-why { margin-top: -7px; padding-bottom: 13px; } .models-table .models-why td { grid-column: 2 / -1; }
+  .models-files .rows { display: block; }
+  .models-file { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "name name keys" "size where keys"; gap: 3px var(--space-4); align-items: baseline; }
+  .models-file-name { grid-area: name; } .models-file-size { grid-area: size; } .models-file-where { grid-area: where; } .models-file > .keys { grid-area: keys; align-self: center; } .models-file :is(.models-file-size, .models-file-where) { font-size: var(--size-small); }
+}
+@container (max-width: 460px) {
+  .models-table { grid-template-columns: auto auto minmax(0, 1fr) auto; column-gap: var(--space-3); } .models-table th.models-fit { grid-column: 1 / -1; }
+  .models-table .models-level { grid-template-areas: "fuse size size keys" "state state state state" "fit fit fit fit" "match speed speed speed"; row-gap: 7px; }
+  .models-level .models-fuse { align-self: center; margin: 0; } .models-level .models-size { color: var(--text); font-size: var(--size-body); } .models-level .models-state:not(:has(span)) { display: none; } .models-level .models-match { white-space: nowrap; }
+  .models-table .models-why td { grid-column: 1 / -1; } .models-file .keys { flex-wrap: wrap; }
+}
+
+/* ---- the tray in a narrow place: name and keys in one line, the bar below; on the phone the keys below the bar */
+@container (max-width: 860px) {
+  .models-rows { display: block; } .models-rows > .download { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "fuse name figures keys" "body body body body"; gap: 6px var(--space-4); padding: 12px 0; }
+  .models-tray .download > :is(.level, .models-part) { grid-area: fuse; justify-self: start; width: 86px; height: auto; } .models-tray .download > b { grid-area: name; } .models-tray .download-figures { grid-area: figures; } .models-tray .download-body { grid-area: body; margin: 0; } .models-tray .download > .keys { grid-area: keys; margin: 0; }
+}
+@container (max-width: 560px) {
+  .models-rows > .download { grid-template-columns: 86px minmax(0, 1fr) auto; grid-template-areas: "fuse name name" "body body body" "figures figures keys"; } .models-rows > .download.is-done { grid-template-areas: "fuse name name" "body body keys"; } .models-rows > .is-done > .download-figures { display: none; }
+  .models-rows > .download.is-job { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "fuse name keys" "body body body" "figures figures figures"; } .models-tray .is-job > .models-part { width: auto; }
+  .models-tray .download-figures { text-align: left; } .models-tray .download > .keys { flex-wrap: wrap; justify-content: flex-end; max-width: 210px; }
+  .models-rows > .download:has(> .keys > .reports-send) { grid-template-areas: "fuse name name" "body body body" "figures figures figures" "keys keys keys"; } .models-tray .download > .keys:has(> .reports-send) { max-width: none; } .models-tray .panel-head > .keys { margin-left: 0; width: 100%; }
+}
+
+/* ---- the phone: first the list, a tap opens one model */
+@media (max-width: 620px) {
+  .place-models > .link { display: inline-flex; align-items: center; gap: 4px; margin: -6px 0 4px; padding: 11px 2px; color: var(--text-2); text-decoration: none; }
+  .models-page { grid-template-columns: minmax(0, 1fr); }
+  .models-side { position: static; max-height: none; overflow: visible; margin: 0; padding: 0; }
+  .models-side .shelf-item { grid-template-columns: 1fr auto auto; min-height: 60px; padding: 12px 4px 13px; border-radius: 0; } .models-side .shelf-item + .shelf-item { border-top: 1px solid var(--row); } .models-side .shelf-item > .sign { display: block; }
+  .models-side .shelf-group > h2, .models-none { margin-left: 4px; } .models-sum { margin: 0 4px; gap: 8px; }
+  .models-head > .keys, .models-head .key-pair { width: 100%; } .models-head .key.main:not(.key-more) { flex: 1; }
+  .models-tray { margin-bottom: var(--space-4); } .models-tray-awake { display: none; }
+}
+}

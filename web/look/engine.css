@@ -1,0 +1,87 @@
+/* The engine of the Dashboard: words and keys over the drawing of engine.js. The glass is dark in both themes, so what stands in it has the same colours in both.
+   engine.js sets on .engine: data-form (wide, middle, narrow), data-state, data-long (1: more than four signs, 2: more than seven), and --k (size of the caps), --at-words, --at-figures, --at-now, --at-right, --cut (places in px), --lit (light in the steel), --glow (light in the glass). What changes by itself has no transition here: a fade would paint the whole steel sixty times a second while the engine works */
+
+@layer engine {
+.lit { opacity: var(--lit, 1); }
+
+.engine { position: relative; height: 262px; margin: 0; font-family: var(--words); color: var(--glass-text); --k: .9424; --lit: 0; --glow: 0; isolation: isolate; contain: layout; }
+@media (min-width: 2200px) and (min-height: 1100px) { .engine { height: 300px; } }
+@media (max-width: 1420px) { .engine { height: 226px; } }
+@media (max-width: 1103px) { .engine { height: 204px; margin-inline: calc(-1 * var(--gutter)); margin-bottom: calc(var(--high) + 14px); overflow: clip; overflow-clip-margin: 90px; } }
+@media (max-width: 660px)  { .engine { height: 188px; } }
+@media (max-width: 1103px) { .engine:not(:has(.engine-keys > :not([hidden]))) { margin-bottom: 0; } }      /* no keys, no room for them */
+
+.engine-drawing, .engine-drawing > * { position: absolute; left: 0; top: 0; } .engine-drawing { inset: 0; } .engine[data-form="middle"] .engine-drawing, .engine[data-form="narrow"] .engine-drawing { overflow: hidden; }
+/* steel, glass and light are one finished picture, and the strip over it another. While light runs through the wires, they are a picture of their own, too */
+.engine-ground, .engine-wires, .engine:is([data-state="loading"], [data-state="unloading"], [data-state="downloading"], [data-state="verifying"], [data-state="updating"]) .engine-still { will-change: transform; } .engine-ground { width: 100%; height: 100%; } .engine-ground > * { position: absolute; left: 0; top: 0; }
+.engine-spark { width: 208px; height: 80px; margin: -40px 0 0 -104px; pointer-events: none; background: radial-gradient(46px 10px, rgb(255 250 232 / .96), rgb(255 243 206 / .9) 40%, rgb(255 216 120 / .7) 70%, rgb(255 176 46 / 0)), radial-gradient(104px 40px, rgb(255 226 150 / .62), rgb(255 196 92 / .34) 35%, rgb(255 160 46 / 0)); }
+.engine::before { content: ""; position: absolute; z-index: -1; left: 3%; right: 3%; bottom: -16px; height: 42px; border-radius: 50%; background: radial-gradient(closest-side, light-dark(rgb(110 60 20 / .34), rgb(0 0 0 / .9)), transparent); }      /* its shadow */
+.engine-light { width: 100%; height: 100%; opacity: var(--glow); pointer-events: none; clip-path: inset(calc(29.5px * var(--k)) calc(150px * var(--k) - var(--cut, 0px)) calc(28px * var(--k)) calc(150px * var(--k) - var(--cut, 0px)));
+  background: radial-gradient(calc(150px * var(--k)) calc(66px * var(--k)) at var(--halo-x, calc(var(--at-figures) + 62px * var(--k))) var(--halo-y, calc(50% - 46px * var(--k))), rgb(255 160 50 / .26), transparent), radial-gradient(160px 8px at var(--at-now) calc(31px * var(--k)), rgb(255 246 234 / .85), transparent), radial-gradient(170px 7px at var(--at-now) calc(238px * var(--k)), rgb(255 246 234 / .7), transparent), radial-gradient(330px 150px at calc(var(--at-now) - 60px) 50%, rgb(255 166 48 / .50), rgb(240 138 26 / .33) 26%, rgb(200 98 16 / .15) 60%, transparent), radial-gradient(48% 110px at 44% 50%, rgb(220 110 20 / .20), transparent); }
+
+/* ---- in the glass, left: the state and the model */
+.engine :is(h1, p) { margin: 0; } .engine-state, .engine-model, .engine-big, .engine-unit, .engine-side, .engine-step, .engine-until, .engine-read { position: absolute; white-space: nowrap; }
+.engine-state { left: var(--at-words); bottom: calc(50% + 21px); max-width: calc(var(--at-figures) - var(--at-words) - 20px); overflow: hidden; text-overflow: ellipsis; font: 600 calc(39px * var(--k))/1.12 var(--figures); letter-spacing: -.005em; color: #fff6e8; } .engine-model { left: calc(var(--at-words) + 1px); top: calc(50% + 15px); font-size: clamp(1rem, calc(19px * var(--k)), 1.125rem); font-weight: 500; line-height: 1.3; color: #f3e7d8; }
+.engine-step { left: calc(var(--at-words) + 1px); top: calc(50% + 39px); color: var(--glass-text-2); font-size: var(--size-small); }
+.engine-until { left: var(--at-now); top: calc(50% + 70px * var(--k) + 2px); transform: translateX(-50%); color: var(--glass-text-3); font-size: .75rem; line-height: 16px; }
+
+/* ---- right: the figures. The first is the engine's own, the second (prefill) belongs to it: the same face, a third of the size */
+.engine-big { left: var(--at-figures); bottom: calc(50% + 16px); font: 600 calc(72px * var(--k))/.92 var(--figures); letter-spacing: -.035em; color: #fffaf0; }
+.engine-unit { left: calc(var(--at-figures) + 3px); top: calc(50% + 15px); color: var(--glass-text-2); font-size: .90625rem; line-height: 1.3; } .engine-side { left: calc(var(--at-figures) + 3px); top: calc(50% + 39px); color: var(--glass-text-2); font-size: .90625rem; line-height: 1.3; } .engine-side b { margin-right: 7px; font: 600 1.3125rem/1 var(--figures); letter-spacing: -.01em; color: #ffe2ac; }
+.engine[data-long] .engine-big { font-size: calc(49px * var(--k)); bottom: calc(50% + 18px); } .engine[data-long="2"] .engine-big { font-size: calc(35px * var(--k)); letter-spacing: -.02em; }
+/* on the lit glass the small words are nearly white */
+.engine[data-state="working"] :is(.engine-unit, .engine-side, .engine-until, .engine-model, .engine-step) { color: #fff4e4; } .engine[data-state="ready"] .engine-until { color: #cbb79f; }
+.engine:not([data-state="working"]) .engine-big { color: #e9dccb; } .engine[data-state="ready"] .engine-big { color: #cdbca7; } .engine[data-state="ready"] .engine-side b { color: #c3ae93; } .engine:is([data-state="loading"], [data-state="downloading"], [data-state="verifying"], [data-state="updating"]) .engine-big { color: #fff3dc; }
+.engine[data-state="failed"] .engine-state { color: #ff9b86; } .engine[data-state="lost"] :is(.engine-drawing) { filter: grayscale(1) brightness(.92); } .engine[data-state="lost"] :is(.engine-big, .engine-side b, .engine-unit, .engine-side) { color: #b0a79f; }
+
+/* ---- as long as no model has ever been loaded, the empty glass holds the wordmark, like the print on a new fuse. The first light takes its place */
+.engine::after { content: ""; position: absolute; left: var(--at-mid, 50%); top: 50%; width: min(19%, 270px); aspect-ratio: 139 / 20; transform: translate(-50%, -50%); background: url("wordmark.webp") center / contain no-repeat; opacity: 0; transition: opacity var(--t-slow) linear; pointer-events: none; } .engine.is-first[data-state="none"]::after { opacity: .92; } .engine.is-first[data-form="middle"]::after { width: 170px; } .engine.is-first[data-form="narrow"]::after { width: 27%; }
+
+/* ---- the pointer reads a second */
+.engine-hair { width: 1px; height: calc(192px * var(--k)); top: calc(44px * var(--k)); background: linear-gradient(180deg, transparent, rgb(255 244 224 / .8) 14%, rgb(255 244 224 / .8) 86%, transparent); pointer-events: none; }
+.engine-scale { top: 0; height: 100%; pointer-events: none; } .engine-scale::before, .engine-scale::after { content: ""; position: absolute; left: 0; right: 0; height: 1px; background: repeating-linear-gradient(90deg, rgb(255 236 210 / .42) 0 2px, transparent 2px 7px); } .engine-scale::before { top: var(--at-top); } .engine-scale::after { top: var(--at-foot); } .engine-scale b { position: absolute; left: 0; top: calc(var(--at-top) + 3px); padding: 1px 6px; border-radius: 4px; background: rgb(10 6 4 / .78); color: var(--glass-text-2); font: 400 12px/1.4 var(--words); }
+.engine-read { bottom: calc(34px * var(--k)); transform: translateX(-50%); padding: 3px 11px; border-radius: 6px; background: rgb(10 6 4 / .88); box-shadow: 0 0 0 1px rgb(255 236 210 / .16); color: var(--glass-text); font-size: var(--size-note); pointer-events: none; }
+
+/* ---- stamped into the steel: the rating of this fuse */
+.engine-stamp { position: absolute; left: calc(86px * var(--k)); top: calc(38.5px * var(--k)); width: calc(134px * var(--k)); color: #0f0703; text-shadow: 0 1px 0 rgb(255 255 255 / .42); pointer-events: none; } .engine-stamp b { display: block; font: 600 calc(17.6px * var(--k))/1.2 var(--figures); } .engine-stamp small { display: block; margin-left: -4px; font: 500 calc(13.9px * var(--k))/1.3 var(--words); white-space: nowrap; }
+
+/* ---- the keys: the two arms of the logo and the plate below. In narrower forms they stand under the engine as ordinary keys */
+.engine-keys { display: contents; }
+.engine[data-form="wide"] .engine-keys > .key, .engine:not([data-form]) .engine-keys > .key { position: absolute; display: grid; place-items: center; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; isolation: isolate; color: #150b05; text-shadow: 0 1px 0 rgb(255 255 255 / .4); font: 600 clamp(13.5px, calc(15.9px * var(--k)), 15.5px)/1 var(--words); cursor: pointer; }
+.engine[data-form="wide"] .engine-put  { left: calc(76.5px * var(--k)); top: calc(125.8px * var(--k)); width: calc(177.6px * var(--k)); height: calc(38px * var(--k)); --plate: polygon(14.6% 0, 100% 0, 86.8% 100%, 0 100%, 5.4% 36%, 7.6% 17%, 10.6% 5%); }
+.engine[data-form="wide"] .engine-take { left: calc(var(--at-right) + 566px * var(--k)); top: calc(125.8px * var(--k)); width: calc(181px * var(--k)); height: calc(38px * var(--k)); --plate: polygon(11.9% 0, 100% 0, 92% 72%, 89.6% 84%, 86.6% 92%, 83% 96%, 0 100%); }
+.engine[data-form="wide"] .engine-keys > .engine-hold { left: calc(var(--at-right) + 572px * var(--k)); top: calc(204px * var(--k)); width: calc(180px * var(--k)); height: calc(65px * var(--k)); padding-left: calc(24px * var(--k)); --plate: polygon(24.500% 0, 100% 0, 96% 38%, 84% 88%, 72% 100%, 0 100%, 12% 62%); color: light-dark(#1d1009, #fbefe2); text-shadow: light-dark(0 1px 0 rgb(255 255 255 / .5), 0 -1px 0 rgb(0 0 0 / .7)); }
+/* under the hand: the steel takes light (::before), and a glint runs over it once (::after). Both have the outline of the plate and lie under the words */
+.engine[data-form="wide"] .engine-keys > .key::before { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--plate); background: linear-gradient(180deg, rgb(255 255 255 / .38), rgb(255 255 255 / .14)); opacity: 0; transition: opacity var(--t-fast); }
+.engine[data-form="wide"] .engine-keys > .key::after { content: ""; position: absolute; z-index: -1; inset: 0; clip-path: var(--plate); background: linear-gradient(113deg, transparent 32%, rgb(255 255 255 / .85) 50%, transparent 68%) -240% 0 / 70% 100% no-repeat; transform: none; }
+.engine[data-form="wide"] .engine-keys > .main { color: var(--main-text); } .engine[data-form="wide"] .engine-keys > .main::before { background: var(--main); opacity: 1; }      /* the next step: this arm is lit */
+@media (hover: hover) { .engine[data-form="wide"] .engine-keys > .key:hover::before { opacity: 1; } .engine[data-form="wide"] .engine-keys > .main:hover::before { background: var(--main-over); } .engine[data-form="wide"] .engine-keys > .key:hover::after { background-position: 340% 0; transform: none; transition: background-position calc(var(--t-slow) * 1.3) var(--ease); } }
+.engine[data-form="wide"] .engine-keys > .key:not(.main):is(:active, [aria-expanded="true"])::before { opacity: 1; background: linear-gradient(180deg, rgb(20 10 4 / .32), rgb(20 10 4 / .12)); }
+/* the focus follows the slant of the plate */
+.engine[data-form="wide"] .engine-keys > .key:focus-visible { outline: none; } .engine[data-form="wide"] .engine-keys > .key:focus-visible::after { clip-path: none; inset: calc(4.5px * var(--k)) 9% calc(5px * var(--k)) 9%; border: 2px solid #150b05; border-radius: 3px; background: none; transform: skewX(-31deg); } .engine[data-form="wide"] .engine-keys > .engine-hold:focus-visible::after { inset: 14% 16% 16% 20%; border-color: light-dark(#150b05, #ffdca4); transform: skewX(-26deg); }
+.engine[data-form="wide"] .engine-keys > .key:disabled { opacity: .55; cursor: default; }
+/* a finger needs 44: the dark slots above and below the arms belong to them, unseen */
+@media (pointer: coarse) { .engine[data-form="wide"] :is(.engine-put, .engine-take) { box-sizing: content-box; border: 0 solid transparent; border-width: 9px 0 8px; margin-top: -9px; } }
+
+/* ---- less room: the caps run out of the picture, words and keys leave the steel. State and figure stand above the wires, which have the whole width; model, unit and prefill below them */
+.engine:is([data-form="middle"], [data-form="narrow"]) { --halo-x: calc(var(--at-figures) - 40px); --halo-y: calc(64px * var(--k)); } .engine:is([data-form="middle"], [data-form="narrow"]) :is(.engine-stamp, .engine-until) { display: none; }
+.engine:is([data-form="middle"], [data-form="narrow"]) .engine-keys { position: absolute; display: flex; gap: var(--space-2); left: var(--gutter); right: var(--gutter); top: calc(100% + 10px); } .engine[data-form="narrow"] .engine-keys > .key { flex: 1; }
+.engine:is([data-form="middle"], [data-form="narrow"]) .engine-state { bottom: auto; top: 38px; max-width: 60%; font-size: 1.75rem; line-height: 1.2; } .engine:is([data-form="middle"], [data-form="narrow"]) .engine-model { top: calc(50% + 27px); max-width: 52%; overflow: hidden; text-overflow: ellipsis; font-size: 1rem; line-height: 20px; } .engine:is([data-form="middle"], [data-form="narrow"]) .engine-step { top: calc(50% + 46px); line-height: 18px; }
+.engine:is([data-form="middle"], [data-form="narrow"]) :is(.engine-big, .engine-unit, .engine-side) { left: auto; right: calc(100% - var(--at-figures)); } .engine:is([data-form="middle"], [data-form="narrow"]) .engine-big { bottom: auto; top: 34px; font-size: 2.5rem; line-height: 1; letter-spacing: -.02em; } .engine[data-form="middle"][data-long="2"] .engine-big { top: 39px; font-size: 1.75rem; } .engine:is([data-form="middle"], [data-form="narrow"]) .engine-unit { top: calc(50% + 27px); line-height: 20px; } .engine:is([data-form="middle"], [data-form="narrow"]) .engine-side { top: calc(50% + 46px); line-height: 18px; } .engine[data-form="middle"] .engine-side b { font-size: 1.125rem; }
+.engine[data-form="narrow"] .engine-state { top: calc(50px * var(--k)); font-size: 1.5rem; line-height: 1.25; } .engine[data-form="narrow"] .engine-model { top: calc(50% + 26px); font-size: .875rem; line-height: 17px; } .engine[data-form="narrow"] .engine-step { top: calc(50% + 44px); font-size: .75rem; line-height: 16px; }
+.engine[data-form="narrow"] .engine-big { top: calc(50px * var(--k)); font-size: 1.875rem; } .engine[data-form="narrow"][data-long] .engine-big { font-size: 1.75rem; } .engine[data-form="narrow"][data-long="2"] .engine-big { top: calc(56px * var(--k)); font-size: 1.25rem; }
+.engine[data-form="narrow"] :is(.engine-unit, .engine-side) { font-size: .78125rem; line-height: 17px; } .engine[data-form="narrow"] .engine-more { display: none; } .engine[data-form="narrow"] .engine-unit { top: calc(50% + 26px); } .engine[data-form="narrow"] .engine-side { top: calc(50% + 43px); } .engine[data-form="narrow"] .engine-side b { margin-right: 5px; font-size: .9375rem; } .engine:is([data-form="middle"], [data-form="narrow"]) .engine-read { left: 50% !important; bottom: auto; top: calc(50% + 28px); }
+
+/* the smallest screens, and 400 % zoom */
+@media (max-width: 345px) { .engine[data-form="narrow"] .engine-model { max-width: calc(100% - 2 * var(--at-words) - 88px); font-size: .8125rem; } .engine[data-form="narrow"] :is(.engine-unit, .engine-side) { font-size: .71875rem; } .engine[data-form="narrow"] .engine-big { font-size: 1.625rem; } .engine[data-form="narrow"] .engine-state { font-size: 1.3125rem; } }
+
+/* ---- colours forced by the system: the engine is a picture with words in it, and keeps its own; ordinary keys follow the system */
+@media (forced-colors: active) { .engine { forced-color-adjust: none; } .engine:not([data-form="wide"]) .engine-keys { forced-color-adjust: auto; } .engine[data-form="wide"] .engine-keys > .key:focus-visible::after { outline: 3px solid Highlight; } }
+
+/* ---- before engine.js has run: the words at their places, no jump afterwards */
+.engine:not([data-form]) { --at-words: 330px; --at-figures: calc(100% - 426px); --at-right: calc(100% - 754px); --at-now: 62%; } .engine:not([data-form]) :is(.engine-stamp, .engine-keys) { visibility: hidden; }
+
+/* the engine goes with the user: it shrinks into the chip, and grows again. The browser does the movement, we name the two ends */
+@media not (prefers-reduced-motion: reduce) { :root:not([data-still]) .engine-drawing, :root:not([data-still]) .chip { view-transition-name: engine; } }
+::view-transition-group(engine) { animation-duration: .32s; animation-timing-function: cubic-bezier(.3, .7, .2, 1); } ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; }
+}
