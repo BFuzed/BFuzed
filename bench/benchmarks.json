@@ -1,6 +1,6 @@
 {
  "format": 1,
- "method": "One request, BFuzed 1.1.0, speculative decoding on, temperature 0.6, top-p 0.95, top-k 20. The default temperature of BFuzed is 1.0; there fewer drafts are kept, so replies are slower.",
+ "method": "One request, BFuzed 1.1.0, speculative decoding on, temperature 0.6, top-p 0.95, top-k 20. At the default temperature of 1.0 most speeds are the same within the scatter; the rows of `default` show them.",
  "scatter": "The same test repeated gives results within about 5%. The speed after 32K is that of a single reply and depends on its text: with other random seeds it was up to 20% faster or slower.",
  "measures": [
   {"id": "conversation", "title": "Conversation", "unit": "tokens/s", "what": "Generation, two everyday questions, 600 tokens each"},
@@ -20,10 +20,10 @@
   {"id": "rtx5080x2", "name": "2 x RTX 5080", "cards": 2, "vram_gb": 32, "system": "Linux", "ram_gb": 112}
  ],
  "rows": [
-  {"model": "q35", "level": "16", "card": "rtx5090", "conversation": 259, "code": 294, "json": 430, "prefill_32k": 11108, "after_32k": 251, "first_token_ms": 198, "prefill_tokens": 32696},
-  {"model": "q35", "level": "8.88", "card": "rtx5090", "conversation": 281, "code": 388, "json": 532, "prefill_32k": 12107, "after_32k": 282, "first_token_ms": 126, "prefill_tokens": 32696},
-  {"model": "q35", "level": "7.89", "card": "rtx5090", "conversation": 316, "code": 449, "json": 543, "prefill_32k": 12446, "after_32k": 295, "first_token_ms": 91, "prefill_tokens": 32696},
-  {"model": "q35", "level": "6.59", "card": "rtx5090", "conversation": 341, "code": 469, "json": 621, "prefill_32k": 13146, "after_32k": 353, "first_token_ms": 73, "prefill_tokens": 32696},
+  {"model": "q35", "level": "16", "card": "rtx5090", "conversation": 268, "code": 298, "json": 411, "prefill_32k": 11360, "after_32k": 223, "first_token_ms": 193, "prefill_tokens": 32698},
+  {"model": "q35", "level": "8.88", "card": "rtx5090", "conversation": 281, "code": 398, "json": 512, "prefill_32k": 12224, "after_32k": 299, "first_token_ms": 125, "prefill_tokens": 32698},
+  {"model": "q35", "level": "7.89", "card": "rtx5090", "conversation": 311, "code": 455, "json": 524, "prefill_32k": 12574, "after_32k": 293, "first_token_ms": 90, "prefill_tokens": 32698},
+  {"model": "q35", "level": "6.59", "card": "rtx5090", "conversation": 346, "code": 548, "json": 587, "prefill_32k": 13483, "after_32k": 342, "first_token_ms": 73, "prefill_tokens": 32698},
   {"model": "q35", "level": "16", "card": "rtx4090", "conversation": 129, "code": 116, "json": 202, "prefill_32k": 6942, "after_32k": 109, "first_token_ms": 406, "prefill_tokens": 32698},
   {"model": "q35", "level": "8.88", "card": "rtx4090", "conversation": 164, "code": 194, "json": 295, "prefill_32k": 7712, "after_32k": 142, "first_token_ms": 263, "prefill_tokens": 32698},
   {"model": "q35", "level": "7.89", "card": "rtx4090", "conversation": 184, "code": 249, "json": 340, "prefill_32k": 8083, "after_32k": 156, "first_token_ms": 216, "prefill_tokens": 32698},
@@ -36,13 +36,13 @@
   {"model": "q35", "level": "8.88", "card": "rtx3090", "conversation": 129, "code": 160, "json": 224, "prefill_32k": 4428, "after_32k": 122, "first_token_ms": 304, "prefill_tokens": 32698},
   {"model": "q35", "level": "7.89", "card": "rtx3090", "conversation": 144, "code": 190, "json": 244, "prefill_32k": 4492, "after_32k": 137, "first_token_ms": 257, "prefill_tokens": 32698},
   {"model": "q35", "level": "6.59", "card": "rtx3090", "conversation": 140, "code": 210, "json": 252, "prefill_32k": 4806, "after_32k": 134, "first_token_ms": 210, "prefill_tokens": 32698},
-  {"model": "muse", "level": "16", "card": "rtx5090", "conversation": 65, "code": 103, "json": 107, "prefill_32k": 3685, "after_32k": 82, "first_token_ms": 299, "prefill_tokens": 28118, "prefill_note": "with a prompt of 28K tokens"},
+  {"model": "muse", "level": "16", "card": "rtx5090", "conversation": 65, "code": 128, "json": 110, "prefill_32k": 3800, "after_32k": 82, "first_token_ms": 300, "prefill_tokens": 28283, "prefill_note": "with a prompt of 28K tokens"},
   {"model": "muse", "level": "8.73", "card": "rtx5090", "conversation": 98, "code": 202, "json": 237, "prefill_32k": 3774, "after_32k": 128, "first_token_ms": 107, "prefill_tokens": 32880},
-  {"model": "muse", "level": "8.19", "card": "rtx5090", "conversation": 114, "code": 208, "json": 258, "prefill_32k": 3891, "after_32k": 139, "first_token_ms": 110, "prefill_tokens": 32880},
+  {"model": "muse", "level": "8.19", "card": "rtx5090", "conversation": 115, "code": 195, "json": 269, "prefill_32k": 4060, "after_32k": 129, "first_token_ms": 87, "prefill_tokens": 32752},
   {"model": "muse", "level": "7.87", "card": "rtx5090", "conversation": 119, "code": 222, "json": 276, "prefill_32k": 3981, "after_32k": 147, "first_token_ms": 84, "prefill_tokens": 32880},
-  {"model": "muse", "level": "7.33", "card": "rtx5090", "conversation": 120, "code": 249, "json": 281, "prefill_32k": 3941, "after_32k": 162, "first_token_ms": 79, "prefill_tokens": 32880},
-  {"model": "muse", "level": "6.42", "card": "rtx5090", "conversation": 137, "code": 262, "json": 329, "prefill_32k": 4116, "after_32k": 168, "first_token_ms": 89, "prefill_tokens": 32880},
-  {"model": "muse", "level": "4.46", "card": "rtx5090", "conversation": 176, "code": 364, "json": 433, "prefill_32k": 6258, "after_32k": 214, "first_token_ms": 61, "prefill_tokens": 32880},
+  {"model": "muse", "level": "7.33", "card": "rtx5090", "conversation": 123, "code": 241, "json": 287, "prefill_32k": 4060, "after_32k": 141, "first_token_ms": 78, "prefill_tokens": 32752},
+  {"model": "muse", "level": "6.42", "card": "rtx5090", "conversation": 140, "code": 246, "json": 331, "prefill_32k": 4200, "after_32k": 171, "first_token_ms": 79, "prefill_tokens": 32752},
+  {"model": "muse", "level": "4.46", "card": "rtx5090", "conversation": 181, "code": 376, "json": 447, "prefill_32k": 6505, "after_32k": 202, "first_token_ms": 48, "prefill_tokens": 32752},
   {"model": "muse", "level": "6.42", "card": "rtx4090", "conversation": 82, "code": 158, "json": 188, "prefill_32k": 3196, "after_32k": 82, "first_token_ms": 138, "prefill_tokens": 32752},
   {"model": "muse", "level": "4.46", "card": "rtx4090", "conversation": 109, "code": 227, "json": 269, "prefill_32k": 4826, "after_32k": 128, "first_token_ms": 93, "prefill_tokens": 32752},
   {"model": "muse", "level": "16", "card": "rtx4090x2", "conversation": 44, "code": 94, "json": 107, "prefill_32k": 4886, "after_32k": 49, "first_token_ms": 233, "prefill_tokens": 32752},
@@ -58,6 +58,18 @@
   {"model": "muse", "level": "8.19", "card": "rtx5080x2", "conversation": 53, "code": 118, "json": 144, "prefill_32k": 4525, "after_32k": 74, "first_token_ms": 115, "prefill_tokens": 32768},
   {"model": "muse", "level": "4.46", "card": "rtx5080x2", "conversation": 116, "code": 225, "json": 263, "prefill_32k": 6922, "after_32k": 125, "first_token_ms": 62, "prefill_tokens": 32768}
  ],
+ "default": {
+  "title": "At the default settings",
+  "unit": "tokens/s",
+  "what": "The same two questions of each kind at the default temperature of 1.0, RTX 5090",
+  "rows": [
+   {"model": "q35", "level": "16", "card": "rtx5090", "conversation": 264, "code": 298, "json": 417},
+   {"model": "q35", "level": "6.59", "card": "rtx5090", "conversation": 361, "code": 555, "json": 590},
+   {"model": "muse", "level": "16", "card": "rtx5090", "conversation": 70, "code": 114, "json": 127},
+   {"model": "muse", "level": "8.19", "card": "rtx5090", "conversation": 113, "code": 186, "json": 262},
+   {"model": "muse", "level": "4.46", "card": "rtx5090", "conversation": 179, "code": 288, "json": 466}
+  ]
+ },
  "reply_4k": {
   "title": "Reply behind 4K",
   "unit": "tokens/s",

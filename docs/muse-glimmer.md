@@ -28,7 +28,7 @@ Generation in tokens/s, one request, replies of 600 tokens at temperature 0.6. H
 
 | GPU | BFuzed16 | BFuzed8.73 | BFuzed8.19 | BFuzed7.87 | BFuzed7.33 | BFuzed6.42 | BFuzed4.46 |
 |---|---|---|---|---|---|---|---|
-| RTX 5090, Windows, 96 GB RAM | 65 | 98 | 114 | 119 | 120 | 137 | 176 |
+| RTX 5090, Windows, 96 GB RAM | 65 | 98 | 115 | 119 | 123 | 140 | 181 |
 | 2 x RTX 4090, Linux, 138 GB RAM | 44 | 58 | 65 | 65 | 71 | 82 | 110 |
 | 2 x RTX 5080, Linux, 112 GB RAM |  |  | 53 |  |  |  | 116 |
 | RTX 4090, Linux, 138 GB RAM |  |  |  |  |  | 82 | 109 |
@@ -39,7 +39,7 @@ Generation in tokens/s, one request, replies of 600 tokens at temperature 0.6. H
 
 | GPU | BFuzed16 | BFuzed8.73 | BFuzed8.19 | BFuzed7.87 | BFuzed7.33 | BFuzed6.42 | BFuzed4.46 |
 |---|---|---|---|---|---|---|---|
-| RTX 5090, Windows, 96 GB RAM | 103 | 202 | 208 | 222 | 249 | 262 | 364 |
+| RTX 5090, Windows, 96 GB RAM | 128 | 202 | 195 | 222 | 241 | 246 | 376 |
 | 2 x RTX 4090, Linux, 138 GB RAM | 94 | 106 | 122 | 125 | 143 | 158 | 229 |
 | 2 x RTX 5080, Linux, 112 GB RAM |  |  | 118 |  |  |  | 225 |
 | RTX 4090, Linux, 138 GB RAM |  |  |  |  |  | 158 | 227 |
@@ -58,7 +58,7 @@ Generation in tokens/s, one request, replies of 600 tokens at temperature 0.6. H
 
 | GPU | BFuzed16 | BFuzed8.73 | BFuzed8.19 | BFuzed7.87 | BFuzed7.33 | BFuzed6.42 | BFuzed4.46 |
 |---|---|---|---|---|---|---|---|
-| RTX 5090, Windows, 96 GB RAM | 3,685 ¹ | 3,774 | 3,891 | 3,981 | 3,941 | 4,116 | 6,258 |
+| RTX 5090, Windows, 96 GB RAM | 3,800 ¹ | 3,774 | 4,060 | 3,981 | 4,060 | 4,200 | 6,505 |
 | 2 x RTX 4090, Linux, 138 GB RAM | 4,886 | 5,462 | 5,726 | 5,755 | 5,766 | 5,612 | 8,489 |
 | 2 x RTX 5080, Linux, 112 GB RAM |  |  | 4,525 |  |  |  | 6,922 |
 | RTX 4090, Linux, 138 GB RAM |  |  |  |  |  | 3,196 | 4,826 |
@@ -73,7 +73,7 @@ Generation in tokens/s, one request, replies of 600 tokens at temperature 0.6. H
 |---|---|---|---|
 | Ready after the click | 7.1 s | 5.7 s | 3.3 s |
 | The same when the file is still in RAM | 7.1 s | 4.1 s | 2.7 s |
-| First token of a short question | 299 ms | 110 ms | 61 ms |
+| First token of a short question | 300 ms | 87 ms | 48 ms |
 
 **Several requests at once**, all of them together (RTX 5090, Windows, 96 GB RAM)
 

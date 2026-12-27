@@ -73,14 +73,14 @@ BFuzed serves the model through APIs compatible with OpenAI and Anthropic. It ha
 
 | GPU | Level | Conversation | Code | Prefill, 32K prompt |
 |---|---|---:|---:|---:|
-| RTX 5090 | BFuzed16 | 65 | 103 | 3,685 ¹ |
-| RTX 5090 | BFuzed8.19 | 114 | 208 | 3,891 |
+| RTX 5090 | BFuzed16 | 65 | 128 | 3,800 ¹ |
+| RTX 5090 | BFuzed8.19 | 115 | 195 | 4,060 |
 | 2 x RTX 4090 | BFuzed16 | 44 | 94 | 4,886 |
 | RTX 4090 | BFuzed6.42 | 82 | 158 | 3,196 |
 | RTX 3090 | BFuzed6.42 | 59 | 104 | 1,342 |
 | RTX 5080 | BFuzed4.46 | 98 | 226 | 3,921 |
 
-Tokens/s, one request, temperature 0.6. ¹ With a prompt of 28K tokens. The highest speed on an RTX 5090 is 1,995 tokens/s in generation (a small change in a code file, at temperature 0) and 6,258 in prefill (a prompt of 32K tokens), both with BFuzed4.46. [All GPUs, levels and tests](https://bfuzed.com/benchmarks)
+Tokens/s, one request, temperature 0.6. ¹ With a prompt of 28K tokens. The highest speed on an RTX 5090 is 2,049 tokens/s in generation (a small change in a code file, at temperature 0) and 6,505 in prefill (a prompt of 32K tokens), both with BFuzed4.46. [All GPUs, levels and tests](https://bfuzed.com/benchmarks)
 
 ## How it works
 

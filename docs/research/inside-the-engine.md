@@ -72,7 +72,7 @@ How much time this saves depends on the text. BFuzed8.19 of Muse Glimmer 1.5 30B
 
 | Without drafts | Conversation | Code | JSON |
 |---:|---:|---:|---:|
-| 55 | 114 | 208 | 258 |
+| 55 | 115 | 195 | 269 |
 
 ## 5. Memory
 

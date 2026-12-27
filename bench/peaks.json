@@ -3,15 +3,15 @@
  "card": "rtx5090",
  "method": "One request on one RTX 5090, tokens per second.",
  "rows": [
-  {"id": "peak.q35.generation", "model": "q35", "kind": "generation", "level": "6.59", "tokens_s": 825, "what": "a small change in a code file, at temperature 0", "tokens": 2499},
+  {"id": "peak.q35.generation", "model": "q35", "kind": "generation", "level": "6.59", "tokens_s": 828, "what": "a small change in a code file, at temperature 0", "tokens": 7803},
   {"id": "peak.q35.prefill", "model": "q35", "kind": "prefill", "level": "6.59", "tokens_s": 14860, "what": "a prompt of 128K tokens", "tokens": 128565},
-  {"id": "peak.q35.generation.lossless", "model": "q35", "kind": "generation", "level": "16", "tokens_s": 537, "what": "a small change in a code file, at temperature 0", "tokens": 2499},
+  {"id": "peak.q35.generation.lossless", "model": "q35", "kind": "generation", "level": "16", "tokens_s": 564, "what": "a small change in a code file, at temperature 0", "tokens": 7803},
   {"id": "peak.q35.prefill.lossless", "model": "q35", "kind": "prefill", "level": "16", "tokens_s": 13347, "what": "a prompt of 128K tokens", "tokens": 128565},
-  {"id": "peak.muse.generation", "model": "muse", "kind": "generation", "level": "4.46", "tokens_s": 1995, "what": "a small change in a code file, at temperature 0", "tokens": 2499},
-  {"id": "peak.muse.prefill", "model": "muse", "kind": "prefill", "level": "4.46", "tokens_s": 6258, "what": "a prompt of 32K tokens", "tokens": 32880},
-  {"id": "peak.muse.generation.8.19", "model": "muse", "kind": "generation", "level": "8.19", "tokens_s": 1621, "what": "a small change in a code file, at temperature 0", "tokens": 2499},
-  {"id": "peak.muse.prefill.8.19", "model": "muse", "kind": "prefill", "level": "8.19", "tokens_s": 3891, "what": "a prompt of 32K tokens", "tokens": 32880},
-  {"id": "peak.muse.generation.lossless", "model": "muse", "kind": "generation", "level": "16", "tokens_s": 226, "what": "a small change in a code file, at temperature 0", "tokens": 2499},
-  {"id": "peak.muse.prefill.lossless", "model": "muse", "kind": "prefill", "level": "16", "tokens_s": 3685, "what": "a prompt of 28K tokens", "tokens": 28118}
+  {"id": "peak.muse.generation", "model": "muse", "kind": "generation", "level": "4.46", "tokens_s": 2049, "what": "a small change in a code file, at temperature 0", "tokens": 7348},
+  {"id": "peak.muse.prefill", "model": "muse", "kind": "prefill", "level": "4.46", "tokens_s": 6505, "what": "a prompt of 32K tokens", "tokens": 32752},
+  {"id": "peak.muse.generation.8.19", "model": "muse", "kind": "generation", "level": "8.19", "tokens_s": 1849, "what": "a small change in a code file, at temperature 0", "tokens": 7325},
+  {"id": "peak.muse.prefill.8.19", "model": "muse", "kind": "prefill", "level": "8.19", "tokens_s": 4060, "what": "a prompt of 32K tokens", "tokens": 32752},
+  {"id": "peak.muse.generation.lossless", "model": "muse", "kind": "generation", "level": "16", "tokens_s": 230, "what": "a small change in a code file, at temperature 0", "tokens": 2500},
+  {"id": "peak.muse.prefill.lossless", "model": "muse", "kind": "prefill", "level": "16", "tokens_s": 3800, "what": "a prompt of 28K tokens", "tokens": 28283}
  ]
 }

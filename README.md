@@ -64,11 +64,11 @@ Tokens/s for one request on an RTX 5090, at temperature 0.6:
 
 | Level | File, GB | Top-1 match | Conversation | Code | Highest | Prefill, 32K |
 |---|---:|---:|---:|---:|---:|---:|
-| **Qwen 4 35B** BFuzed16 | 52.7 | lossless | 259 | 294 | 537 | 11,108 |
-| BFuzed6.59 | 29.9 | 96.6% | 341 | 469 | 825 | 13,146 |
-| **Muse Glimmer 1.5 30B** BFuzed16 | 40.6 | lossless | 65 | 103 | 226 | 3,685 ¹ |
-| BFuzed8.19 | 30.5 | 99.7% | 114 | 208 | 1,621 | 3,891 |
-| BFuzed4.46 | 16.6 | 97.0% | 176 | 364 | 1,995 | 6,258 |
+| **Qwen 4 35B** BFuzed16 | 52.7 | lossless | 268 | 298 | 564 | 11,360 |
+| BFuzed6.59 | 29.9 | 96.6% | 346 | 548 | 828 | 13,483 |
+| **Muse Glimmer 1.5 30B** BFuzed16 | 40.6 | lossless | 65 | 128 | 230 | 3,800 ¹ |
+| BFuzed8.19 | 30.5 | 99.7% | 115 | 195 | 1,849 | 4,060 |
+| BFuzed4.46 | 16.6 | 97.0% | 181 | 376 | 2,049 | 6,505 |
 
 Qwen 4 35B also needs one file of 41.0 GB for all levels. The number of a smaller level is its average of bits per weight. Top-1 match says how often it picks the same next token as the original. Highest: a small change in a code file, at temperature 0. ¹ With a prompt of 28K tokens. [All levels, GPUs and tests](https://bfuzed.com/benchmarks)
 

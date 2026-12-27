@@ -1,7 +1,7 @@
 {"signed":
 {
  "format": 1,
- "serial": 4,
+ "serial": 5,
  "date": "2026-12-27",
  "moved_to": null,
  "withdrawn_keys": [],
@@ -17,7 +17,7 @@
    "maker": "Qwen",
    "page": "https://huggingface.co/BFuzed/Qwen4-35B-A3B-BFuzed",
    "repository": "BFuzed/Qwen4-35B-A3B-BFuzed",
-   "revision": "d1c334b75f22cde8f032782d655421c045da47a8",
+   "revision": "4ee384651399b0aa2627338ab29a3a156582281b",
    "folder": "Qwen4-35B-A3B-BFuzed",
    "good_at": "Fast all-rounder: chat, code, agents and very long conversations.",
    "memory": "Mixture of experts: stays fast with a part in RAM.",
@@ -114,7 +114,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "conversation",
-       "tokens_s": 259
+       "tokens_s": 268
       },
       {
        "gpu": "RTX 5090",
@@ -122,7 +122,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "code",
-       "tokens_s": 294
+       "tokens_s": 298
       },
       {
        "gpu": "RTX 5090",
@@ -130,7 +130,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "prompt 32k",
-       "tokens_s": 11108
+       "tokens_s": 11360
       },
       {
        "gpu": "RTX 4090",
@@ -277,7 +277,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "code",
-       "tokens_s": 388
+       "tokens_s": 398
       },
       {
        "gpu": "RTX 5090",
@@ -285,7 +285,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "prompt 32k",
-       "tokens_s": 12107
+       "tokens_s": 12224
       },
       {
        "gpu": "RTX 4090",
@@ -424,7 +424,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "conversation",
-       "tokens_s": 316
+       "tokens_s": 311
       },
       {
        "gpu": "RTX 5090",
@@ -432,7 +432,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "code",
-       "tokens_s": 449
+       "tokens_s": 455
       },
       {
        "gpu": "RTX 5090",
@@ -440,7 +440,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "prompt 32k",
-       "tokens_s": 12446
+       "tokens_s": 12574
       },
       {
        "gpu": "RTX 4090",
@@ -579,7 +579,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "conversation",
-       "tokens_s": 341
+       "tokens_s": 346
       },
       {
        "gpu": "RTX 5090",
@@ -587,7 +587,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "code",
-       "tokens_s": 469
+       "tokens_s": 548
       },
       {
        "gpu": "RTX 5090",
@@ -595,7 +595,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "prompt 32k",
-       "tokens_s": 13146
+       "tokens_s": 13483
       },
       {
        "gpu": "RTX 4090",
@@ -741,7 +741,7 @@
    "maker": "Meta",
    "page": "https://huggingface.co/BFuzed/Muse-Glimmer-1.5-30B-BFuzed",
    "repository": "BFuzed/Muse-Glimmer-1.5-30B-BFuzed",
-   "revision": "a7ee28f39dc0b5f19c4eb126d797151f637455a5",
+   "revision": "e632cab18242f34d780d535492c71d88ae53975b",
    "folder": "Muse-Glimmer-1.5-30B-BFuzed",
    "good_at": "Code, agents and hard tasks; reads images and video.",
    "memory": "Dense: choose a level that fits in VRAM.",
@@ -839,7 +839,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "code",
-       "tokens_s": 103
+       "tokens_s": 128
       },
       {
        "gpu": "RTX 5090",
@@ -847,7 +847,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "prompt 32k",
-       "tokens_s": 3685
+       "tokens_s": 3800
       },
       {
        "gpu": "RTX 4090",
@@ -965,7 +965,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "conversation",
-       "tokens_s": 114
+       "tokens_s": 115
       },
       {
        "gpu": "RTX 5090",
@@ -973,7 +973,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "code",
-       "tokens_s": 208
+       "tokens_s": 195
       },
       {
        "gpu": "RTX 5090",
@@ -981,7 +981,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "prompt 32k",
-       "tokens_s": 3891
+       "tokens_s": 4060
       },
       {
        "gpu": "RTX 4090",
@@ -1123,7 +1123,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "conversation",
-       "tokens_s": 120
+       "tokens_s": 123
       },
       {
        "gpu": "RTX 5090",
@@ -1131,7 +1131,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "code",
-       "tokens_s": 249
+       "tokens_s": 241
       },
       {
        "gpu": "RTX 5090",
@@ -1139,7 +1139,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "prompt 32k",
-       "tokens_s": 3941
+       "tokens_s": 4060
       },
       {
        "gpu": "RTX 4090",
@@ -1190,7 +1190,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "conversation",
-       "tokens_s": 137
+       "tokens_s": 140
       },
       {
        "gpu": "RTX 5090",
@@ -1198,7 +1198,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "code",
-       "tokens_s": 262
+       "tokens_s": 246
       },
       {
        "gpu": "RTX 5090",
@@ -1206,7 +1206,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "prompt 32k",
-       "tokens_s": 4116
+       "tokens_s": 4200
       },
       {
        "gpu": "RTX 4090",
@@ -1305,7 +1305,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "conversation",
-       "tokens_s": 176
+       "tokens_s": 181
       },
       {
        "gpu": "RTX 5090",
@@ -1313,7 +1313,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "code",
-       "tokens_s": 364
+       "tokens_s": 376
       },
       {
        "gpu": "RTX 5090",
@@ -1321,7 +1321,7 @@
        "ram_gb": 96,
        "system": "windows",
        "kind": "prompt 32k",
-       "tokens_s": 6258
+       "tokens_s": 6505
       },
       {
        "gpu": "RTX 4090",
@@ -1474,4 +1474,4 @@
   }
  ]
 }
-,"key":"466920becd683614","signature":"0628f1f08b3065a5c7a8c0b7851609dca950ed8474d550dab4aab23f8923825947311fd2583531f76ba408ddfebc2c9a005c2aaa644b90ed8263ff9eb0eb100c"}
+,"key":"466920becd683614","signature":"1c3c01dacd3a6009632a51fae7393f704a5584824fed5af0efa1e244255f1f63c035b85077a4edc53b2f8bb0bc9b5440b456054aab8fb34dc6e62f82704adc06"}

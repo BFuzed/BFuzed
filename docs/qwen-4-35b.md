@@ -25,7 +25,7 @@ Generation in tokens/s, one request, replies of 600 tokens at temperature 0.6. H
 
 | GPU | BFuzed16 | BFuzed8.88 | BFuzed7.89 | BFuzed6.59 |
 |---|---|---|---|---|
-| RTX 5090, Windows, 96 GB RAM | 259 | 281 | 316 | 341 |
+| RTX 5090, Windows, 96 GB RAM | 268 | 281 | 311 | 346 |
 | RTX 4090, Linux, 138 GB RAM | 129 | 164 | 184 | 206 |
 | 2 x RTX 4090, Linux, 138 GB RAM | 186 | 198 | 208 | 208 |
 | RTX 3090, Linux, 130 GB RAM | 115 | 129 | 144 | 140 |
@@ -34,7 +34,7 @@ Generation in tokens/s, one request, replies of 600 tokens at temperature 0.6. H
 
 | GPU | BFuzed16 | BFuzed8.88 | BFuzed7.89 | BFuzed6.59 |
 |---|---|---|---|---|
-| RTX 5090, Windows, 96 GB RAM | 294 | 388 | 449 | 469 |
+| RTX 5090, Windows, 96 GB RAM | 298 | 398 | 455 | 548 |
 | RTX 4090, Linux, 138 GB RAM | 116 | 194 | 249 | 324 |
 | 2 x RTX 4090, Linux, 138 GB RAM | 288 | 320 | 329 | 351 |
 | RTX 3090, Linux, 130 GB RAM | 110 | 160 | 190 | 210 |
@@ -43,7 +43,7 @@ Generation in tokens/s, one request, replies of 600 tokens at temperature 0.6. H
 
 | GPU | BFuzed16 | BFuzed8.88 | BFuzed7.89 | BFuzed6.59 |
 |---|---|---|---|---|
-| RTX 5090, Windows, 96 GB RAM | 11,108 | 12,107 | 12,446 | 13,146 |
+| RTX 5090, Windows, 96 GB RAM | 11,360 | 12,224 | 12,574 | 13,483 |
 | RTX 4090, Linux, 138 GB RAM | 6,942 | 7,712 | 8,083 | 9,051 |
 | 2 x RTX 4090, Linux, 138 GB RAM | 7,484 | 8,450 | 8,717 | 9,546 |
 | RTX 3090, Linux, 130 GB RAM | 4,280 | 4,428 | 4,492 | 4,806 |
@@ -57,14 +57,14 @@ Several requests at once, all of them together (RTX 5090, Windows, 96 GB RAM):
 | BFuzed7.89 | 439 | 485 | 546 |
 | BFuzed6.59 | 517 | 615 | 738 |
 
-A reply that rewrites a code file with a small change: up to 537 tokens/s with BFuzed16, 825 with BFuzed6.59. [Prompt lookup](settings.md#prompt-lookup) copies what stays the same.
+A reply that rewrites a code file with a small change: up to 564 tokens/s with BFuzed16, 828 with BFuzed6.59. [Prompt lookup](settings.md#prompt-lookup) copies what stays the same.
 
 Loading, prefill and the first token (RTX 5090, Windows, 96 GB RAM, model files on a PCIe 4 SSD that reads 6 GB/s):
 
 | | BFuzed16 | BFuzed6.59 |
 |---|---|---|
 | Ready after the click | 11.5 s | 6.6 s; 5.3 s when the file is still in RAM |
-| First token of a short question | 198 ms | 73 ms |
+| First token of a short question | 193 ms | 73 ms |
 | Prefill tokens/s, prompt of 128,000 tokens | 13,347 | 14,860 |
 
 ## Memory
