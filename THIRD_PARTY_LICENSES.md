@@ -72,8 +72,8 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Unicode character data
 
-`src/unicode_tables.inc` holds Unicode general-category ranges, generated from the Unicode Character Database with the Python `regex`
-module (2.5.148), for the tokenizer's pre-tokenizer. `src/models/muse/tokenizer_classes.inc` holds two more
+`engine/src/unicode_tables.inc` holds Unicode general-category ranges, generated from the Unicode Character Database with the Python `regex`
+module (2.5.148), for the tokenizer's pre-tokenizer. `engine/src/models/muse/tokenizer_classes.inc` holds two more
 categories, generated with the Python `tokenizers` module (0.23.3).
 
 ```
@@ -118,11 +118,11 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ```
 
-## Sampling defaults data (`data/generation_config.json`), chat template of Muse Glimmer
+## Sampling defaults (`data/generation_config.json`) and prompt formats of the models
 
 `data/generation_config.json` is the checkpoint's own `generation_config.json` (Qwen model metadata, Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0:
-`temperature` 1.0, `top_p` 0.95, `top_k` 20), shipped unchanged. `src/models/muse/chat_prompt.cpp` writes the prompt texts of the `chat_template.jinja` of Muse Glimmer 1.5 (Meta, Apache License 2.0)
-as code. The license text, as published at the URL above:
+`temperature` 1.0, `top_p` 0.95, `top_k` 20), shipped unchanged. `engine/src/chat_format.cpp` writes the prompt format of Qwen4-35B-A3B (`encoding_qwen4.py`, Qwen, Apache License 2.0) as code, and
+`engine/src/models/muse/chat_prompt.cpp` the prompt texts of the `chat_template.jinja` of Muse Glimmer 1.5 (Meta, Apache License 2.0). The license text, as published at the URL above:
 
 ```
 
@@ -421,6 +421,10 @@ subject to the following conditions:
 
 Reads PDF files: `pdfium.dll` on Windows, `libpdfium.so` on Linux, as built by https://github.com/bblanchon/pdfium-binaries (build 8230) from https://pdfium.googlesource.com/pdfium.
 Copyright 2014 The PDFium Authors, Apache License 2.0. This licence and those of the libraries inside PDFium lie in `licenses/pdfium/`.
+
+## FFmpeg (not included)
+
+Reads video when it is installed: BFuzed loads the libraries of FFmpeg (https://ffmpeg.org, LGPL 2.1 or later) from the computer. `engine/src/vision/ffmpeg_abi.hpp` names the few parts of their interface that it uses.
 
 ## WebView2 (BFuzed Studio)
 
