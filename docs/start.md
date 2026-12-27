@@ -1,6 +1,6 @@
 # Getting started
 
-From the download to the first reply. BFuzed runs a large language model on your own NVIDIA GPU and serves it to the programs you use: chat applications, coding agents, your own scripts. Prompts and replies stay on your computer.
+From the download to the first reply. BFuzed is a free inference engine: it runs a large language model on your own NVIDIA GPU and serves it to the programs you use: chat applications, coding agents, your own scripts. Prompts and replies stay on your computer.
 
 ## What you need
 

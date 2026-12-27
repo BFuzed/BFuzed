@@ -15,7 +15,7 @@
   <a href="https://bfuzed.com/benchmarks">Benchmarks</a>
 </p>
 
-BFuzed is an inference engine for NVIDIA GeForce GPUs. It runs Qwen 4 35B and Muse Glimmer 1.5 30B, lossless or in smaller, quantized levels, and serves them through OpenAI and Anthropic compatible APIs. You manage it in a web interface or in the desktop app for Windows. There is no account, and your prompts and replies stay on your computer.
+BFuzed is a free inference engine for NVIDIA GeForce GPUs, made to keep the quality of the original model. It runs Qwen 4 35B and Muse Glimmer 1.5 30B, lossless or in smaller, quantized levels, and serves them through OpenAI and Anthropic compatible APIs. You manage it in a web interface or in the desktop app for Windows. There is no account, and your prompts and replies stay on your computer.
 
 <p align="center">
   <img src="docs/img/dashboard-dark.webp" alt="The BFuzed Dashboard with two running requests" width="900">
@@ -84,7 +84,7 @@ Qwen 4 35B also needs one file of 41.0 GB for all levels. The number of a smalle
 ## Documentation
 
 - **Use:** [Getting started](docs/start.md) · [Settings](docs/settings.md) · [Terminal](docs/terminal.md) · [API](docs/api.md) · [Linux and servers](docs/linux.md) · [Troubleshooting](docs/troubleshooting.md)
-- **Understand:** [Lossless compression](docs/research/lossless-compression.md) · [Smaller levels](docs/research/smaller-levels.md) · [Inside the engine](docs/research/inside-the-engine.md)
+- **Understand:** [Running a local LLM without losing quality](docs/research/local-llm-quality.md) · [Lossless compression](docs/research/lossless-compression.md) · [Smaller levels](docs/research/smaller-levels.md) · [Inside the engine](docs/research/inside-the-engine.md)
 - **Ask:** [Issues](https://github.com/BFuzed/BFuzed/issues) · [Report a vulnerability](SECURITY.md)
 
 ## Build from source
