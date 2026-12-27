@@ -366,6 +366,7 @@
  "engine.bfuzed": "1.1.0",
  "engine.basalt": "0.11.0",
  "engine.llama.cpp": "b13723",
+ "engine.measured": "December 2026",
  "peak.q35.generation": "828",
  "peak.q35.generation.level": "6.59",
  "peak.q35.generation.what": "a small change in a code file, at temperature 0",
@@ -627,5 +628,8 @@
  "fact.kv.q35_tokens": "311,611",
  "fact.fast_prefill.kld": "0.00004",
  "fact.ud_q8.sample": "7",
- "fact.mxfp8.sample": "16"
+ "fact.mxfp8.sample": "16",
+ "fact.loss.six": "6",
+ "fact.loss.four.least": "100",
+ "fact.loss.four.most": "230"
 }
