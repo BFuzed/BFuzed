@@ -40,8 +40,8 @@ BFuzed16 holds the original BF16 weights bit for bit. The number of a smaller le
 Compared with other formats, on other texts than in the table (agent sessions, code, math and text), so the KLD is slightly higher:
 
 <p>
-  <img class="dark:hidden" src="https://raw.githubusercontent.com/BFuzed/BFuzed/main/docs/research/figures/size-distance-qwen-light.svg" alt="Size against distance from the original for Qwen 4 35B. BFuzed8.88 and 7.89 are closer than UD-Q8_K_XL, BFuzed6.59 is level with UD-Q6_K_XL." width="560">
-  <img class="hidden dark:block" src="https://raw.githubusercontent.com/BFuzed/BFuzed/main/docs/research/figures/size-distance-qwen-dark.svg" alt="Size against distance from the original for Qwen 4 35B. BFuzed8.88 and 7.89 are closer than UD-Q8_K_XL, BFuzed6.59 is level with UD-Q6_K_XL." width="560">
+  <img class="dark:hidden" src="https://raw.githubusercontent.com/BFuzed/BFuzed/main/docs/research/figures/size-distance-qwen-light.svg" alt="Size against distance from the original for Qwen 4 35B. BFuzed8.88 and 7.89 are closer than UD-Q8_K_XL and the MXFP8 file of Basalt. BFuzed6.59 is level with UD-Q6_K_XL and MXFP8 at a smaller size." width="560">
+  <img class="hidden dark:block" src="https://raw.githubusercontent.com/BFuzed/BFuzed/main/docs/research/figures/size-distance-qwen-dark.svg" alt="Size against distance from the original for Qwen 4 35B. BFuzed8.88 and 7.89 are closer than UD-Q8_K_XL and the MXFP8 file of Basalt. BFuzed6.59 is level with UD-Q6_K_XL and MXFP8 at a smaller size." width="560">
 </p>
 
 | Your VRAM | Suggested level | Weights in | RAM you need |
@@ -105,6 +105,6 @@ hf download BFuzed/Qwen4-35B-A3B-BFuzed --local-dir Models/Qwen4-35B-A3B-BFuzed 
 
 ## Credits and license
 
-- **Model:** [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) by Qwen, Apache License 2.0 ([LICENSE](LICENSE)).
+- **Model:** [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) by Qwen, Apache License 2.0 ([LICENSE](LICENSE)). The files here are converted to BFuzed's format, the smaller levels quantized.
 - **Draft model:** [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2), Apache License 2.0 ([LICENSE-DFlash2](LICENSE-DFlash2)), unmodified, under another file name.
 - **Smaller levels:** the quantized weights use the EXL3 format of [ExLlamaV3](https://github.com/turboderp-org/exllamav3), MIT License.

@@ -3,13 +3,13 @@
 <desc id="d">BFuzed16, BFuzed8.73 and BFuzed8.19 are closer to the exact result than the original weights in the BF16 math of PyTorch. At the same distance the levels are smaller than the GGUF files.</desc>
 <style>@font-face{font-family:'BFuzed Text';font-weight:400;src:url(data:font/woff2;base64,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) format('woff2')}@font-face{font-family:'BFuzed Figures';font-weight:600;src:url(data:font/woff2;base64,d09GMgABAAAAAAPQAA4AAAAABqAAAAN/AAEZ2wAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbahwqBmAAVBEICoQsg1EBNgIkAxwLEAAEIAWCVAcgG0AFUVRuigBfFNjG1sAPUKH4tPHIBQcp/GcfZcgBAyv1L91tYZAP5eW/maSAs5VSGFsilXXq7UM4wrpJPI/d3v3ddkBB5mmYJmEJxG0JBXIA1PU/gPzvq20h7TYkpBda18iovrikkwKL//lz8aK8MRInNh3wxOKq6d0AB3r0acYHtu/X2B4FeEQHCGdzbUzFVwviOoKH6yEgAHkAAFAEIYkgAFmmnNAlLEYMxaugqQaKWAD+GTOn0FADabg1LOonpFGaeEAfh2Dgf5aA5BTwHoNl1aLmLDnthqkEG1maDgmgz7MIRM9DdpgUJ0iYuFL8GheJswjSUWv/RQLsS44AIACQP3sBcKQAFMAA1DGI7MoKAMiTRrGChBE0q3f0liB08dfMVsSmR3oxyZDSZ0gBAEWALOAoB9wHAAALAAAGQVEEmeRAVkdTpKDKgoTCJCHow18Xs1+waotRqtzkYsD39+dIluyEDpDnL5+UCXq+Q/rZ5a7c5G0lgSjHyhrLOs9r2uRG8TK+P5XdNZqY1jHXlzQzLWX8378Ith7ZjQgH+TtobjD5eFjIrzhrT8N2PrE+J7dNvM93CCNH05MO2hmQ1PiHt1cgWbJEAekgA5J6QrDY3DLGk9cJdB9j75VpBTlZqQVdjdbxPF+/ZPlE0sRY86rlUt2s+VVTQxN2l/Uskvr5JpfjSk1KinghxQdqb6gKMTEqwmSADi+auPBeWjT0tstP6rPChm69WeFQY6iJaXD9SKGZqM0209k5y7YNVi0kQyVsp2SqZ4hCkW1ArmF8QLza2ziJFHcLf/OaLVucNQIH6wvFb0IYnlO2mAl30xele/SY3sRbKZefRC7S0X9I0T5Fx82Q6+HE5tJD/zr9ZY5snobD8Zd/5UbRH14lAAABkPlhzpr2nzwln6/SDPMOAB7e35oAwFuxeB0O40fK6VsAkigAIHAMh/Rj8MxQR6YApMoXgaR4ej0SrrFbnYjwyMABAUjhMX0gzSJJcRikygDYhNgm7G3alKIrZeZdmZX9JFl7hGC16rRrUK5UmSYcJw4eOGKUECBZAQcaFIz9EzSoVUFQpAknULMmZWo1aMSx/BI0qbswXni8UuVYv9qskL0itarx4lWrUa5Qs0Z2xNrVEfAVg1aChGnWAcW4OOm0aNZAqFedTFCtXJBaVaw8iaDDKvnhBghF64Rh4v5jAg==) format('woff2')}.f{font:600 18px 'BFuzed Figures',Saira, 'Segoe UI', system-ui, sans-serif;fill:#934600}.s{font:400 15px 'BFuzed Text','IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;fill:#5b4535}.u{font:400 15px 'BFuzed Text','IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;fill:#934600}.n{font:400 13.5px 'BFuzed Text','IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;fill:#735a47}.a{font:400 13.5px 'BFuzed Text','IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;fill:#735a47}@media (max-width:400px){.f{font-size:19px}.s{font-size:16px}.u{font-size:16px}.n{font-size:15.5px}.a{font-size:14.5px}}</style>
 <text class="s" x="8.0" y="20.0">Distance from the exact result (KLD), lower is closer</text>
-<path d="M70.0 325.3L466.0 325.3" stroke="#ecd9c4" stroke-width="1.5" fill="none"/>
-<text class="a" x="64.0" y="329.8" text-anchor="end">0.00001</text>
-<text class="a" x="64.0" y="247.6" text-anchor="end">0.0001</text>
-<path d="M70.0 160.9L466.0 160.9" stroke="#ecd9c4" stroke-width="1.5" fill="none"/>
-<text class="a" x="64.0" y="165.4" text-anchor="end">0.001</text>
-<path d="M70.0 78.7L466.0 78.7" stroke="#ecd9c4" stroke-width="1.5" fill="none"/>
-<text class="a" x="64.0" y="83.2" text-anchor="end">0.01</text>
+<path d="M70.0 327.0L466.0 327.0" stroke="#ecd9c4" stroke-width="1.5" fill="none"/>
+<text class="a" x="64.0" y="331.5" text-anchor="end">0.00001</text>
+<text class="a" x="64.0" y="253.5" text-anchor="end">0.0001</text>
+<path d="M70.0 171.0L466.0 171.0" stroke="#ecd9c4" stroke-width="1.5" fill="none"/>
+<text class="a" x="64.0" y="175.5" text-anchor="end">0.001</text>
+<path d="M70.0 93.0L466.0 93.0" stroke="#ecd9c4" stroke-width="1.5" fill="none"/>
+<text class="a" x="64.0" y="97.5" text-anchor="end">0.01</text>
 <path d="M131.4 358.0L131.4 363.0" stroke="#cbb196" stroke-width="1.5" fill="none"/>
 <text class="a" x="131.4" y="380.0" text-anchor="middle">10</text>
 <path d="M196.8 358.0L196.8 363.0" stroke="#cbb196" stroke-width="1.5" fill="none"/>
@@ -24,29 +24,31 @@
 <text class="a" x="458.2" y="380.0" text-anchor="middle">35</text>
 <path d="M70.0 358.0L466.0 358.0" stroke="#cbb196" stroke-width="1.5" fill="none"/>
 <text class="s" x="466.0" y="404.0" text-anchor="end">GB of weights in VRAM</text>
-<path d="M70.0 236.3L466.0 236.3" stroke="#5b4535" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/>
-<text class="n" x="72.0" y="255.3">the original,</text>
-<text class="n" x="72.0" y="273.3">BF16 in PyTorch</text>
-<path d="M148.4 71.7L237.3 169.9L277.8 210.5L302.6 224.2L317.0 242.7L341.8 258.1L439.9 340.1" stroke="#c4650a" stroke-width="1.5" fill="none"/>
-<text class="f" x="162.4" y="65.7">BFuzed</text>
-<path d="M384.31 246.02L389.41 234.02L401.41 234.02L396.31 246.02Z" fill="#94867b"/>
-<text class="n" x="386.8" y="263.0">Q8_K_XL</text>
-<path d="M334.65 214.72L339.74 202.72L351.74 202.72L346.65 214.72Z" fill="#94867b"/>
-<text class="n" x="356.1" y="203.7">Q8_0</text>
-<path d="M294.13 179.74L299.23 167.74L311.23 167.74L306.13 179.74Z" fill="#94867b"/>
-<text class="n" x="315.6" y="168.7">UD-Q6_K_XL</text>
-<path d="M431.36 346.12L436.46 334.12L448.46 334.12L443.36 346.12Z" fill="#c4650a"/>
-<text class="u" x="427.9" y="355.1" text-anchor="end">16</text>
-<path d="M333.34 264.15L338.44 252.15L350.44 252.15L345.34 264.15Z" fill="#c4650a"/>
-<text class="u" x="329.8" y="273.1" text-anchor="end">8.73</text>
-<path d="M308.51 248.67L313.60 236.67L325.60 236.67L320.51 248.67Z" fill="#c4650a"/>
-<text class="u" x="305.0" y="257.7" text-anchor="end">8.19</text>
-<path d="M294.13 230.22L299.23 218.22L311.23 218.22L306.13 230.22Z" fill="#c4650a"/>
-<text class="u" x="306.6" y="207.2" text-anchor="middle">7.87</text>
-<path d="M269.30 216.46L274.40 204.46L286.40 204.46L281.30 216.46Z" fill="#c4650a"/>
-<text class="u" x="265.8" y="225.5" text-anchor="end">7.33</text>
-<path d="M228.79 175.87L233.88 163.87L245.88 163.87L240.79 175.87Z" fill="#c4650a"/>
-<text class="u" x="225.3" y="184.9" text-anchor="end">6.42</text>
-<path d="M139.92 77.71L145.01 65.71L157.01 65.71L151.92 77.71Z" fill="#c4650a"/>
-<text class="u" x="136.4" y="86.7" text-anchor="end">4.46</text>
+<path d="M70.0 242.5L466.0 242.5" stroke="#5b4535" stroke-width="1.5" stroke-dasharray="6 5" fill="none"/>
+<text class="n" x="72.0" y="261.5">the original,</text>
+<text class="n" x="72.0" y="279.5">BF16 in PyTorch</text>
+<path d="M148.4 86.3L237.3 179.5L277.8 218.0L302.6 231.0L317.0 248.6L341.8 263.2L439.9 341.0" stroke="#c4650a" stroke-width="1.5" fill="none"/>
+<text class="f" x="162.4" y="80.3">BFuzed</text>
+<path d="M384.31 252.04L389.41 240.04L401.41 240.04L396.31 252.04Z" fill="#94867b"/>
+<text class="n" x="386.8" y="269.0">Q8_K_XL</text>
+<path d="M334.65 222.33L339.74 210.33L351.74 210.33L346.65 222.33Z" fill="#94867b"/>
+<text class="n" x="356.1" y="221.3">Q8_0</text>
+<path d="M294.13 189.14L299.23 177.14L311.23 177.14L306.13 189.14Z" fill="#94867b"/>
+<text class="n" x="315.6" y="188.1">UD-Q6_K_XL</text>
+<path d="M173.90 63.83L178.99 51.83L190.99 51.83L185.90 63.83Z" fill="#94867b"/>
+<text class="n" x="195.4" y="62.8">UD-Q4_K_XL</text>
+<path d="M431.36 347.04L436.46 335.04L448.46 335.04L443.36 347.04Z" fill="#c4650a"/>
+<text class="u" x="427.9" y="356.0" text-anchor="end">16</text>
+<path d="M333.34 269.24L338.44 257.24L350.44 257.24L345.34 269.24Z" fill="#c4650a"/>
+<text class="u" x="329.8" y="278.2" text-anchor="end">8.73</text>
+<path d="M308.51 254.56L313.60 242.56L325.60 242.56L320.51 254.56Z" fill="#c4650a"/>
+<text class="u" x="305.0" y="263.6" text-anchor="end">8.19</text>
+<path d="M294.13 237.05L299.23 225.05L311.23 225.05L306.13 237.05Z" fill="#c4650a"/>
+<text class="u" x="306.6" y="214.0" text-anchor="middle">7.87</text>
+<path d="M269.30 223.99L274.40 211.99L286.40 211.99L281.30 223.99Z" fill="#c4650a"/>
+<text class="u" x="265.8" y="233.0" text-anchor="end">7.33</text>
+<path d="M228.79 185.47L233.88 173.47L245.88 173.47L240.79 185.47Z" fill="#c4650a"/>
+<text class="u" x="225.3" y="194.5" text-anchor="end">6.42</text>
+<path d="M139.92 92.32L145.01 80.32L157.01 80.32L151.92 92.32Z" fill="#c4650a"/>
+<text class="u" x="136.4" y="89.3" text-anchor="end">4.46</text>
 </svg>

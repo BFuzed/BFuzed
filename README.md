@@ -62,15 +62,15 @@ BFuzed has no chat window of its own. There are [settings to copy](docs/connect.
 
 Tokens/s for one request on an RTX 5090, at temperature 0.6:
 
-| Level | File, GB | Top-1 match | Conversation | Code | Highest | Prefill, 32K |
-|---|---:|---:|---:|---:|---:|---:|
-| **Qwen 4 35B** BFuzed16 | 52.7 | lossless | 268 | 298 | 564 | 11,360 |
-| BFuzed6.59 | 29.9 | 96.6% | 346 | 548 | 828 | 13,483 |
-| **Muse Glimmer 1.5 30B** BFuzed16 | 40.6 | lossless | 65 | 128 | 230 | 3,800 ¹ |
-| BFuzed8.19 | 30.5 | 99.7% | 115 | 195 | 1,849 | 4,060 |
-| BFuzed4.46 | 16.6 | 97.0% | 181 | 376 | 2,049 | 6,505 |
+| Level | VRAM, GB | File, GB | Top-1 match | Conversation | Code | Highest | Prefill, 32K |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Qwen 4 35B** BFuzed16 | 46.1 | 52.7 | lossless | 268 | 298 | 564 | 11,360 |
+| BFuzed6.59 | 25.3 | 29.9 | 96.6% | 346 | 548 | 828 | 13,483 |
+| **Muse Glimmer 1.5 30B** BFuzed16 | 33.6 | 40.6 | lossless | 65 | 128 | 230 | 3,800 ¹ |
+| BFuzed8.19 | 24.2 | 30.5 | 99.7% | 115 | 195 | 1,849 | 4,060 |
+| BFuzed4.46 | 11.3 | 16.6 | 97.0% | 181 | 376 | 2,049 | 6,505 |
 
-Qwen 4 35B also needs one file of 41.0 GB for all levels. The number of a smaller level is its average of bits per weight. Top-1 match says how often it picks the same next token as the original. Highest: a small change in a code file, at temperature 0. ¹ With a prompt of 28K tokens. [All levels, GPUs and tests](https://bfuzed.com/benchmarks)
+Qwen 4 35B also needs one file of 41.0 GB for all levels. The number of a smaller level is its average of bits per weight. Top-1 match says how often it picks the same next token as the original. Highest: a small change in a code file, at temperature 0. ¹ With a prompt of 28K tokens. [All levels and GPUs, and other engines](https://bfuzed.com/benchmarks)
 
 <p align="center">
   <picture>
@@ -95,4 +95,4 @@ You need CUDA 13.1, CMake 3.24 or newer, Ninja, and Visual Studio 2022 or GCC 13
 
 Free. Source available. The [license](LICENSE.txt) covers personal use, research, education, content you create, and use inside a company. Offering BFuzed to others as a product or a service needs written permission.
 
-Qwen 4 35B is by Qwen and Muse Glimmer 1.5 30B by Meta, both under the Apache License 2.0; Meta's usage policy applies to Muse. The smaller levels use the EXL3 format of [ExLlamaV3](https://github.com/turboderp-org/exllamav3). [Third-party licenses](THIRD_PARTY_LICENSES.md)
+Qwen 4 35B is by Qwen and Muse Glimmer 1.5 30B by Meta, both under the Apache License 2.0; Meta's usage policy applies to Muse. Parts of the engine are derived from [Basalt](https://github.com/jesdga95/basalt) and [Strata](https://github.com/Niko1221/Strata), and its grammar code from [llama.cpp](https://github.com/ggml-org/llama.cpp). The smaller levels use the EXL3 format of [ExLlamaV3](https://github.com/turboderp-org/exllamav3). [Third-party licenses](THIRD_PARTY_LICENSES.md)

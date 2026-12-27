@@ -11,7 +11,7 @@ A smaller level stores the weights in fewer bits. This page shows how the bits a
 <figure>
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="figures/size-distance-muse-dark.svg">
-<img src="figures/size-distance-muse-light.svg" width="560" alt="Size against distance for Muse Glimmer 1.5 30B. BFuzed16, 8.73 and 8.19 lie below the line of the original computed in BF16. The GGUF files lie to the right of the BFuzed levels: the same distance at a larger size.">
+<img src="figures/size-distance-muse-light.svg" width="560" alt="Size against distance for Muse Glimmer 1.5 30B. BFuzed16, 8.73 and 8.19 lie below the line of the original computed in BF16. The GGUF files lie to the right of the BFuzed levels or above them: the same distance at a larger size.">
 </picture>
 <br>
 <figcaption>Muse Glimmer 1.5 30B. Dashed line: the original weights in PyTorch, with every result rounded to BF16. Each step of the scale is a factor of ten.</figcaption>
@@ -71,46 +71,53 @@ For Qwen 4 35B the reference is the original in BF16. This model chooses 8 of 25
 
 ## Muse Glimmer 1.5 30B
 
-| Format | VRAM, GB | KLD | Top-1 match |
-|---|---:|---:|---:|
-| **BFuzed16** | 33.6 | 0.000007 | 99.95% |
-| **BFuzed8.73** | 26.1 | 0.000066 | 99.80% |
-| **BFuzed8.19** | 24.2 | 0.000101 | 99.70% |
-| prithivMLmods Q8_K_XL | 30.0 | 0.000109 | 99.70% |
-| BF16 in PyTorch | 49.4 | 0.000121 | 99.67% |
-| **BFuzed7.87** | 23.1 | 0.000170 | 99.69% |
-| **BFuzed7.33** | 21.2 | 0.000250 | 99.61% |
-| Unsloth Q8_0 | 26.2 | 0.000262 | 99.57% |
-| Unsloth UD-Q6_K_XL | 23.1 | 0.000698 | 99.35% |
-| **BFuzed6.42** | 18.1 | 0.000778 | 99.25% |
-| **BFuzed4.46** | 11.3 | 0.012166 | 96.97% |
+| Format | VRAM, GB | File, GB | KLD | Top-1 match |
+|---|---:|---:|---:|---:|
+| **BFuzed16** | 33.6 | 40.6 | 0.000007 | 99.95% |
+| **BFuzed8.73** | 26.1 | 32.5 | 0.000066 | 99.80% |
+| **BFuzed8.19** | 24.2 | 30.5 | 0.000101 | 99.70% |
+| prithivMLmods Q8_K_XL | 30.0 | 35.0 | 0.000109 | 99.70% |
+| BF16 in PyTorch | 49.4 | 59.6 | 0.000121 | 99.67% |
+| **BFuzed7.87** | 23.1 | 29.3 | 0.000170 | 99.69% |
+| **BFuzed7.33** | 21.2 | 27.3 | 0.000250 | 99.61% |
+| Unsloth Q8_0 | 26.2 | 29.6 | 0.000262 | 99.57% |
+| Unsloth UD-Q6_K_XL | 23.1 | 26.2 | 0.000698 | 99.35% |
+| **BFuzed6.42** | 18.1 | 23.9 | 0.000778 | 99.25% |
+| **BFuzed4.46** | 11.3 | 16.6 | 0.012166 | 96.97% |
+| Unsloth UD-Q4_K_XL | 13.9 | 15.7 | 0.028208 | 95.24% |
 
-VRAM sizes in GiB, as graphics cards count them. The token embeddings and the vision encoder are left out in every row, because they can stay in RAM. The levels are measured as BFuzed computes them. The other formats are computed in exact FP32 math, their best case. Within chance of each other: BFuzed8.19 and Q8_K_XL, BFuzed7.33 and Q8_0, BFuzed6.42 and UD-Q6_K_XL.
+VRAM sizes in GiB, as graphics cards count them. The token embeddings and the vision encoder are left out of them in every row, because they can stay in RAM. For GGUF the vision encoder is a separate file of 1.7 to 3.9 GB, the other files hold it.
+
+The levels are measured as BFuzed computes them. The other formats are computed in exact FP32 math, their best case. Within chance of each other: BFuzed8.19 and Q8_K_XL, BFuzed7.33 and Q8_0, BFuzed6.42 and UD-Q6_K_XL. BFuzed4.46 is closer than UD-Q4_K_XL, beyond chance.
 
 ## Qwen 4 35B
 
-| Format | VRAM, GB | KLD | Top-1 match |
-|---|---:|---:|---:|
-| **BFuzed8.88** | 34.9 | 0.0147 | 97.35% |
-| **BFuzed7.89** | 30.8 | 0.0163 | 96.99% |
-| Unsloth UD-Q8_K_XL | 35.6 | 0.0226 | 96.49% |
-| **BFuzed6.59** | 25.3 | 0.0244 | 96.46% |
-| Unsloth UD-Q6_K_XL | 27.0 | 0.0251 | 96.39% |
-| Unsloth UD-Q5_K_XL | 24.9 | 0.0278 | 96.21% |
-| Unsloth UD-Q4_K_XL | 22.2 | 0.0352 | 95.69% |
+| Format | VRAM, GB | File, GB | PLE, GB | KLD | Top-1 match |
+|---|---:|---:|---:|---:|---:|
+| **BFuzed16** | 46.1 | 52.7 | 41.0 | lossless | lossless |
+| **BFuzed8.88** | 34.9 | 40.3 | 41.0 | 0.0147 | 97.35% |
+| **BFuzed7.89** | 30.8 | 35.8 | 41.0 | 0.0163 | 96.99% |
+| Unsloth UD-Q8_K_XL | 35.6 | 40.5 | 21.8 | 0.0226 | 96.49% |
+| **BFuzed6.59** | 25.3 | 29.9 | 41.0 | 0.0244 | 96.46% |
+| Unsloth UD-Q6_K_XL | 27.0 | 30.5 | 21.8 | 0.0251 | 96.39% |
+| Basalt MXFP8 | 33.3 | 40.1 | 21.8 | 0.0264 | 96.12% |
+| Unsloth UD-Q5_K_XL | 24.9 | 27.8 | 15.4 | 0.0278 | 96.21% |
+| Unsloth UD-Q4_K_XL | 22.2 | 24.7 | 11.5 | 0.0352 | 95.69% |
 
 <figure>
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="figures/size-distance-qwen-dark.svg">
-<img src="figures/size-distance-qwen-light.svg" width="560" alt="Size against distance for Qwen 4 35B. BFuzed8.88 and 7.89 are closer than UD-Q8_K_XL. BFuzed6.59 is level with UD-Q6_K_XL.">
+<img src="figures/size-distance-qwen-light.svg" width="560" alt="Size against distance for Qwen 4 35B. BFuzed8.88 and 7.89 are closer than UD-Q8_K_XL and the MXFP8 file of Basalt. BFuzed6.59 is level with UD-Q6_K_XL and MXFP8 at a smaller size.">
 </picture>
 <br>
 <figcaption>Qwen 4 35B, the same figures as in the table.</figcaption>
 </figure>
 
-VRAM as above, and without the PLE. All rows are computed with Qwen's own model code. UD-Q8_K_XL is not the file itself: the original weights were rounded to the types that its header lists for each tensor. In a sample of 7 million weights, the file holds the same bytes.
+VRAM as above, and without the PLE, a lookup table that stays in RAM or on the SSD. BFuzed keeps the PLE lossless, so its whole download is larger. The others store it in 4.5 to 8.5 bits per weight; Basalt holds it in the same file.
 
-BFuzed8.88 and BFuzed7.89 are closer than every UD file, beyond chance. BFuzed6.59 is within chance of UD-Q8_K_XL, UD-Q6_K_XL and UD-Q5_K_XL. The [level tables](https://bfuzed.com/models) use other texts, so their figures differ.
+All rows are computed with Qwen's own model code. UD-Q8_K_XL and MXFP8 were rebuilt: the original weights were rounded the way these files store them. In samples of 7 and 16 million weights, the files hold the same values.
+
+BFuzed8.88 and BFuzed7.89 are closer than every file of the others, beyond chance. BFuzed6.59 is within chance of UD-Q8_K_XL, UD-Q6_K_XL, MXFP8 and UD-Q5_K_XL. The [level tables](https://bfuzed.com/models) use other texts, so their figures differ. The speeds of these formats are on the [benchmarks page](https://bfuzed.com/benchmarks#formats).
 
 ## Which one to take
 
@@ -124,5 +131,6 @@ BFuzed suggests a level for your computer before it downloads anything.
 
 - A. Tseng et al., [QTIP: Quantization with Trellises and Incoherence Processing](https://arxiv.org/abs/2406.11235), NeurIPS 2024.
 - turboderp, [ExLlamaV3](https://github.com/turboderp-org/exllamav3), MIT License.
-- GGUF files by [Unsloth](https://huggingface.co/unsloth) and [prithivMLmods](https://huggingface.co/prithivMLmods).
+- GGUF files, the format of [llama.cpp](https://github.com/ggml-org/llama.cpp), by [Unsloth](https://huggingface.co/unsloth) and [prithivMLmods](https://huggingface.co/prithivMLmods).
+- The [MXFP8 file](https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt) of [Basalt](https://github.com/jesdga95/basalt).
 - Test texts from Hermes Function Calling, HumanEval, MBPP, GSM8K, NuminaMath and WikiText-2.

@@ -105,6 +105,6 @@ hf download BFuzed/Muse-Glimmer-1.5-30B-BFuzed --local-dir Models/Muse-Glimmer-1
 
 ## Credits and license
 
-- **Model:** [Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) by Meta, Apache License 2.0 ([LICENSE](LICENSE)). Meta's [usage policy](USAGE_POLICY.md) applies.
+- **Model:** [Muse-Glimmer-1.5-30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) by Meta, Apache License 2.0 ([LICENSE](LICENSE)). Meta's [usage policy](USAGE_POLICY.md) applies. The files here are converted to BFuzed's format, the smaller levels quantized.
 - **Draft model:** [Muse-Glimmer-1.5-30B-assistant](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-assistant) by Meta, Apache License 2.0, quantized and repacked for BFuzed.
 - **Smaller levels:** the quantized weights use the EXL3 format of [ExLlamaV3](https://github.com/turboderp-org/exllamav3), MIT License.
