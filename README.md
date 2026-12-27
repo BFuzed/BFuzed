@@ -18,10 +18,7 @@
 BFuzed is an inference engine for NVIDIA GeForce GPUs. It runs Qwen 4 35B and Muse Glimmer 1.5 30B, lossless or in smaller, quantized levels, and serves them through OpenAI and Anthropic compatible APIs. You manage it in a web interface or in the desktop app for Windows. There is no account, and your prompts and replies stay on your computer.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="docs/img/dashboard-light.webp">
-    <img src="docs/img/dashboard-dark.webp" alt="The BFuzed Dashboard with two running requests" width="900">
-  </picture>
+  <img src="docs/img/dashboard-dark.webp" alt="The BFuzed Dashboard with two running requests" width="900">
 </p>
 
 - **Lossless compression.** BFuzed16 holds the original BF16 weights bit for bit in a file about 30% smaller. [How it works](docs/research/lossless-compression.md)
